@@ -1677,3 +1677,121 @@ textarea, select {
     animation: none;
   }
 }
+
+
+/* Dedicated interaction workspace */
+
+.navigation .interaction-nav {
+  color: #e6a0ff;
+  white-space: nowrap;
+}
+
+.navigation .interaction-nav.active {
+  border-bottom: 1px solid #e6a0ff;
+}
+
+.interaction-workspace {
+  width: min(1440px,100%);
+  box-sizing: border-box;
+  margin: 0 auto;
+  padding: 120px clamp(20px,6vw,90px) 70px;
+  min-height: 100vh;
+}
+
+.interaction-index {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+  padding: 20px 0;
+  margin-top: 35px;
+  color: #e6a0ff;
+  border-top: 1px solid #e6a0ff40;
+  font: 11px monospace;
+}
+
+.interaction-back {
+  background: transparent;
+  border: 1px solid #e6a0ff40;
+  color: #e6a0ff;
+  padding: 12px 18px;
+  font: 11px monospace;
+}
+
+.interaction-hero {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  align-items: center;
+  gap: 25px;
+  padding: 30px 0;
+}
+
+.interaction-hero small {
+  color: #e6a0ff;
+  font: 11px monospace;
+  letter-spacing: 1px;
+}
+
+.interaction-hero h1 {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: clamp(55px,8vw,122px);
+  line-height: .92;
+  font-weight: 400;
+  letter-spacing: -.035em;
+  margin: 24px 0;
+  color: #f5f5f0;
+}
+
+.interaction-hero h1 span {
+  color: #e6a0ff;
+}
+
+.interaction-hero p {
+  color: #bcb1c9;
+  max-width: 550px;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.interaction-hero-graph {
+  width: 100%;
+  max-width: 350px;
+  justify-self: center;
+}
+
+.interaction-hero-node {
+  animation: interaction-hero-pulse 3s ease infinite;
+}
+
+@keyframes interaction-hero-pulse {
+  0%,100% { opacity: 1; }
+  50% { opacity: .35; }
+}
+
+@media (max-width: 1200px) {
+  .navigation .nav-center {
+    display: none;
+  }
+
+  .navigation nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 700px) {
+  .interaction-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .interaction-workspace {
+    padding-top: 165px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .interaction-hero-node {
+    animation: none;
+  }
+}
