@@ -84,3 +84,17 @@ class ConstraintTests(unittest.TestCase):
             "Teamwork requires trust."
         )
         self.assertEqual(result["compliance_score"], 100)
+
+    def test_phrase_boundary(self):
+        result = self.validate(
+            'Must include "trust".',
+            "Distrust causes problems."
+        )
+        self.assertEqual(result["compliance_score"], 0)
+
+    def test_prohibited_phrase(self):
+        result = self.validate(
+            'Never use "perfect".',
+            "This is perfect."
+        )
+        self.assertEqual(result["compliance_score"], 0)
