@@ -147,3 +147,7 @@ app.include_router(interaction_router)
 
 from app.validation import router as validation_router
 app.include_router(validation_router)
+
+
+from app.offline import router as offline_router
+app.include_router(offline_router)
