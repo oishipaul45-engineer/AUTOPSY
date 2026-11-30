@@ -131,3 +131,7 @@ app.include_router(arena_router)
 
 from app.research import router as research_router
 app.include_router(research_router)
+
+
+from app.benchmark import router as benchmark_router
+app.include_router(benchmark_router)

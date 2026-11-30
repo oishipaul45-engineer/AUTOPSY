@@ -1,3 +1,5 @@
+import EvaluatorAgreement from "./EvaluatorAgreement";
+import type { Agreement } from "./EvaluatorAgreement";
 import ResearchTrialChart from "./ResearchTrialChart";
 import AnimatedChart from "./AnimatedChart";
 import { useState } from "react";
@@ -38,6 +40,7 @@ interface Group {
 }
 
 interface Report {
+  evaluator_agreement?: Agreement | null;
   id: string;
   model: string;
   status: string;
@@ -71,6 +74,7 @@ export default function ResearchLab({
   const [optimized, setOptimized] = useState("");
   const [expected, setExpected] = useState("");
   const [trials, setTrials] = useState(3);
+  const [independent, setIndependent] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [report, setReport] = useState<Report | null>(null);
@@ -93,6 +97,7 @@ export default function ResearchLab({
             prompt,
             optimized_prompt: optimized,
             expected_result: expected,
+            independent_evaluation: independent,
             trials
           }),
           signal: AbortSignal.timeout(600000)
@@ -232,14 +237,35 @@ export default function ResearchLab({
         <div>
           <label>PLANNED API REQUESTS</label>
           <strong className="research-call-count">
-            {trials * 2 + 1}
+            {trials * 2 + 1 + (independent ? trials * 2 : 0)}
           </strong>
           <small>
-            {trials * 2} generations + 1 evaluation
+            {trials * 2} generations + 1 primary evaluation
+            {independent ? ` + ${trials * 2} secondary reviews` : ""}
           </small>
         </div>
 
       </div>
+
+      <label className="agreement-option">
+
+        <input
+          type="checkbox"
+          checked={independent}
+          disabled={loading}
+          onChange={e => setIndependent(e.target.checked)}
+        />
+
+        <div>
+          <strong>ENABLE INDEPENDENT EVALUATOR</strong>
+          <small>
+            Compare Gemini with OpenRouter evaluations.
+            Adds up to {trials * 2} API requests and sends
+            experiment responses to OpenRouter.
+          </small>
+        </div>
+
+      </label>
 
       <button
         className="research-run"
@@ -459,6 +485,12 @@ export default function ResearchLab({
               {" / Error: "}{failure.error_code}
             </div>
           ))}
+
+          {report.evaluator_agreement && (
+            <EvaluatorAgreement
+              data={report.evaluator_agreement}
+            />
+          )}
 
           <div className="research-limitations">
             <label>RESEARCH LIMITATIONS</label>

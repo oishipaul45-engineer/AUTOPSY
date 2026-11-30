@@ -1,3 +1,4 @@
+from afpm.uncertainty import analyze_uncertainty
 from afpm.predict import predict
 from afpm.structural import analyze_structure
 
@@ -52,6 +53,10 @@ def predict_v2(prompt, bundle):
         "ML scores remain unchanged and are not calibrated "
         "failure probabilities. Rule flags are additional "
         "evidence and may produce false positives."
+    )
+
+    original["uncertainty"] = analyze_uncertainty(
+        prompt, bundle, original
     )
 
     return original

@@ -1,0 +1,167 @@
+.uncertainty-panel {
+  margin: 26px 0;
+  padding: clamp(18px,3vw,32px);
+  background: #17131e;
+  border: 1px solid #bd9aff45;
+  color: #f5f5f0;
+  min-width: 0;
+}
+
+.uncertainty-panel small {
+  color: #bd9aff;
+  font: 10px/1.7 monospace;
+  letter-spacing: .5px;
+}
+
+.uncertainty-panel h3 {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(30px,5vw,50px);
+  margin: 12px 0 25px;
+}
+
+.uncertainty-status {
+  padding: 18px;
+  border: 1px solid;
+  background: #ffffff05;
+}
+
+.uncertainty-status strong {
+  font: bold 12px monospace;
+}
+
+.uncertainty-panel p {
+  font-size: 12px;
+  line-height: 1.8;
+  color: #b5a9c5;
+}
+
+.uncertainty-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.uncertainty-gauge {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  border: 1px solid #bd9aff25;
+  background: #10110e;
+}
+
+.uncertainty-gauge svg {
+  width: 100%;
+  max-width: 320px;
+}
+
+.uncertainty-arc {
+  animation: uncertainty-draw 1.6s
+    cubic-bezier(.18,.75,.25,1) both;
+}
+
+.uncertainty-metrics {
+  display: grid;
+  gap: 10px;
+}
+
+.uncertainty-metrics > div {
+  padding: 16px;
+  background: #bd9aff08;
+  border: 1px solid #bd9aff25;
+}
+
+.uncertainty-metrics strong {
+  display: block;
+  color: #bd9aff;
+  font-size: 32px;
+  margin-top: 8px;
+  animation: uncertainty-appear .7s ease both;
+}
+
+.uncertainty-terms {
+  margin: 20px 0;
+}
+
+.uncertainty-terms > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.uncertainty-terms span {
+  font: 11px monospace;
+  color: #ffc247;
+  background: #ffc2470c;
+  border: 1px solid #ffc24735;
+  padding: 8px 12px;
+  overflow-wrap: anywhere;
+}
+
+.uncertainty-warnings article {
+  padding: 18px;
+  border: 1px solid #ffc24730;
+  border-left: 3px solid #ffc247;
+  margin: 12px 0;
+  animation: uncertainty-appear .7s ease both;
+}
+
+.uncertainty-warnings article small {
+  color: #ffc247;
+}
+
+.uncertainty-panel details {
+  margin-top: 20px;
+  border-top: 1px solid #ffffff20;
+  padding-top: 15px;
+}
+
+.uncertainty-panel summary {
+  color: #bd9aff;
+  font-size: 12px;
+}
+
+.afpm-evidence-state {
+  margin: 12px 0;
+  padding: 12px;
+  background: #bd9aff08;
+  border: 1px solid #bd9aff30;
+}
+
+.afpm-evidence-state strong {
+  color: #bd9aff;
+  font: bold 10px monospace;
+}
+
+.afpm-evidence-state p {
+  color: #b5a9c5;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+@keyframes uncertainty-draw {
+  from { stroke-dasharray: 0 100; }
+}
+
+@keyframes uncertainty-appear {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 700px) {
+  .uncertainty-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .uncertainty-arc,
+  .uncertainty-metrics strong,
+  .uncertainty-warnings article {
+    animation: none;
+  }
+}

@@ -1,0 +1,234 @@
+.benchmark-lab {
+  margin: 40px 0;
+  padding: clamp(20px,4vw,45px);
+  background: #10110e;
+  color: #f5f5f0;
+  border: 1px solid #cbf64040;
+  border-top: 3px solid #cbf640;
+  min-width: 0;
+}
+
+.benchmark-lab small {
+  color: #cbf640;
+  font: 10px/1.7 monospace;
+  letter-spacing: .7px;
+}
+
+.benchmark-lab h2 {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: clamp(36px,6vw,76px);
+  font-weight: 400;
+  line-height: .98;
+  margin: 22px 0;
+}
+
+.benchmark-lab p {
+  font-size: 13px;
+  color: #b8bdb0;
+  line-height: 1.8;
+}
+
+.benchmark-arms {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 12px;
+  margin: 25px 0;
+}
+
+.benchmark-arms > div {
+  padding: clamp(12px,2vw,24px);
+  background: #ffffff04;
+  border: 1px solid;
+  min-width: 0;
+  animation: benchmark-enter .7s ease both;
+}
+
+.benchmark-arms strong {
+  display: block;
+  font-size: clamp(25px,5vw,54px);
+  font-variant-numeric: tabular-nums;
+  margin-top: 12px;
+}
+
+.benchmark-lab label {
+  display: block;
+  color: #cbf640;
+  font: 11px monospace;
+  margin: 20px 0 10px;
+}
+
+.benchmark-lab textarea {
+  display: block;
+  width: 100%;
+  padding: 20px;
+  background: #080a07;
+  color: #f5f5f0;
+  border: 1px solid #cbf64030;
+  font: 13px/1.8 monospace;
+  resize: vertical;
+  box-sizing: border-box;
+}
+
+.benchmark-lab textarea:focus {
+  outline: 1px solid #cbf640;
+}
+
+.benchmark-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.benchmark-controls label {
+  margin: 0 12px 0 0;
+}
+
+.benchmark-controls button {
+  border: 1px solid #cbf64050;
+  background: #ffffff06;
+  color: #cbf640;
+  padding: 12px 20px;
+}
+
+.benchmark-controls button.selected {
+  background: #cbf640;
+  color: #10110e;
+}
+
+.benchmark-lab .benchmark-check {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  background: #cbf64008;
+  border: 1px solid #cbf64030;
+  line-height: 1.7;
+}
+
+.benchmark-check input {
+  width: 18px;
+  height: 18px;
+  accent-color: #cbf640;
+  flex-shrink: 0;
+}
+
+.benchmark-run {
+  width: 100%;
+  padding: 20px;
+  border: 0;
+  background: #cbf640;
+  color: #10110e;
+  font: bold 12px monospace;
+  letter-spacing: 1px;
+  margin-top: 20px;
+}
+
+.benchmark-run:disabled {
+  opacity: .4;
+}
+
+.benchmark-loading {
+  overflow: hidden;
+  height: 4px;
+  margin-top: 14px;
+  background: #ffffff10;
+}
+
+.benchmark-loading i {
+  display: block;
+  width: 30%;
+  height: 4px;
+  background: #cbf640;
+  animation: benchmark-scan 1.5s linear infinite;
+}
+
+.benchmark-report {
+  border-top: 1px solid #cbf64040;
+  margin-top: 32px;
+  padding-top: 25px;
+}
+
+.benchmark-verdict {
+  margin: 25px 0;
+  padding: 28px;
+  background: #cbf64008;
+  border: 1px solid #cbf64050;
+}
+
+.benchmark-verdict strong {
+  display: block;
+  font-size: clamp(36px,6vw,66px);
+  color: #cbf640;
+  margin: 12px 0;
+}
+
+.benchmark-table {
+  overflow-x: auto;
+  margin: 25px 0;
+}
+
+.benchmark-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.benchmark-table th,
+.benchmark-table td {
+  padding: 15px;
+  border-bottom: 1px solid #ffffff15;
+  font: 11px monospace;
+  text-align: left;
+}
+
+.benchmark-table th {
+  color: #cbf640;
+}
+
+.benchmark-lab details {
+  margin: 14px 0;
+  padding: 16px;
+  border: 1px solid #ffffff20;
+}
+
+.benchmark-lab summary {
+  color: #cbf640;
+  font: 12px monospace;
+}
+
+.benchmark-lab pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: #d2d5c7;
+  background: #ffffff05;
+  padding: 18px;
+  font: 12px/1.8 monospace;
+}
+
+.benchmark-lab .benchmark-error {
+  color: #ff9166;
+}
+
+@keyframes benchmark-enter {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes benchmark-scan {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(340%); }
+}
+
+@media (max-width: 700px) {
+  .benchmark-arms {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .benchmark-loading i,
+  .benchmark-arms > div {
+    animation: none;
+  }
+}
