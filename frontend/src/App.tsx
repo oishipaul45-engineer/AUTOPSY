@@ -1,3 +1,4 @@
+import BreakEvenLab from "./components/BreakEvenLab";
 import RepairLab from "./components/RepairLab";
 import BenchmarkLab from "./components/BenchmarkLab";
 import EfficiencyObservatory from "./components/EfficiencyObservatory";
@@ -121,7 +122,7 @@ const fragments = [
 ];
 
 function App() {
-  const [page, setPage] = useState<"home" | "lab" | "repair">("home");
+  const [page, setPage] = useState<"home" | "lab" | "repair" | "efficiency">("home");
   const [selected, setSelected] = useState(0);
   const [prompt, setPrompt] = useState("");
   const [repairPrompt, setRepairPrompt] = useState("");
@@ -167,7 +168,7 @@ function App() {
     return () => window.removeEventListener("pointermove", move);
   }, []);
 
-  function navigate(target: "home" | "lab" | "repair") {
+  function navigate(target: "home" | "lab" | "repair" | "efficiency") {
     setPage(target);
     window.scrollTo({ top: 0, behavior: "instant" });
   }
@@ -234,6 +235,21 @@ function App() {
             onClick={() => navigate("repair")}
           >
             Adaptive Repair
+          </button>
+
+          <button
+            className={
+              page === "efficiency"
+                ? "efficiency-nav active"
+                : "efficiency-nav"
+            }
+            aria-current={
+              page === "efficiency"
+                ? "page" : undefined
+            }
+            onClick={() => navigate("efficiency")}
+          >
+            Efficiency
           </button>
         </nav>
 
@@ -482,6 +498,120 @@ function App() {
             </button>
           </section>
         </main>
+      ) : page === "efficiency" ? (
+
+        <main className="efficiency-workspace">
+
+          <div className="acre-workspace-top">
+
+            <div className="lab-breadcrumb">
+              Workspace <ChevronRight size={14} />
+              Efficiency
+            </div>
+
+            <button
+              className="efficiency-back"
+              onClick={() => navigate("lab")}
+            >
+              Back to Laboratory
+            </button>
+
+          </div>
+
+          <div className="efficiency-index">
+            WORKSPACE / 003
+            <span>LOCAL ANALYSIS / ZERO API CALLS</span>
+          </div>
+
+          <div className="efficiency-hero">
+
+            <div>
+
+              <small>
+                COMPUTATIONAL ECONOMICS / AUTOPSY
+              </small>
+
+              <h1>
+                Intelligence<br />
+                has a cost<span>.</span>
+              </h1>
+
+              <p>
+                Optimization is only valuable when its
+                benefits justify the resources it consumes.
+                Measure the trade-offs with actual evidence.
+              </p>
+
+            </div>
+
+            <div
+              className="efficiency-signal"
+              aria-hidden="true"
+            >
+
+              <svg viewBox="0 0 320 300">
+
+                {[50,100,150,200,250].map(n => (
+                  <g key={n}>
+                    <line
+                      x1="30" x2="290"
+                      y1={n} y2={n}
+                      stroke="#ffc24715"
+                    />
+                    <line
+                      x1={n} x2={n}
+                      y1="30" y2="265"
+                      stroke="#ffc24715"
+                    />
+                  </g>
+                ))}
+
+                <path
+                  d="M30 265 L290 35"
+                  stroke="#bd9aff"
+                  strokeWidth="2"
+                  fill="none"
+                  pathLength="1"
+                  className="efficiency-signal-line"
+                />
+
+                <path
+                  d="M30 180 L290 105"
+                  stroke="#ffc247"
+                  strokeWidth="2"
+                  fill="none"
+                  pathLength="1"
+                  className="efficiency-signal-line"
+                />
+
+                <circle
+                  cx="172.58"
+                  cy="138.87"
+                  r="6"
+                  fill="#ffc247"
+                  className="efficiency-signal-dot"
+                />
+
+                <text
+                  x="160"
+                  y="290"
+                  textAnchor="middle"
+                  fill="#ffc247"
+                  fontSize="10"
+                >
+                  ILLUSTRATIVE RESOURCE CURVES
+                </text>
+
+              </svg>
+
+            </div>
+
+          </div>
+
+          <BreakEvenLab />
+
+        </main>
+
       ) : page === "repair" ? (
 
         <main className="acre-workspace">
