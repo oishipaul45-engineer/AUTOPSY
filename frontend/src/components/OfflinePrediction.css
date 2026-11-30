@@ -40,3 +40,24 @@
   line-height: 1.75;
 }
 
+.local-prediction-metrics {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.local-prediction-metrics > div {
+  padding: 14px;
+  border: 1px solid #ffffff15;
+}
+
+.local-prediction-metrics strong {
+  display: block;
+  margin-top: 9px;
+  color: #f5f5f0;
+  font-size: 21px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
