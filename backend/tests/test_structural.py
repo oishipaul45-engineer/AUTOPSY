@@ -58,3 +58,30 @@ class StructuralTests(unittest.TestCase):
             ),
             []
         )
+
+    def test_compatible_numeric_limits(self):
+
+        self.assertNotIn(
+            "conflicting_instructions",
+            self.flags(
+                "Use at least 10 words and at most 20 words."
+            )
+        )
+
+    def test_evidence_contains_explanation(self):
+
+        result = analyze_structure(
+            "Use exactly 50 words. Use under 20 words."
+        )
+
+        self.assertTrue(result["evidence"])
+
+        for item in result["evidence"]:
+
+            self.assertTrue(item["rule"])
+            self.assertTrue(item["explanation"])
+            self.assertTrue(item["label"])
+
+
+if __name__ == "__main__":
+    unittest.main()
