@@ -25,3 +25,28 @@ test_gemini.py
 *.key
 *.pem
 *.log
+
+# AFPM temporary files
+*.bak
+*.afpm-backup
+*.joblib.tmp
+__pycache__/
+*.pyc
+
+# Sensitive files
+.env
+.env.*
+!.env.example
+*.db
+*.sqlite
+*.sqlite3
+
+# Dependencies and backups
+.venv/
+node_modules/
+backup-*/
+
+# Private investigation reports
+autopsy-*.json
+first-investigation.json
+

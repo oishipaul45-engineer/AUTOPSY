@@ -119,3 +119,6 @@ def run_investigation(request: InvestigationRequest):
 
 from app.advanced import router as advanced_router
 app.include_router(advanced_router)
+
+from app.prediction import router as prediction_router
+app.include_router(prediction_router)
