@@ -134,3 +134,31 @@ class OfflineIntelligenceTests(unittest.TestCase):
             result["after"]["compliance_score"],
             100
         )
+
+    def test_diagnostics_without_model(self):
+
+        request = OfflineRequest(
+            prompt="Return valid JSON.",
+            output='```json\n{"ok":true}\n```'
+        )
+
+        with patch(
+            "app.offline_prediction.get_model",
+            side_effect=FileNotFoundError()
+        ):
+
+            result = diagnose(request)
+
+        self.assertEqual(
+            result["status"],
+            "verified_local_repair"
+        )
+
+        self.assertEqual(
+            result["afpm"]["status"],
+            "unavailable"
+        )
+
+
+if __name__ == "__main__":
+    unittest.main()
