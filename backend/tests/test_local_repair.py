@@ -60,3 +60,33 @@ class LocalRepairTests(unittest.TestCase):
             json.loads(compact),
             json.loads(original)
         )
+
+    def test_zero_repair_tokens(self):
+
+        constraints = extract_constraints(
+            "Return valid JSON.", ""
+        )
+
+        result = try_local_repair(
+            '```json\n{"ok":true}\n```',
+            constraints
+        )
+
+        self.assertIsNotNone(result)
+        self.assertEqual(result["total_tokens"], 0)
+
+    def test_verified_compliance(self):
+
+        constraints = extract_constraints(
+            "Return valid JSON.", ""
+        )
+
+        result = try_local_repair(
+            '```json\n{"ok":true}\n```',
+            constraints
+        )
+
+        self.assertEqual(
+            result["validation"]["compliance_score"],
+            100
+        )
