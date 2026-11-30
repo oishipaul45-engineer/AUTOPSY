@@ -1173,3 +1173,66 @@
   border: 1px solid #20201e20;
   box-shadow: none;
 }
+
+.offline-orbit img {
+  background: #f6f3eb;
+  object-fit: contain;
+  box-shadow: none;
+}
+
+@media (max-width: 500px) {
+  .workspace-navbar {
+    padding: 8px 15px;
+  }
+
+  .workspace-brand .workspace-logo {
+    width: 125px;
+    height: 40px;
+  }
+
+  .workspace-drawer {
+    padding: 17px;
+  }
+}
+
+
+/* AUTOPSY - FINAL EDITORIAL BRAND SYSTEM */
+
+.workspace-navbar {
+  background: #10110e;
+  padding: 10px 26px;
+  min-height: 64px;
+  border-bottom: 1px solid #ffffff15;
+}
+
+.workspace-brand {
+  gap: 16px;
+}
+
+.workspace-brand .workspace-logo {
+  width: 158px;
+  height: 45px;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.workspace-brand .workspace-logo img {
+  display: none;
+}
+
+.workspace-brand .workspace-logo {
+  background: url("/autopsy-wordmark-light.png")
+    center / contain no-repeat;
+}
+
+.workspace-brand:hover .workspace-logo {
+  transform: none;
+  box-shadow: none;
+  opacity: .85;
+}
+
+.workspace-brand .workspace-wordmark {
+  display: none;
+}
