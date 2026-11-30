@@ -1,4 +1,5 @@
-﻿import { useEffect, useState } from "react";
+import AnimatedChart from "./AnimatedChart";
+import { useEffect, useState } from "react";
 import {
   Swords, Activity, Timer, Cpu, Download
 } from "lucide-react";
@@ -297,7 +298,38 @@ export default function ModelArena({
 
           </div>
 
-          <div className="arena-result-grid">
+          
+      <AnimatedChart
+        title="Model performance ranking"
+        color="#00ffcc"
+        max={100}
+        unit="/100"
+        data={report.results.map(item => ({
+          label: item.model,
+          value: item.average_score
+        }))}
+      />
+
+      <AnimatedChart
+        title="Generation latency"
+        color="#ffc247"
+        unit="s"
+        data={report.results.map(item => ({
+          label: item.model,
+          value: item.latency_seconds
+        }))}
+      />
+
+      <AnimatedChart
+        title="Output token consumption"
+        color="#bd9aff"
+        data={report.results.map(item => ({
+          label: item.model,
+          value: item.output_tokens
+        }))}
+      />
+    
+<div className="arena-result-grid">
 
             {report.results.map(item => (
 

@@ -1,4 +1,5 @@
-﻿import { useEffect, useState } from "react";
+import AnimatedChart from "./AnimatedChart";
+import { useEffect, useState } from "react";
 import { BrainCircuit, Cpu, ScanLine } from "lucide-react";
 import "./PredictionPanel.css";
 
@@ -10,6 +11,15 @@ interface Risk {
   score: number;
   threshold: number;
   flagged: boolean;
+  ml_flagged?: boolean;
+  rule_flagged?: boolean;
+  detection_source?: string;
+  evidence?: {
+    label: string;
+    rule: string;
+    explanation: string;
+    fragment: string;
+  }[];
 }
 
 interface Prediction {
@@ -57,7 +67,7 @@ export default function PredictionPanel({
     const specimen = prompt;
 
     try {
-      const response = await fetch(`${API}/api/afpm/predict`, {
+      const response = await fetch(`${API}/api/afpm/predict-v2`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ prompt: specimen }),
@@ -85,11 +95,11 @@ export default function PredictionPanel({
     <section className="afpm-panel">
 
       <div className="afpm-top">
-        <span>AFPM / PREDICTIVE INTELLIGENCE</span>
+        <span>AFPM V2 / HYBRID PREDICTIVE INTELLIGENCE</span>
         <BrainCircuit size={28} />
       </div>
 
-      <h2>Before the failure<span>.</span></h2>
+      <h2>Beyond the prediction<span>.</span></h2>
 
       <p className="afpm-description">
         Scan your instructions using our custom-trained
@@ -148,12 +158,50 @@ export default function PredictionPanel({
       {current && (
         <div className="afpm-results">
 
+          <div className="afpm-v2-comparison">
+
+            <div>
+              <small>V1 / ML FLAGS</small>
+              <strong>
+                {result.risks.filter(r => r.ml_flagged).length}
+              </strong>
+            </div>
+
+            <div>
+              <small>V2 / HYBRID FLAGS</small>
+              <strong>
+                {result.risks.filter(r => r.flagged).length}
+              </strong>
+            </div>
+
+          </div>
+
+          <p className="afpm-v2-note">
+            Original ML scores are preserved.
+            Structural rules provide additional risk evidence.
+            Analysis assumes a standalone prompt.
+          </p>
+
           <h3>
             {result.risks.filter(r => r.flagged).length}
             {" / "}6 structural risk flags
           </h3>
 
-          {result.risks.map(risk => (
+          
+      <AnimatedChart
+        title="Original ML risk scores"
+        color="#bd9aff"
+        max={100}
+        unit="%"
+        vertical
+        data={result!.risks.map(risk => ({
+          label: risk.label.replaceAll("_", " "),
+          value: risk.score * 100,
+          color: risk.flagged ? "#ff6633" : "#bd9aff"
+        }))}
+      />
+    
+{result.risks.map(risk => (
             <div className="afpm-risk" key={risk.label}>
 
               <div className="afpm-risk-title">
@@ -174,6 +222,35 @@ export default function PredictionPanel({
                   left: `${risk.threshold * 100}%`
                 }} />
               </div>
+
+              <div className="afpm-v2-source">
+                <span>
+                  ML SCORE: {(risk.score * 100).toFixed(2)}%
+                </span>
+
+                <span>
+                  SOURCE: {risk.detection_source || "NONE"}
+                </span>
+              </div>
+
+              {risk.evidence?.map((item, index) => (
+
+                <div
+                  className="afpm-v2-evidence"
+                  key={index}
+                >
+
+                  <small>STRUCTURAL EVIDENCE</small>
+
+                  <p>{item.explanation}</p>
+
+                  {item.fragment && (
+                    <code>{item.fragment}</code>
+                  )}
+
+                </div>
+
+              ))}
 
               <small>
                 {risk.flagged ? "RISK FLAGGED" : "NOT FLAGGED"}

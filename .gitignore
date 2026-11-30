@@ -122,3 +122,29 @@ repair_arena.py
 autopsy-*.json
 prompt-genome.json
 
+
+# Private human annotation datasets
+backend/afpm/validation/
+
+# Local ML artifacts and credentials
+.env
+.env.*
+!.env.example
+*.joblib.tmp
+
+# Temporary installation scripts
+upgrade_visuals.py
+replace_research_chart.py
+install_efficiency.py
+
+# Backups and caches
+*.bak
+*-backup
+backup-*/
+__pycache__/
+*.pyc
+
+# Private experimental reports
+autopsy-*.json
+prompt-genome.json
+

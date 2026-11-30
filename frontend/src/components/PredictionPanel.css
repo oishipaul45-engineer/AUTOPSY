@@ -180,3 +180,85 @@
     color: #888491;
 }
 
+
+
+/* AFPM V2 - Hybrid structural evidence */
+
+.afpm-v2-comparison {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 14px;
+  margin: 22px 0;
+}
+
+.afpm-v2-comparison > div {
+  padding: 24px;
+  border: 1px solid #bd9aff40;
+  background: #bd9aff08;
+}
+
+.afpm-v2-comparison strong {
+  display: block;
+  font-size: clamp(32px, 5vw, 58px);
+  margin-top: 10px;
+  color: #bd9aff;
+  font-variant-numeric: tabular-nums;
+  animation: afpm-v2-appear .8s ease both;
+}
+
+.afpm-v2-note {
+  color: #b5a9c5;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.afpm-v2-source {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  color: #bd9aff;
+  font: 10px monospace;
+  margin: 12px 0;
+}
+
+.afpm-v2-evidence {
+  padding: 18px;
+  margin: 14px 0;
+  background: #ff916609;
+  border: 1px solid #ff916640;
+  border-left: 3px solid #ff9166;
+  animation: afpm-v2-appear .6s ease both;
+}
+
+.afpm-v2-evidence small {
+  color: #00ffcc;
+  font: 10px monospace;
+}
+
+.afpm-v2-evidence p {
+  color: #f5f5f0;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.afpm-v2-evidence code {
+  display: block;
+  padding: 12px;
+  background: #ffffff08;
+  color: #bd9aff;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@keyframes afpm-v2-appear {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .afpm-v2-comparison strong,
+  .afpm-v2-evidence {
+    animation: none;
+  }
+}

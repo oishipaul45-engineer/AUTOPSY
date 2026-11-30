@@ -128,3 +128,6 @@ app.include_router(genome_router)
 
 from app.arena import router as arena_router
 app.include_router(arena_router)
+
+from app.research import router as research_router
+app.include_router(research_router)

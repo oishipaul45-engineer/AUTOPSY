@@ -1,4 +1,6 @@
-﻿import ModelArena from "./components/ModelArena";
+import EfficiencyObservatory from "./components/EfficiencyObservatory";
+import ResearchLab from "./components/ResearchLab";
+import ModelArena from "./components/ModelArena";
 import PromptGenome from "./components/PromptGenome";
 import PredictionPanel from "./components/PredictionPanel";
 import InvestigationResults, { LiveProgress, HistoryArchive } from "./components/AdvancedResults";
@@ -523,6 +525,8 @@ function App() {
             <PredictionPanel prompt={prompt} onPromptChange={setPrompt} />
 <PromptGenome prompt={prompt} onPromptChange={setPrompt} investigation={investigation} />
 <ModelArena prompt={prompt} onPromptChange={setPrompt} />
+<ResearchLab prompt={prompt} onPromptChange={setPrompt} />
+<EfficiencyObservatory />
 <div className="lab-grid">
               <div className="lab-inputs">
                 <label>01 — ORIGINAL PROMPT</label>
@@ -625,6 +629,7 @@ function App() {
 }
 
 export default App;
+
 
 
 

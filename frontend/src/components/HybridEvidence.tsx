@@ -1,4 +1,5 @@
-﻿import "./HybridEvidence.css";
+import AnimatedChart from "./AnimatedChart";
+import "./HybridEvidence.css";
 
 export interface ValidationCheck {
   instruction: string;
@@ -111,7 +112,37 @@ export default function HybridEvidence({
         </div>
       )}
 
-      <div className="hybrid-breakdown">
+      
+      <AnimatedChart
+        title="Evidence score composition"
+        color="#ccff00"
+        max={100}
+        unit="/100"
+        data={[
+          {
+            label: "AI rubric",
+            value: aiScore ?? null,
+            color: "#bd9aff"
+          },
+          {
+            label: "Semantic quality",
+            value: semanticScore ?? null,
+            color: "#00ffcc"
+          },
+          {
+            label: "Deterministic compliance",
+            value: validation.compliance_score,
+            color: "#ffc247"
+          },
+          {
+            label: "Hybrid evidence",
+            value: hybridScore ?? null,
+            color: "#ccff00"
+          }
+        ]}
+      />
+    
+<div className="hybrid-breakdown">
 
         <small>SCORE BREAKDOWN</small>
 
