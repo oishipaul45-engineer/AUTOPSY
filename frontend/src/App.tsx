@@ -1,3 +1,4 @@
+import BenchmarkLab from "./components/BenchmarkLab";
 import EfficiencyObservatory from "./components/EfficiencyObservatory";
 import ResearchLab from "./components/ResearchLab";
 import ModelArena from "./components/ModelArena";
@@ -527,6 +528,7 @@ function App() {
 <ModelArena prompt={prompt} onPromptChange={setPrompt} />
 <ResearchLab prompt={prompt} onPromptChange={setPrompt} />
 <EfficiencyObservatory />
+<BenchmarkLab prompt={prompt} onPromptChange={setPrompt} />
 <div className="lab-grid">
               <div className="lab-inputs">
                 <label>01 — ORIGINAL PROMPT</label>
