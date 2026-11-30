@@ -1114,3 +1114,62 @@
 .workspace-drawer-footer {
   padding-top: 20px;
 }
+
+.workspace-engine-status {
+  color: #55594a;
+  border-top: 1px solid #20201e20;
+  border-bottom: 1px solid #20201e20;
+  padding: 12px 0;
+  font-size: 9px;
+}
+
+.workspace-engine-status i {
+  box-shadow: none;
+  animation: none;
+  width: 6px;
+  height: 6px;
+}
+
+.workspace-drawer-footer p {
+  color: #30302b;
+  font-size: 16px;
+  margin: 15px 0 7px;
+}
+
+.workspace-drawer-footer small {
+  color: #77766c;
+  font-size: 8px;
+}
+
+.workspace-overlay.visible {
+  backdrop-filter: blur(4px);
+  background: #00000065;
+}
+
+.workspace-drawer button:focus-visible {
+  outline: 1px solid #858f35;
+  outline-offset: 2px;
+}
+
+.workspace-drawer::-webkit-scrollbar {
+  width: 3px;
+}
+
+.workspace-drawer::-webkit-scrollbar-track {
+  background: #f6f3eb;
+}
+
+.workspace-drawer::-webkit-scrollbar-thumb {
+  background: #b6b5a9;
+  border-radius: 3px;
+}
+
+/* Match other logo placements */
+
+.diagnosis::after {
+  background-color: #f6f3eb;
+  background-size: contain;
+  background-position: center;
+  border: 1px solid #20201e20;
+  box-shadow: none;
+}
