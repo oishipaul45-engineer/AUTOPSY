@@ -25,3 +25,17 @@ class StructuralTests(unittest.TestCase):
                 'Must include "trust". Never use "trust".'
             )
         )
+
+    def test_unresolved_reference(self):
+
+        self.assertIn(
+            "missing_context",
+            self.flags("Give me the complete code.")
+        )
+
+    def test_vague_instruction(self):
+
+        self.assertIn(
+            "ambiguous_requirements",
+            self.flags("Make the design better.")
+        )
