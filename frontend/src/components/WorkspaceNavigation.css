@@ -1477,3 +1477,62 @@
   background: url("/autopsy-wordmark-dark.png")
     left center / contain no-repeat !important;
 }
+
+.workspace-drawer-header > div:not(.workspace-logo) {
+  display: none !important;
+}
+
+.workspace-drawer-header .workspace-close {
+  position: static !important;
+  flex-shrink: 0;
+  margin: 0 !important;
+  width: 28px;
+  height: 28px;
+}
+
+.workspace-drawer .workspace-section-label {
+  position: static !important;
+  margin: 0 0 14px !important;
+  padding: 0 !important;
+  flex-shrink: 0;
+  line-height: 1.6;
+}
+
+
+
+/* LABORATORY - EDITORIAL MODULE DESCRIPTIONS */
+
+.workspace-drawer .workspace-sub-link {
+  min-height: 43px;
+  padding: 6px 7px;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.workspace-drawer .workspace-sub-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1;
+  min-width: 0;
+  gap: 3px;
+}
+
+.workspace-sub-title {
+  color: #30302b;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.workspace-sub-description {
+  color: #77776d;
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: 0;
+}
+
+.workspace-drawer .workspace-sub-dot {
+  margin-top: 7px;
+}
