@@ -1,0 +1,41 @@
+import unittest
+import json
+
+from app.hybrid import extract_constraints
+from app.local_repair import (
+    compact_json,
+    strict_json,
+    try_local_repair
+)
+
+
+class LocalRepairTests(unittest.TestCase):
+
+    def test_remove_markdown_fence(self):
+
+        constraints = extract_constraints(
+            "Return valid JSON.", ""
+        )
+
+        original = '```json\n{"status":"online"}\n```'
+
+        result = try_local_repair(
+            original, constraints
+        )
+
+        self.assertIsNotNone(result)
+        self.assertEqual(
+            result["method"],
+            "remove_json_code_fence"
+        )
+
+    def test_preserve_json_data(self):
+
+        original = '{"message": "Hello world", "number": 42}'
+
+        compact = compact_json(original)
+
+        self.assertEqual(
+            json.loads(original),
+            json.loads(compact)
+        )
