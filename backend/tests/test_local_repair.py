@@ -116,3 +116,24 @@ class LocalRepairTests(unittest.TestCase):
         )
 
         self.assertIsNone(result)
+
+    def test_json_constant_rejected(self):
+
+        self.assertFalse(
+            strict_json('{"number":Infinity}')
+        )
+
+    def test_combined_constraints(self):
+
+        constraints = extract_constraints(
+            "Return valid JSON. Use under 12 characters.",
+            ""
+        )
+
+        result = try_local_repair(
+            '{"a":     1}',
+            constraints
+        )
+
+        self.assertIsNotNone(result)
+        self.assertEqual(result["output"], '{"a":1}')
