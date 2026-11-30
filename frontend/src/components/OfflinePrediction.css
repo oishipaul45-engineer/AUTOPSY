@@ -169,3 +169,23 @@
   color: #c6acec;
 }
 
+@keyframes local-risk-grow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@media(max-width:750px) {
+  .local-prediction-metrics {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+
+  .local-risk-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .local-risk-bar {
+    animation: none;
+  }
+}
