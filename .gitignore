@@ -1,0 +1,27 @@
+
+# AUTOPSY local artifacts
+.env
+.env.*
+!.env.example
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+dist/
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.sqlite3-*
+backup-*/
+backups/
+autopsy-*.json
+first-investigation.json
+select_model.py
+diagnose_gemini.py
+test_gemini.py
+*.key
+*.pem
+*.log
