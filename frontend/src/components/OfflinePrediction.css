@@ -146,3 +146,26 @@
   white-space: pre-wrap;
 }
 
+.local-uncertainty {
+  padding: 18px;
+  border: 1px solid #ffc24730;
+}
+
+.local-uncertainty > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #ffc247;
+  margin-bottom: 12px;
+}
+
+.local-uncertainty strong {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.local-uncertainty summary {
+  font-size: 12px;
+  color: #c6acec;
+}
+
