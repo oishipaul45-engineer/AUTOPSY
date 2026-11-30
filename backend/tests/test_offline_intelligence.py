@@ -1,0 +1,51 @@
+import unittest
+
+from unittest.mock import patch
+
+from app.offline_prediction import run_local_prediction
+from app.offline import OfflineRequest, diagnose
+
+
+class OfflineIntelligenceTests(unittest.TestCase):
+
+    def test_local_classifier_without_network(self):
+
+        with patch(
+            "socket.socket.connect",
+            side_effect=AssertionError("Network forbidden")
+        ), patch(
+            "socket.socket.connect_ex",
+            side_effect=AssertionError("Network forbidden")
+        ):
+
+            result = run_local_prediction(
+                "Explain artificial intelligence."
+            )
+
+        self.assertEqual(
+            result["status"], "available", result
+        )
+
+        self.assertEqual(
+            len(result["prediction"]["risks"]), 6
+        )
+
+        self.assertEqual(result["external_api_calls"], 0)
+
+    def test_prediction_score_ranges(self):
+
+        result = run_local_prediction(
+            "Give me the complete code."
+        )
+
+        self.assertEqual(
+            result["status"], "available", result
+        )
+
+        for risk in result["prediction"]["risks"]:
+
+            self.assertGreaterEqual(risk["score"], 0)
+            self.assertLessEqual(risk["score"], 1)
+
+            self.assertGreaterEqual(risk["threshold"], 0)
+            self.assertLessEqual(risk["threshold"], 1)
