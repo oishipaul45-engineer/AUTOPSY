@@ -1,3 +1,5 @@
+import UncertaintyPanel from "./UncertaintyPanel";
+import type { Uncertainty } from "./UncertaintyPanel";
 import AnimatedChart from "./AnimatedChart";
 import { useEffect, useState } from "react";
 import { BrainCircuit, Cpu, ScanLine } from "lucide-react";
@@ -14,6 +16,8 @@ interface Risk {
   ml_flagged?: boolean;
   rule_flagged?: boolean;
   detection_source?: string;
+  evidence_state?: string;
+  evidence_explanation?: string;
   evidence?: {
     label: string;
     rule: string;
@@ -23,6 +27,7 @@ interface Risk {
 }
 
 interface Prediction {
+  uncertainty?: Uncertainty;
   model: string;
   risks: Risk[];
   disclaimer: string;
@@ -158,6 +163,10 @@ export default function PredictionPanel({
       {current && (
         <div className="afpm-results">
 
+          {result.uncertainty && (
+            <UncertaintyPanel data={result.uncertainty} />
+          )}
+
           <div className="afpm-v2-comparison">
 
             <div>
@@ -232,6 +241,17 @@ export default function PredictionPanel({
                   SOURCE: {risk.detection_source || "NONE"}
                 </span>
               </div>
+
+              {risk.evidence_state && (
+                <div className="afpm-evidence-state">
+                  <strong>
+                    {risk.evidence_state
+                      .replaceAll("_", " ")
+                      .toUpperCase()}
+                  </strong>
+                  <p>{risk.evidence_explanation}</p>
+                </div>
+              )}
 
               {risk.evidence?.map((item, index) => (
 
