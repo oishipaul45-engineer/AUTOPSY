@@ -56,3 +56,17 @@ class ConstraintTests(unittest.TestCase):
         )
         self.assertEqual(result["character_count"], 1)
         self.assertEqual(result["compliance_score"], 100)
+
+    def test_valid_json(self):
+        result = self.validate(
+            "Return valid JSON.",
+            '{"status":"online"}'
+        )
+        self.assertEqual(result["compliance_score"], 100)
+
+    def test_invalid_json(self):
+        result = self.validate(
+            "Return valid JSON.",
+            '{"status":}'
+        )
+        self.assertEqual(result["compliance_score"], 0)
