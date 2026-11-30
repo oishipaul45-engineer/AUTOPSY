@@ -1,0 +1,359 @@
+.validation-panel {
+  background: #101510;
+  color: #f5f5f0;
+  border: 1px solid #cbf64040;
+  border-top: 3px solid #cbf640;
+  padding: clamp(20px,4vw,45px);
+  margin: 30px 0;
+  min-width: 0;
+}
+
+.validation-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  color: #cbf640;
+}
+
+.validation-panel small {
+  color: #cbf640;
+  font: 10px/1.8 monospace;
+  letter-spacing: .7px;
+}
+
+.validation-panel h2 {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: clamp(55px,8vw,110px);
+  font-weight: 400;
+  line-height: 1;
+  margin: 24px 0;
+}
+
+.validation-panel h3 {
+  font-weight: 400;
+  font-size: 27px;
+  margin: 30px 0 20px;
+}
+
+.validation-panel p {
+  color: #b9c2af;
+  font-size: 13px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.validation-settings,
+.validation-categories {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 14px;
+  margin: 24px 0;
+}
+
+.validation-settings label {
+  color: #cbf640;
+  font: 10px/1.7 monospace;
+}
+
+.validation-settings select {
+  width: 100%;
+  box-sizing: border-box;
+  display: block;
+  background: #080b08;
+  border: 1px solid #cbf64040;
+  color: #f5f5f0;
+  font: 12px monospace;
+  padding: 16px;
+  margin-top: 10px;
+}
+
+.validation-categories > div {
+  padding: 18px;
+  border: 1px solid #ffffff15;
+  opacity: .35;
+}
+
+.validation-categories > div.selected {
+  border-color: #cbf64040;
+  background: #cbf64008;
+  opacity: 1;
+}
+
+.validation-categories span {
+  color: #a3b391;
+  font: 10px monospace;
+}
+
+.validation-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px;
+  margin: 24px 0;
+  border: 1px solid #cbf64030;
+  color: #cbf640;
+  font: 11px/1.8 monospace;
+}
+
+.validation-option input {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  accent-color: #cbf640;
+}
+
+.validation-metrics {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 14px;
+  margin: 24px 0;
+}
+
+.validation-metrics > div {
+  padding: clamp(16px,3vw,28px);
+  min-width: 0;
+  background: #cbf64005;
+  border: 1px solid #cbf64030;
+  animation: validation-enter .8s ease both;
+}
+
+.validation-metrics strong {
+  display: block;
+  color: #cbf640;
+  font-size: clamp(26px,4vw,52px);
+  font-variant-numeric: tabular-nums;
+  margin-top: 14px;
+  overflow-wrap: anywhere;
+}
+
+.validation-run {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+  padding: 20px;
+  border: 0;
+  margin-top: 22px;
+  background: #cbf640;
+  color: #101510;
+  font: bold 12px/1.7 monospace;
+  letter-spacing: .7px;
+}
+
+.validation-run:disabled {
+  opacity: .4;
+}
+
+.validation-report {
+  padding-top: 30px;
+  margin-top: 30px;
+  border-top: 1px solid #cbf64030;
+}
+
+.validation-effect {
+  padding: 25px;
+  margin: 25px 0;
+  border: 1px solid #cbf64060;
+  background: #cbf64008;
+}
+
+.validation-effect strong {
+  display: block;
+  color: #cbf640;
+  font-size: clamp(25px,4vw,48px);
+  margin-top: 16px;
+}
+
+.validation-chart {
+  border: 1px solid #cbf64030;
+  padding: clamp(14px,3vw,30px);
+  margin: 25px 0;
+}
+
+.validation-chart-grid {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding-top: 40px;
+}
+
+.validation-chart-group {
+  flex: 1;
+  min-width: 105px;
+}
+
+.validation-bars {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  height: 220px;
+  background: repeating-linear-gradient(
+    to top,
+    #ffffff10 0,
+    #ffffff10 1px,
+    transparent 1px,
+    transparent 55px
+  );
+  border-bottom: 1px solid #ffffff30;
+}
+
+.validation-bar-track {
+  width: 34%;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+}
+
+.validation-bar-track span {
+  position: absolute;
+  top: -22px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font: 10px monospace;
+  color: #f5f5f0;
+}
+
+.validation-bar {
+  width: 100%;
+  min-height: 0;
+  transform-origin: bottom;
+  animation: validation-grow 1.5s ease both;
+}
+
+.validation-chart-group p {
+  font: 10px/1.7 monospace;
+  text-align: center;
+  min-height: 35px;
+}
+
+.validation-legend {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  font: 11px monospace;
+  margin-top: 20px;
+}
+
+.validation-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.validation-filters button {
+  background: transparent;
+  border: 1px solid #cbf64030;
+  padding: 12px 16px;
+  color: #cbf640;
+  font: 11px monospace;
+}
+
+.validation-filters button.active {
+  background: #cbf640;
+  color: #101510;
+}
+
+.validation-panel details {
+  padding: 18px;
+  margin: 15px 0;
+  border: 1px solid #cbf64025;
+}
+
+.validation-panel summary {
+  color: #cbf640;
+  font: 11px/1.8 monospace;
+}
+
+.validation-panel summary strong {
+  margin-left: 16px;
+}
+
+.validation-evidence {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 14px;
+}
+
+.validation-candidate {
+  min-width: 0;
+  margin: 15px 0;
+  padding: 18px;
+  border: 1px solid #ffffff15;
+  background: #ffffff04;
+}
+
+.validation-candidate pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 12px/1.8 monospace;
+  color: #d7dfcf;
+}
+
+.validation-check {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font: 11px/1.8 monospace;
+  padding: 12px 0;
+  border-top: 1px solid #ffffff15;
+}
+
+.validation-loading {
+  height: 4px;
+  overflow: hidden;
+  margin-top: 16px;
+  background: #ffffff15;
+}
+
+.validation-loading i {
+  display: block;
+  width: 30%;
+  height: 4px;
+  background: #cbf640;
+  animation: validation-scan 1.5s linear infinite;
+}
+
+.validation-panel .validation-error {
+  border-left: 3px solid #ff9166;
+  padding: 16px;
+  color: #ff9166;
+  background: #ff916608;
+}
+
+@keyframes validation-scan {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(340%); }
+}
+
+@keyframes validation-grow {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+@keyframes validation-enter {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 800px) {
+  .validation-settings,
+  .validation-evidence {
+    grid-template-columns: 1fr;
+  }
+
+  .validation-categories {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .validation-loading i,
+  .validation-bar,
+  .validation-metrics > div {
+    animation: none;
+  }
+}
