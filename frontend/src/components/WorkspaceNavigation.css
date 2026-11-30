@@ -1236,3 +1236,58 @@
 .workspace-brand .workspace-wordmark {
   display: none;
 }
+
+.workspace-menu-icon {
+  color: #eae7dd;
+}
+
+.workspace-launch {
+  background: transparent;
+  border: 1px solid #cbf64070;
+  color: #cbf640;
+  border-radius: 2px;
+  padding: 11px 15px;
+  box-shadow: none;
+}
+
+.workspace-drawer {
+  width: min(310px,94vw);
+  background: #f6f3eb;
+  color: #20201e;
+  padding: 20px 17px;
+  box-shadow: 15px 0 60px #00000030;
+  border-right: 1px solid #d8d5cb;
+  scrollbar-width: thin;
+  scrollbar-color: #aaa99e transparent;
+}
+
+.workspace-drawer-header {
+  min-height: 0;
+  padding-bottom: 17px;
+  margin-bottom: 16px;
+  gap: 8px;
+}
+
+.workspace-drawer-header .workspace-logo {
+  width: 205px;
+  height: 65px;
+  border: 0;
+  border-radius: 0;
+  background: url("/autopsy-wordmark-dark.png")
+    left center / contain no-repeat;
+  box-shadow: none;
+}
+
+.workspace-drawer-header .workspace-logo img,
+.workspace-drawer-header .workspace-wordmark,
+.workspace-drawer-header small {
+  display: none;
+}
+
+.workspace-close {
+  width: 28px;
+  height: 28px;
+  background: transparent;
+  color: #20201e;
+  border: 1px solid #20201e20;
+}
