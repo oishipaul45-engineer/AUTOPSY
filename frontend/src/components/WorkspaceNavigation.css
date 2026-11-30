@@ -928,3 +928,59 @@
   transform: none;
   box-shadow: none;
 }
+
+.workspace-brand .workspace-wordmark,
+.workspace-drawer-header .workspace-wordmark,
+.workspace-drawer-header small {
+  display: none;
+}
+
+.workspace-menu-icon {
+  color: #f5f5f0;
+  margin-left: 3px;
+  width: 16px;
+  height: 16px;
+}
+
+/* Ivory drawer */
+
+.workspace-drawer {
+  width: min(320px, 94vw);
+  background: #f6f3eb;
+  color: #20201e;
+  padding: 20px;
+  border: 0;
+  box-shadow: 20px 0 80px #00000030;
+  scrollbar-width: thin;
+  scrollbar-color: #b6b5a9 #f6f3eb;
+}
+
+.workspace-drawer-header {
+  min-height: 85px;
+  padding: 0 0 20px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #20201e20;
+}
+
+.workspace-drawer-header .workspace-logo {
+  width: 215px;
+  height: 82px;
+  background: transparent;
+  border-radius: 0;
+}
+
+.workspace-drawer-header .workspace-logo img {
+  mix-blend-mode: multiply;
+}
+
+.workspace-close {
+  display: grid;
+  place-items: center;
+  border: 1px solid #20201e25;
+  background: transparent;
+  color: #20201e;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
