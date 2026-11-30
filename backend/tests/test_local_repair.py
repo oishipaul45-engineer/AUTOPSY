@@ -90,3 +90,29 @@ class LocalRepairTests(unittest.TestCase):
             result["validation"]["compliance_score"],
             100
         )
+
+    def test_invalid_json_not_repaired(self):
+
+        constraints = extract_constraints(
+            "Return valid JSON.", ""
+        )
+
+        result = try_local_repair(
+            '{"broken":}',
+            constraints
+        )
+
+        self.assertIsNone(result)
+
+    def test_no_unsupported_word_repair(self):
+
+        constraints = extract_constraints(
+            "Use exactly 10 words.", ""
+        )
+
+        result = try_local_repair(
+            "Only two",
+            constraints
+        )
+
+        self.assertIsNone(result)
