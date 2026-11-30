@@ -112,3 +112,17 @@ class ConstraintTests(unittest.TestCase):
             "Use exactly 10 words."
         )
         self.assertEqual(len(constraints), 1)
+
+    def test_numeric_conflict(self):
+        constraints = extract_constraints(
+            "Use exactly 50 words. Use under 20 words.",
+            ""
+        )
+        self.assertEqual(len(detect_conflicts(constraints)), 1)
+
+    def test_compatible_constraints(self):
+        constraints = extract_constraints(
+            "Use at least 5 words and at most 10 words.",
+            ""
+        )
+        self.assertEqual(detect_conflicts(constraints), [])
