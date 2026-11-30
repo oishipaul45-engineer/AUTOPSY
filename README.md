@@ -31,14 +31,14 @@ The goal is not to guarantee a better prompt, but to make proposed improvements 
 
 | Instrument | Purpose |
 | --- | --- |
-| ðŸ§¬ Prompt DNA | Inspect tested spans and their observed score differences. |
-| ðŸ”¬ Semantic dissection | Propose exact-span removals or replacements with explicit hypotheses. |
-| ðŸ§ª Controlled replay | Generate outputs for the original prompt and isolated variations. |
-| âš–ï¸ Comparative evaluation | Score anonymized responses against a shared task and expected result. |
-| ðŸ•¸ï¸ Experiment topology | Explore branching experiments and inspect individual specimens. |
-| ðŸ©¹ Reconstruction | Propose exact-span edits, record rationales and independently replay the resulting prompt. |
-| ðŸ—ƒï¸ Evidence archive | Store completed investigations locally in SQLite. |
-| ðŸ“„ Evidence export | Preserve machine-readable case reports and inspect actual outputs. |
+| 🧬 Prompt DNA | Inspect tested spans and their observed score differences. |
+| 🔍 Semantic dissection | Propose exact-span removals or replacements with explicit hypotheses. |
+| 🧪 Controlled replay | Generate outputs for the original prompt and isolated variations. |
+| ⚖️ Comparative evaluation | Score anonymized responses against a shared task and expected result. |
+| 🕸️ Experiment topology | Explore branching experiments and inspect individual specimens. |
+| 🧩 Reconstruction | Propose exact-span edits, record rationales and independently replay the resulting prompt. |
+| 🗃️ Evidence archive | Store completed investigations locally in SQLite. |
+| 📄 Evidence export | Preserve machine-readable case reports and inspect actual outputs. |
 
 ## 03 / Architecture
 
