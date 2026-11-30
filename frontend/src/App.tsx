@@ -1,3 +1,5 @@
+import WorkspaceNavigation from "./components/WorkspaceNavigation";
+import ValidationLab from "./components/ValidationLab";
 import InteractionLab from "./components/InteractionLab";
 import BreakEvenLab from "./components/BreakEvenLab";
 import RepairLab from "./components/RepairLab";
@@ -123,8 +125,30 @@ const fragments = [
 ];
 
 function App() {
-  const [page, setPage] = useState<"home" | "lab" | "repair" | "efficiency" | "interaction">("home");
+  const [page, setPage] = useState<"home" | "lab" | "repair" | "efficiency" | "interaction" | "validation">("home");
   const [selected, setSelected] = useState(0);
+
+  const [sectionTarget, setSectionTarget] =
+    useState<{id: string; stamp: number} | null>(null);
+
+  function navigateToSection(id: string) {
+    setPage("lab");
+    setSectionTarget({id, stamp: Date.now()});
+  }
+
+  useEffect(() => {
+    if (page !== "lab" || !sectionTarget) return;
+
+    const frame = requestAnimationFrame(() => {
+      document.getElementById(sectionTarget.id)
+        ?.scrollIntoView({
+          behavior: "smooth",
+          block: "start"
+        });
+    });
+
+    return () => cancelAnimationFrame(frame);
+  }, [page, sectionTarget]);
   const [prompt, setPrompt] = useState("");
   const [repairPrompt, setRepairPrompt] = useState("");
   const [output, setOutput] = useState("");
@@ -169,7 +193,7 @@ function App() {
     return () => window.removeEventListener("pointermove", move);
   }, []);
 
-  function navigate(target: "home" | "lab" | "repair" | "efficiency" | "interaction") {
+  function navigate(target: "home" | "lab" | "repair" | "efficiency" | "interaction" | "validation") {
     setPage(target);
     window.scrollTo({ top: 0, behavior: "instant" });
   }
@@ -215,64 +239,14 @@ function App() {
         <Crosshair size={25} strokeWidth={1} />
       </div>
 
-      <header className="navigation">
-        <button className="brand" onClick={() => navigate("home")}>
-          <Activity size={26} />
-          AUTOPSY<span>.</span>
-        </button>
+      
+      <WorkspaceNavigation
+        page={page}
+        navigate={navigate}
+        navigateToSection={navigateToSection}
+        engineOnline={engineOnline}
+      />
 
-        <div className="nav-center">
-          <span className="status-dot" />
-          LANGUAGE FORENSICS / V.01
-        </div>
-
-        <nav>
-          <button onClick={() => navigate("home")}>Index</button>
-          <button onClick={() => navigate("lab")}>Laboratory</button>
-
-          <button
-            className={page === "repair" ? "acre-nav active" : "acre-nav"}
-            aria-current={page === "repair" ? "page" : undefined}
-            onClick={() => navigate("repair")}
-          >
-            Adaptive Repair
-          </button>
-
-          <button
-            className={
-              page === "efficiency"
-                ? "efficiency-nav active"
-                : "efficiency-nav"
-            }
-            aria-current={
-              page === "efficiency"
-                ? "page" : undefined
-            }
-            onClick={() => navigate("efficiency")}
-          >
-            Efficiency
-          </button>
-
-          <button
-            className={
-              page === "interaction"
-                ? "interaction-nav active"
-                : "interaction-nav"
-            }
-            aria-current={
-              page === "interaction"
-                ? "page" : undefined
-            }
-            onClick={() => navigate("interaction")}
-          >
-            Interaction Lab
-          </button>
-        </nav>
-
-        <button className="nav-launch" onClick={() => navigate("lab")}>
-          Launch Autopsy <ArrowUpRight size={15} />
-        </button>
-      </header>
 
       {page === "home" ? (
         <main>
@@ -514,6 +488,101 @@ function App() {
             </button>
           </section>
         </main>
+      ) : page === "validation" ? (
+
+        <main className="validation-workspace">
+
+          <div className="acre-workspace-top">
+
+            <div className="lab-breadcrumb">
+              Workspace <ChevronRight size={14} />
+              Validation
+            </div>
+
+            <button
+              className="validation-back"
+              onClick={() => navigate("lab")}
+            >
+              Back to Laboratory
+            </button>
+
+          </div>
+
+          <div className="validation-index">
+
+            <span>WORKSPACE / 005</span>
+
+            <span>
+              {engineOnline
+                ? "ENGINE ONLINE"
+                : "ENGINE OFFLINE"}
+            </span>
+
+          </div>
+
+          <div className="validation-hero">
+
+            <div>
+
+              <small>
+                EMPIRICAL RESEARCH / AUTOPSY
+              </small>
+
+              <h1>
+                Evidence over<br />
+                assumptions<span>.</span>
+              </h1>
+
+              <p>
+                Reproducible experiments.
+                Measurable outcomes.
+                Transparent limitations.
+              </p>
+
+            </div>
+
+            <svg
+              viewBox="0 0 320 300"
+              className="validation-hero-visual"
+              aria-hidden="true"
+            >
+
+              {Array.from({length: 36}, (_,i) => (
+
+                <rect
+                  key={i}
+                  x={35 + (i % 6) * 43}
+                  y={20 + Math.floor(i / 6) * 43}
+                  width="34"
+                  height="34"
+                  rx="2"
+                  fill="#cbf640"
+                  opacity={.08 + ((i * 7) % 9) / 15}
+                  className="validation-hero-cell"
+                  style={{
+                    animationDelay: `${i * .08}s`
+                  }}
+                />
+
+              ))}
+
+              <text
+                x="160" y="295"
+                textAnchor="middle"
+                fill="#cbf640"
+                fontSize="10"
+              >
+                ILLUSTRATIVE EVIDENCE MATRIX
+              </text>
+
+            </svg>
+
+          </div>
+
+          <ValidationLab />
+
+        </main>
+
       ) : page === "interaction" ? (
 
         <main className="interaction-workspace">
@@ -883,7 +952,8 @@ function App() {
               Submit a failed prompt and define the result you expected.
             </p>
 
-            <HistoryArchive busy={loading} revision={investigation?.case_id || ""} onOpen={(report) => {
+            <div id="lab-archive" className="lab-section-anchor">
+<HistoryArchive busy={loading} revision={investigation?.case_id || ""} onOpen={(report) => {
               setInvestigation(report);
               setPrompt(report.original_prompt);
               setOutput(report.failed_output);
@@ -892,15 +962,28 @@ function App() {
               setRuns(String(report.repeats));
               setMessage("Saved investigation loaded.");
             }} />
+</div>
             <p className="live-muted">Prompts and outputs are sent to Gemini for processing and saved to the local evidence archive. Avoid sensitive information.</p>
-            <PredictionPanel prompt={prompt} onPromptChange={setPrompt} />
+            <div id="lab-prediction" className="lab-section-anchor">
+<PredictionPanel prompt={prompt} onPromptChange={setPrompt} />
+</div>
+<div id="lab-genome" className="lab-section-anchor">
 <PromptGenome prompt={prompt} onPromptChange={setPrompt} investigation={investigation} />
+</div>
+<div id="lab-arena" className="lab-section-anchor">
 <ModelArena prompt={prompt} onPromptChange={setPrompt} />
+</div>
+<div id="lab-research" className="lab-section-anchor">
 <ResearchLab prompt={prompt} onPromptChange={setPrompt} />
+</div>
+<div id="lab-efficiency" className="lab-section-anchor">
 <EfficiencyObservatory />
+</div>
+<div id="lab-benchmark" className="lab-section-anchor">
 <BenchmarkLab prompt={prompt} onPromptChange={setPrompt} />
+</div>
 
-<div className="lab-grid">
+<div id="lab-investigation" className="lab-grid lab-section-anchor">
               <div className="lab-inputs">
                 <label>01 — ORIGINAL PROMPT</label>
                 <textarea
