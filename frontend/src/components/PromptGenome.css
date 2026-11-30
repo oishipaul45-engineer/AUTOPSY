@@ -1,0 +1,260 @@
+﻿.genome-panel {
+  background: #19131d;
+  color: #f5f5f0;
+  border: 1px solid #ff79da40;
+  border-top: 3px solid #ff79da;
+  padding: clamp(20px, 4vw, 44px);
+  margin: 25px 0;
+  min-width: 0;
+}
+
+.genome-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #ff79da;
+  font: 11px monospace;
+}
+
+.genome-panel h2 {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: clamp(36px, 6vw, 80px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -2px;
+  margin: 22px 0;
+}
+
+.genome-panel h2 span {
+  color: #ff79da;
+}
+
+.genome-muted {
+  color: #b5b9af;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.genome-input {
+  width: 100%;
+  min-height: 130px;
+  padding: 18px;
+  background: #10110e;
+  color: #f5f5f0;
+  border: 1px solid #ff79da45;
+  box-sizing: border-box;
+  font: inherit;
+  font-size: 15px;
+  resize: vertical;
+  margin-top: 16px;
+}
+
+.genome-input:focus {
+  outline: 1px solid #ff79da;
+}
+
+.genome-primary {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #ff79da;
+  color: #10110e;
+  border: 0;
+  padding: 18px;
+  margin: 15px 0;
+  font: bold 12px monospace;
+}
+
+.genome-primary:disabled {
+  opacity: .45;
+}
+
+.genome-primary:hover:not(:disabled) {
+  background: #ccff00;
+}
+
+.genome-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 24px 0;
+}
+
+.genome-metrics > div {
+  background: #ffffff06;
+  border: 1px solid #ffffff20;
+  padding: 18px;
+}
+
+.genome-panel small {
+  color: #b5b9af;
+  font: 10px/1.6 monospace;
+  overflow-wrap: anywhere;
+}
+
+.genome-metrics strong {
+  display: block;
+  color: #ff79da;
+  font-size: 36px;
+  margin-top: 8px;
+}
+
+.genome-canvas {
+  height: 540px;
+  background: #10110e;
+  border: 1px solid #ff79da30;
+  overflow: hidden;
+}
+
+.genome-node {
+  display: grid;
+  gap: 8px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.genome-node strong {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.genome-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin: 16px 0;
+  font: 10px monospace;
+  text-transform: uppercase;
+}
+
+.genome-inspector,
+.genome-relations {
+  padding: 24px;
+  background: #ffffff05;
+  border: 1px solid #ffffff20;
+  margin: 18px 0;
+}
+
+.genome-inspector h3,
+.genome-relations h3 {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: 34px;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+
+.genome-inspector p,
+.genome-relation p {
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.genome-relation {
+  display: block;
+  text-align: left;
+  width: 100%;
+  padding: 16px;
+  margin: 10px 0;
+  background: #10110e;
+  color: #f5f5f0;
+  border: 1px solid #ffffff20;
+  border-left: 3px solid;
+}
+
+.genome-relation:hover {
+  background: #ffffff09;
+}
+
+.genome-warning {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 18px;
+  margin: 15px 0;
+  color: #ff9166;
+  background: #ff510015;
+  border-left: 3px solid #ff5100;
+}
+
+.genome-measured {
+  background: #ccff0010;
+  border: 1px solid #ccff0030;
+  padding: 18px;
+  margin-top: 16px;
+}
+
+.genome-measured strong {
+  display: block;
+  color: #ccff00;
+  font-size: 26px;
+  margin-top: 8px;
+}
+
+.genome-export {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: transparent;
+  border: 1px solid #ff79da60;
+  color: #ff79da;
+  padding: 12px 20px;
+}
+
+@media (max-width: 650px) {
+  .genome-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .genome-canvas {
+    height: 400px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .genome-panel * {
+    animation: none !important;
+  }
+}
+
+.genome-canvas {
+    position: relative;
+    width: 100%;
+    height: 540px;
+    overflow: hidden;
+}
+
+.genome-canvas .react-flow {
+    width: 100%;
+    height: 100%;
+}
+
+.genome-canvas .react-flow__minimap {
+    position: absolute !important;
+    bottom: 15px !important;
+    right: 15px !important;
+    width: 140px !important;
+    height: 90px !important;
+    background: #18131f !important;
+    border: 1px solid #bd9aff60;
+    border-radius: 4px;
+}
+
+.genome-canvas .react-flow__controls {
+    background: #18131f;
+    border: 1px solid #bd9aff60;
+}
+
+.genome-canvas .react-flow__controls-button {
+    background: #18131f;
+    color: #bd9aff;
+    border-bottom: 1px solid #ffffff15;
+    fill: #bd9aff;
+}
+
+.genome-canvas .react-flow__controls-button:hover {
+    background: #30243e;
+}
+
