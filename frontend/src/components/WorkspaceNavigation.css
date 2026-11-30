@@ -1367,3 +1367,62 @@
   padding: 5px 8px;
   border: 0;
 }
+
+.workspace-sub-link:hover {
+  background: #e8edc9;
+  color: #20201e !important;
+}
+
+.workspace-sub-dot {
+  background: #77766c;
+  width: 3px;
+  height: 3px;
+}
+
+.workspace-sub-link:hover .workspace-sub-dot {
+  background: #8fa900;
+}
+
+.workspace-drawer-footer {
+  padding-top: 15px;
+}
+
+.workspace-engine-status {
+  font-size: 9px;
+  color: #46483f;
+  border-top: 1px solid #d5d2c8;
+  border-bottom: 0;
+}
+
+.workspace-drawer-footer p {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: 18px;
+  color: #30302b;
+}
+
+.workspace-drawer-footer small {
+  color: #77766c;
+}
+
+.workspace-overlay.visible {
+  backdrop-filter: blur(3px);
+  background: #00000055;
+}
+
+/* Proper monogram instead of cropped wordmark */
+
+.diagnosis::before {
+  content: none !important;
+}
+
+.diagnosis::after {
+  width: 48px !important;
+  height: 48px !important;
+  right: 22px !important;
+  bottom: 22px !important;
+  background: url("/autopsy-monogram.svg")
+    center / contain no-repeat !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
