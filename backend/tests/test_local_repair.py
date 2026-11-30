@@ -39,3 +39,24 @@ class LocalRepairTests(unittest.TestCase):
             json.loads(original),
             json.loads(compact)
         )
+
+    def test_preserve_string_whitespace(self):
+
+        original = '{"message": "a   b"}'
+
+        compact = compact_json(original)
+
+        self.assertIn("a   b", compact)
+
+    def test_preserve_escaped_quotes(self):
+
+        original = json.dumps({
+            "message": 'He said "hello".'
+        })
+
+        compact = compact_json(original)
+
+        self.assertEqual(
+            json.loads(compact),
+            json.loads(original)
+        )
