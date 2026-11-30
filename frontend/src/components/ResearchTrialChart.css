@@ -1,0 +1,176 @@
+.rtc-panel {
+  background: #10110e;
+  border: 1px solid #ffc24740;
+  padding: clamp(18px, 4vw, 36px);
+  margin: 24px 0;
+  min-width: 0;
+}
+
+.rtc-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+  margin-bottom: 45px;
+}
+
+.rtc-heading small {
+  color: #ffc247;
+  font: 10px monospace;
+  letter-spacing: 1px;
+}
+
+.rtc-heading h3 {
+  color: #fff4de;
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: clamp(25px, 4vw, 44px);
+  font-weight: 400;
+  margin: 10px 0;
+}
+
+.rtc-heading button {
+  background: transparent;
+  color: #ffc247;
+  border: 1px solid #ffc24740;
+  padding: 10px 15px;
+  font: 10px monospace;
+}
+
+.rtc-layout {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.rtc-axis {
+  height: 280px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #a9a79d;
+  font: 11px monospace;
+  text-align: right;
+}
+
+.rtc-scroll {
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  padding-top: 30px;
+  margin-top: -30px;
+  padding-bottom: 42px;
+}
+
+.rtc-plot {
+  height: 280px;
+  display: grid;
+  gap: 12px;
+  min-width: 300px;
+  border-bottom: 1px solid #ffffff40;
+  background: repeating-linear-gradient(
+    to top,
+    #ffffff16 0,
+    #ffffff16 1px,
+    transparent 1px,
+    transparent 25%
+  );
+}
+
+.rtc-pair {
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(6px, 1vw, 15px);
+}
+
+.rtc-column {
+  width: 32%;
+  max-width: 85px;
+  position: relative;
+  transform: scaleY(0);
+  transform-origin: center bottom;
+  transition: filter .2s ease;
+}
+
+.rtc-column:hover {
+  filter: brightness(1.25);
+}
+
+.rtc-control {
+  background: linear-gradient(
+    0deg, #484b40, #b4b0a2
+  );
+}
+
+.rtc-experimental {
+  background: linear-gradient(
+    0deg, #805000, #ffc247
+  );
+  box-shadow: 0 0 30px #ffc24715;
+}
+
+.rtc-visible {
+  animation: rtc-rise 1.4s
+    cubic-bezier(.18,.75,.25,1) both;
+}
+
+.rtc-value {
+  position: absolute;
+  top: -26px;
+  width: 100%;
+  text-align: center;
+  color: #fff4de;
+  font: bold 13px monospace;
+}
+
+.rtc-experimental .rtc-value {
+  color: #ffc247;
+}
+
+.rtc-trial-label {
+  position: absolute;
+  bottom: -30px;
+  font: 10px monospace;
+  color: #b4b0a2;
+  white-space: nowrap;
+}
+
+.rtc-legend {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-top: 15px;
+  font: 11px monospace;
+}
+
+.rtc-legend span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rtc-legend i {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  background: #b4b0a2;
+}
+
+.rtc-legend span:last-child i {
+  background: #ffc247;
+}
+
+@keyframes rtc-rise {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rtc-column {
+    animation: none;
+    transform: none;
+  }
+}
