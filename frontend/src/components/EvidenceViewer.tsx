@@ -1,4 +1,14 @@
-import { useRef, useState } from "react";
+import { useRef, useState, useEffect } from "react";
+import {
+  readEvidence,
+  saveEvidence,
+  deleteEvidence
+} from '../services/evidenceStorage';
+import { fingerprintEvidence } from "../services/evidenceFingerprint";
+import { filterEvidence } from "../services/evidenceSearch";
+import type { EvidenceSort } from "../services/evidenceSearch";
+import type { EvidenceRecord as Evidence } from "../services/evidenceTypes";
+import "./PersistentEvidence.css";
 import {
   Archive, Upload, FileJson,
   Trash2, Download, Clock
@@ -7,13 +17,7 @@ import "./EvidenceViewer.css";
 
 type Data = Record<string, unknown>;
 
-interface Evidence {
-  id: string;
-  filename: string;
-  type: string;
-  importedAt: string;
-  data: Data;
-}
+
 
 interface Metric {
   label: string;
@@ -108,6 +112,46 @@ export default function EvidenceViewer() {
   const [active, setActive] = useState("");
 
   const [error, setError] = useState("");
+  const [ready, setReady] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [notice, setNotice] = useState("");
+  const [query, setQuery] = useState("");
+  const [type, setType] = useState("all");
+  const [sort, setSort] =
+    useState<EvidenceSort>("newest");
+
+  useEffect(() => {
+
+    let mounted = true;
+
+    readEvidence().then(items => {
+
+      if (!mounted) return;
+
+      setReports(items);
+      setReady(true);
+
+    }).catch(() => {
+
+      if (mounted) {
+        setError(
+          "Local archive unavailable. Check browser storage permissions."
+        );
+      }
+
+    });
+
+    return () => { mounted = false; };
+
+  }, []);
+
+  const types = Array.from(
+    new Set(reports.map(item => item.type))
+  ).sort();
+
+  const visibleReports = filterEvidence(
+    reports, query, type, sort
+  );
 
   const report = reports.find(
     item => item.id === active
@@ -124,79 +168,152 @@ export default function EvidenceViewer() {
       metric.value <= 100
   );
 
-  async function importReports(files: FileList | null) {
+  async function importReports(
+    files: FileList | null
+  ) {
 
-    if (!files) return;
+    if (!files || !ready || busy) return;
 
+    setBusy(true);
     setError("");
+    setNotice("");
 
     const imported: Evidence[] = [];
     const rejected: string[] = [];
+    let duplicates = 0;
 
-    for (const file of Array.from(files)) {
+    try {
 
-      try {
+      const fingerprints = new Set(
+        reports.map(item => item.fingerprint)
+      );
 
-        if (file.size > 10 * 1024 * 1024)
-          throw new Error("File exceeds 10 MB");
+      for (const file of Array.from(files)) {
 
-        const data = JSON.parse(
-          await file.text()
+        try {
+
+          if (file.size > 10 * 1024 * 1024)
+            throw new Error("File exceeds 10 MB");
+
+          const data = JSON.parse(
+            await file.text()
+          );
+
+          if (!data ||
+              typeof data !== "object" ||
+              Array.isArray(data))
+            throw new Error("Invalid report");
+
+          if (!data.protocol &&
+              !data.engine &&
+              !data.model &&
+              !data.mode)
+            throw new Error("Unrecognized report");
+
+          const fingerprint =
+            await fingerprintEvidence(data);
+
+          if (fingerprints.has(fingerprint)) {
+            duplicates++;
+            continue;
+          }
+
+          const record: Evidence = {
+            id: crypto.randomUUID(),
+            filename: file.name,
+            type: identify(data, file.name),
+            importedAt: new Date().toISOString(),
+            fingerprint,
+            data
+          };
+
+          try {
+
+            await saveEvidence(record);
+
+          } catch (error) {
+
+            if (error instanceof DOMException &&
+                error.name === "ConstraintError") {
+              duplicates++;
+              continue;
+            }
+
+            throw error;
+          }
+
+          fingerprints.add(fingerprint);
+          imported.push(record);
+
+        } catch {
+
+          rejected.push(file.name);
+
+        }
+      }
+
+      setReports(await readEvidence());
+
+      if (imported.length)
+        setActive(imported[0].id);
+
+      setNotice(
+        `${imported.length} saved / ${duplicates} duplicates skipped`
+      );
+
+      if (rejected.length)
+        setError(
+          `Could not import: ${rejected.join(", ")}`
         );
 
-        if (!data ||
-            typeof data !== "object" ||
-            Array.isArray(data))
-          throw new Error("Invalid report");
+    } catch {
 
-        if (!data.protocol &&
-            !data.engine &&
-            !data.model &&
-            !data.mode)
-          throw new Error("Unrecognized report");
+      setError("Unable to refresh local archive.");
 
-        imported.push({
-          id: crypto.randomUUID(),
-          filename: file.name,
-          type: identify(data, file.name),
-          importedAt: new Date().toISOString(),
-          data
-        });
+    } finally {
 
-      } catch {
+      setBusy(false);
 
-        rejected.push(file.name);
-
-      }
-    }
-
-    if (imported.length) {
-
-      setReports(previous =>
-        [...previous, ...imported]
-      );
-
-      setActive(imported[0].id);
+      if (input.current)
+        input.current.value = "";
 
     }
-
-    if (rejected.length)
-      setError(
-        `Could not import: ${rejected.join(", ")}`
-      );
-
-    if (input.current)
-      input.current.value = "";
   }
 
-  function remove(id: string) {
+  async function remove(id: string) {
 
-    setReports(previous =>
-      previous.filter(item => item.id !== id)
-    );
+    if (busy || !ready) return;
 
-    if (active === id)
-      setActive("");
+    if (!window.confirm(
+      "Permanently delete this locally stored report?"
+    )) return;
+
+    setBusy(true);
+    setError("");
+    setNotice("");
+
+    try {
+
+      await deleteEvidence(id);
+
+      setReports(previous =>
+        previous.filter(item => item.id !== id)
+      );
+
+      if (active === id)
+        setActive("");
+
+      setNotice("Report removed from local storage.");
+
+    } catch {
+
+      setError("Could not delete stored report.");
+
+    } finally {
+
+      setBusy(false);
+
+    }
 
   }
 
@@ -254,12 +371,17 @@ export default function EvidenceViewer() {
 
       <button
         className="evidence-upload"
+        disabled={!ready || busy}
         onClick={() => input.current?.click()}
       >
 
         <Upload size={23} />
 
-        <strong>Import experimental reports</strong>
+        <strong>
+          {busy
+            ? "Updating archive..."
+            : "Import experimental reports"}
+        </strong>
 
         <small>JSON FILES / UP TO 10 MB EACH</small>
 
@@ -271,9 +393,83 @@ export default function EvidenceViewer() {
         </p>
       )}
 
+      <div className="persistent-evidence-stats">
+
+        <div>
+          <small>STORED REPORTS</small>
+          <strong>{reports.length}</strong>
+        </div>
+
+        <div>
+          <small>REPORT TYPES</small>
+          <strong>{types.length}</strong>
+        </div>
+
+        <div>
+          <small>STORAGE</small>
+          <strong>{ready ? "LOCAL" : "WAITING"}</strong>
+        </div>
+
+      </div>
+
+      {notice && (
+        <p className="persistent-notice" role="status">
+          {notice}
+        </p>
+      )}
+
+      <div className="persistent-evidence-controls">
+
+        <input
+          value={query}
+          onChange={e => setQuery(e.target.value)}
+          placeholder="Search research reports..."
+          aria-label="Search reports"
+        />
+
+        <select
+          value={type}
+          onChange={e => setType(e.target.value)}
+          aria-label="Filter report type"
+        >
+          <option value="all">All report types</option>
+
+          {types.map(item => (
+            <option key={item} value={item}>
+              {item}
+            </option>
+          ))}
+
+        </select>
+
+        <select
+          value={sort}
+          onChange={e =>
+            setSort(e.target.value as EvidenceSort)
+          }
+          aria-label="Sort reports"
+        >
+          <option value="newest">Newest first</option>
+          <option value="oldest">Oldest first</option>
+          <option value="name">Name A-Z</option>
+        </select>
+
+      </div>
+
+      <small>
+        {visibleReports.length} MATCHING REPORTS
+      </small>
+
+      {ready && !visibleReports.length && (
+        <p className="persistent-empty">
+          No matching reports. Import a JSON experiment
+          or change the current filters.
+        </p>
+      )}
+
       <div className="evidence-library">
 
-        {reports.map(item => (
+        {visibleReports.map(item => (
 
           <div
             key={item.id}
@@ -289,12 +485,19 @@ export default function EvidenceViewer() {
               <div>
                 <strong>{item.type}</strong>
                 <small>{item.filename}</small>
+                <small>
+                  Imported: {
+                    new Date(item.importedAt)
+                      .toLocaleDateString()
+                  }
+                </small>
               </div>
 
             </button>
 
             <button
               aria-label={`Remove ${item.filename}`}
+              disabled={busy || !ready}
               onClick={() => remove(item.id)}
             >
               <Trash2 size={15} />
@@ -424,10 +627,11 @@ export default function EvidenceViewer() {
       )}
 
       <p className="evidence-disclaimer">
-        Imported files remain in browser memory for this
-        session. Report contents are displayed as supplied
-        and are not independently authenticated.
-        No external AI requests are made.
+        Reports are stored in this browser using IndexedDB
+        and survive ordinary page refreshes. They may be lost
+        if browser data is cleared. Export important reports
+        as backups. Imported evidence is not independently
+        authenticated. No external AI requests are made.
       </p>
 
     </section>
