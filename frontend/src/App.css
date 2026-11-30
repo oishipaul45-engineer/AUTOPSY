@@ -1795,3 +1795,467 @@ textarea, select {
     animation: none;
   }
 }
+
+
+/* Dedicated validation workspace */
+
+.navigation .validation-nav {
+  color: #cbf640;
+  white-space: nowrap;
+}
+
+.navigation .validation-nav.active {
+  border-bottom: 1px solid #cbf640;
+}
+
+.validation-workspace {
+  width: min(1440px,100%);
+  box-sizing: border-box;
+  margin: 0 auto;
+  min-height: 100vh;
+  padding: 120px clamp(20px,6vw,90px) 70px;
+}
+
+.validation-index {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+  color: #cbf640;
+  border-top: 1px solid #cbf64040;
+  padding: 20px 0;
+  margin-top: 35px;
+  font: 11px monospace;
+}
+
+.validation-back {
+  border: 1px solid #cbf64040;
+  background: transparent;
+  color: #cbf640;
+  padding: 12px 18px;
+  font: 11px monospace;
+}
+
+.validation-hero {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  align-items: center;
+  gap: 25px;
+  padding: 30px 0;
+}
+
+.validation-hero small {
+  color: #cbf640;
+  font: 11px monospace;
+  letter-spacing: 1px;
+}
+
+.validation-hero h1 {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: clamp(50px,7.5vw,115px);
+  font-weight: 400;
+  line-height: .92;
+  letter-spacing: -.035em;
+  color: #f5f5f0;
+  margin: 25px 0;
+}
+
+.validation-hero h1 span {
+  color: #cbf640;
+}
+
+.validation-hero p {
+  color: #b9c2af;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.validation-hero-visual {
+  display: block;
+  width: 100%;
+  max-width: 340px;
+  justify-self: center;
+}
+
+.validation-hero-cell {
+  animation: validation-cell 3s ease infinite;
+}
+
+@keyframes validation-cell {
+  0%,100% { fill-opacity: 1; }
+  50% { fill-opacity: .2; }
+}
+
+@media (max-width: 1350px) {
+  .navigation .nav-center {
+    display: none;
+  }
+
+  .navigation nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 700px) {
+  .validation-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .validation-workspace {
+    padding-top: 175px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .validation-hero-cell {
+    animation: none;
+  }
+}
+
+/* AUTOPSY - REFINED WORKSPACE SCALE */
+
+.acre-workspace,
+.efficiency-workspace,
+.interaction-workspace,
+.validation-workspace {
+  padding-top: 38px;
+  padding-bottom: 50px;
+}
+
+.acre-workspace-hero h1,
+.efficiency-hero h1,
+.interaction-hero h1,
+.validation-hero h1 {
+  font-size: clamp(40px,5vw,76px);
+  line-height: 1;
+  letter-spacing: -.035em;
+  margin: 18px 0;
+}
+
+.acre-panel h2,
+.be-panel h2,
+.interaction-panel h2,
+.validation-panel h2 {
+  font-size: clamp(30px,3.8vw,54px);
+  line-height: 1.1;
+  margin: 18px 0;
+}
+
+.acre-panel,
+.be-panel,
+.interaction-panel,
+.validation-panel {
+  padding: clamp(18px,2.5vw,30px);
+  margin-top: 22px;
+}
+
+.acre-workspace-hero,
+.efficiency-hero,
+.interaction-hero,
+.validation-hero {
+  padding: 22px 0;
+  gap: 24px;
+}
+
+.acre-workspace-index,
+.efficiency-index,
+.interaction-index,
+.validation-index {
+  margin-top: 20px;
+  padding: 15px 0;
+}
+
+.acre-workspace-visual {
+  min-height: 260px;
+}
+
+.acre-orbit.orbit-a {
+  width: 180px;
+  height: 180px;
+}
+
+.acre-orbit.orbit-b {
+  width: 225px;
+  height: 225px;
+}
+
+.acre-orbit.orbit-c {
+  width: 135px;
+  height: 135px;
+}
+
+.efficiency-signal,
+.interaction-hero-graph,
+.validation-hero-visual {
+  max-width: 270px;
+}
+
+@media (max-width:700px) {
+  .acre-workspace,
+  .efficiency-workspace,
+  .interaction-workspace,
+  .validation-workspace {
+    padding-top: 24px;
+  }
+}
+
+
+/* AUTOPSY - REFINED LANDING PAGE SCALE */
+
+.hero {
+  min-height: 78vh;
+  padding-top: 45px;
+  padding-bottom: 45px;
+  gap: 30px;
+}
+
+.hero h1 {
+  font-size: clamp(48px, 6.5vw, 108px);
+  line-height: .95;
+  letter-spacing: -.045em;
+}
+
+.hero-content {
+  gap: 20px;
+}
+
+.hero-description {
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+
+.hero-description p {
+  font-size: 15px;
+  line-height: 1.7;
+  max-width: 420px;
+}
+
+.hero .eyebrow {
+  font-size: 10px;
+  letter-spacing: 1.2px;
+}
+
+.hero .primary-button,
+.final-section .primary-button {
+  font-size: 13px;
+  padding: 15px 23px;
+}
+
+.hero .text-link {
+  font-size: 12px;
+}
+
+.hero-visual {
+  max-height: 530px;
+  min-height: 0;
+}
+
+.specimen-stage {
+  height: clamp(280px, 30vw, 420px);
+  min-height: 0;
+}
+
+.orbital-system {
+  scale: .85;
+}
+
+.specimen-letter {
+  font-size: clamp(70px, 10vw, 145px);
+}
+
+.annotation {
+  font-size: 9px;
+}
+
+.visual-label,
+.visual-footer,
+.specimen-caption,
+.specimen-coordinate {
+  font-size: 9px;
+}
+
+.signal-strip {
+  height: 65px;
+}
+
+.ticker {
+  padding-top: 16px;
+  padding-bottom: 16px;
+}
+
+.ticker span {
+  font-size: clamp(16px, 2vw, 28px);
+}
+
+.ticker svg {
+  width: 20px;
+  height: 20px;
+}
+
+.section {
+  padding-top: 65px;
+  padding-bottom: 65px;
+}
+
+.section h2 {
+  font-size: clamp(38px, 5.5vw, 84px);
+  line-height: 1;
+}
+
+.section-index {
+  font-size: 10px;
+  letter-spacing: 1px;
+  margin-bottom: 18px;
+}
+
+.problem p,
+.methodology > p {
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.dissection-grid {
+  gap: 18px;
+}
+
+.prompt-specimen,
+.diagnosis {
+  padding: 25px;
+}
+
+.specimen-text {
+  font-size: clamp(19px, 2.5vw, 32px);
+  line-height: 1.6;
+}
+
+.diagnosis h3 {
+  font-size: clamp(25px, 3vw, 44px);
+}
+
+.method-grid {
+  gap: 16px;
+  margin-top: 30px;
+}
+
+.method-card {
+  padding: 24px;
+  min-height: 0;
+}
+
+.method-card h3 {
+  font-size: 23px;
+}
+
+.method-card p {
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.method-top svg {
+  width: 27px;
+  height: 27px;
+}
+
+.final-section {
+  padding-top: 70px;
+  padding-bottom: 70px;
+}
+
+footer {
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+
+footer .brand {
+  font-size: 24px;
+}
+
+footer > span {
+  font-size: 10px;
+}
+
+@media (max-width: 768px) {
+
+  .hero {
+    min-height: auto;
+    padding-top: 35px;
+    padding-bottom: 35px;
+  }
+
+  .hero h1 {
+    font-size: clamp(42px, 9vw, 65px);
+  }
+
+  .hero-visual {
+    max-height: none;
+  }
+
+  .orbital-system {
+    scale: .75;
+  }
+
+  .section {
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+
+  .section h2 {
+    font-size: clamp(36px, 7vw, 55px);
+  }
+
+}
+
+
+/* AUTOPSY - FORENSIC DIAGNOSIS SEAL */
+
+.diagnosis {
+  position: relative;
+  overflow: hidden;
+  padding-bottom: 110px;
+}
+
+.diagnosis::after {
+  content: "";
+  position: absolute;
+  right: 26px;
+  bottom: 24px;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background-color: #050505;
+  background-image: url("/autopsy-logo.png");
+  background-size: 140%;
+  background-position: center 8%;
+  background-repeat: no-repeat;
+  border: 1px solid #cbf64080;
+  box-shadow: 0 0 0 5px #2525d90b;
+  transition: transform .4s ease;
+  pointer-events: none;
+}
+
+.diagnosis::before {
+  content: "AUTOPSY.\A FORENSIC SEAL / 001";
+  white-space: pre;
+  position: absolute;
+  bottom: 43px;
+  right: 114px;
+  font: 9px/1.8 monospace;
+  letter-spacing: 1px;
+  color: inherit;
+  opacity: .65;
+  text-align: right;
+  pointer-events: none;
+}
+
+.diagnosis:hover::after {
+  transform: rotate(-8deg) scale(1.05);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .diagnosis::after {
+    transition: none;
+  }
+}
+
