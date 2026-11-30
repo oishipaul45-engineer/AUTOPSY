@@ -1,0 +1,315 @@
+.interaction-panel {
+  background: #14111b;
+  color: #f5f5f0;
+  border: 1px solid #e6a0ff40;
+  border-top: 3px solid #e6a0ff;
+  padding: clamp(20px,4vw,45px);
+  margin: 30px 0;
+  min-width: 0;
+}
+
+.interaction-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  color: #e6a0ff;
+}
+
+.interaction-panel small {
+  color: #e6a0ff;
+  font: 10px/1.8 monospace;
+  letter-spacing: .7px;
+}
+
+.interaction-panel h2 {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: clamp(36px,6vw,78px);
+  font-weight: 400;
+  line-height: 1;
+  margin: 24px 0;
+}
+
+.interaction-panel h3 {
+  font-size: 25px;
+  font-weight: 400;
+  margin: 24px 0;
+}
+
+.interaction-panel p {
+  color: #bcb1c9;
+  font-size: 13px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.interaction-panel label {
+  display: block;
+  color: #e6a0ff;
+  font: 11px/1.7 monospace;
+  margin: 20px 0 10px;
+}
+
+.interaction-panel textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 20px;
+  background: #0c0910;
+  color: #f5f5f0;
+  border: 1px solid #e6a0ff30;
+  resize: vertical;
+  font: 13px/1.8 monospace;
+}
+
+.interaction-panel textarea:focus {
+  outline: 1px solid #e6a0ff;
+}
+
+.interaction-input-grid,
+.interaction-design,
+.interaction-matrix,
+.interaction-metrics {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 14px;
+  margin: 24px 0;
+}
+
+.interaction-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 24px 0;
+}
+
+.interaction-controls label {
+  margin: 0 12px 0 0;
+}
+
+.interaction-controls button {
+  padding: 12px 20px;
+  background: #ffffff06;
+  border: 1px solid #e6a0ff40;
+  color: #e6a0ff;
+}
+
+.interaction-controls button.active {
+  background: #e6a0ff;
+  color: #14111b;
+}
+
+.interaction-design > div,
+.interaction-metrics > div,
+.interaction-network .interaction-input-grid > div {
+  padding: 20px;
+  min-width: 0;
+  background: #e6a0ff06;
+  border: 1px solid #e6a0ff30;
+}
+
+.interaction-run {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  border: 0;
+  background: #e6a0ff;
+  color: #14111b;
+  padding: 20px;
+  font: bold 12px/1.7 monospace;
+  margin-top: 22px;
+  letter-spacing: .7px;
+}
+
+.interaction-run:disabled {
+  opacity: .4;
+}
+
+.interaction-loading {
+  height: 4px;
+  background: #ffffff12;
+  margin-top: 15px;
+  overflow: hidden;
+}
+
+.interaction-loading i {
+  display: block;
+  background: #e6a0ff;
+  width: 30%;
+  height: 4px;
+  animation: interaction-scan 1.5s linear infinite;
+}
+
+.interaction-report {
+  border-top: 1px solid #e6a0ff30;
+  margin-top: 30px;
+  padding-top: 25px;
+}
+
+.interaction-matrix button {
+  text-align: left;
+  min-width: 0;
+  padding: clamp(16px,3vw,32px);
+  color: #f5f5f0;
+  border: 1px solid #e6a0ff40;
+  transition: border-color .3s, transform .3s;
+  animation: interaction-enter .8s ease both;
+}
+
+.interaction-matrix button.active {
+  border-color: #e6a0ff;
+  box-shadow: inset 0 0 25px #e6a0ff15;
+}
+
+.interaction-matrix button:hover {
+  transform: translateY(-3px);
+}
+
+.interaction-matrix strong {
+  display: block;
+  font-size: clamp(35px,6vw,68px);
+  font-variant-numeric: tabular-nums;
+  color: #f5f5f0;
+  margin: 14px 0;
+}
+
+.interaction-matrix span {
+  font: 10px monospace;
+  color: #cbbbd9;
+}
+
+.interaction-inspector,
+.interaction-effect,
+.interaction-network {
+  border: 1px solid #e6a0ff40;
+  background: #e6a0ff05;
+  padding: 25px;
+  margin: 24px 0;
+}
+
+.interaction-effect strong {
+  display: block;
+  font-size: clamp(38px,7vw,76px);
+  margin: 18px 0;
+  animation: interaction-enter .8s ease both;
+}
+
+.interaction-network svg {
+  width: 100%;
+  display: block;
+}
+
+.interaction-edge {
+  stroke-dasharray: 1;
+  animation: interaction-draw 2s ease both;
+}
+
+.interaction-node {
+  animation: interaction-pulse 3s ease infinite;
+}
+
+.interaction-panel pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: #ffffff05;
+  padding: 18px;
+  color: #d7cce0;
+  font: 12px/1.9 monospace;
+}
+
+.interaction-panel details {
+  padding: 18px;
+  margin: 14px 0;
+  border: 1px solid #e6a0ff25;
+}
+
+.interaction-panel summary {
+  color: #e6a0ff;
+  font: 11px/1.8 monospace;
+}
+
+.interaction-metrics strong {
+  display: block;
+  color: #e6a0ff;
+  font-size: clamp(24px,4vw,44px);
+  margin-top: 12px;
+  overflow-wrap: anywhere;
+}
+
+.interaction-table {
+  overflow-x: auto;
+}
+
+.interaction-table table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.interaction-table th,
+.interaction-table td {
+  text-align: left;
+  padding: 16px;
+  border-bottom: 1px solid #ffffff15;
+  font: 12px monospace;
+}
+
+.interaction-table th {
+  color: #e6a0ff;
+}
+
+.interaction-trial {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 18px;
+  border-bottom: 1px solid #e6a0ff25;
+  font: 12px monospace;
+}
+
+.interaction-panel .interaction-error {
+  border-left: 3px solid #ff9166;
+  background: #ff916608;
+  color: #ff9166;
+  padding: 16px;
+}
+
+@keyframes interaction-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes interaction-pulse {
+  0%,100% { stroke-opacity: 1; }
+  50% { stroke-opacity: .4; }
+}
+
+@keyframes interaction-enter {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes interaction-scan {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(340%); }
+}
+
+@media (max-width: 700px) {
+  .interaction-input-grid,
+  .interaction-metrics {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .interaction-edge,
+  .interaction-node,
+  .interaction-loading i,
+  .interaction-matrix button,
+  .interaction-effect strong {
+    animation: none;
+  }
+}
