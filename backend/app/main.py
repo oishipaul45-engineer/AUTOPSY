@@ -143,3 +143,7 @@ app.include_router(repair_router)
 
 from app.interaction import router as interaction_router
 app.include_router(interaction_router)
+
+
+from app.validation import router as validation_router
+app.include_router(validation_router)
