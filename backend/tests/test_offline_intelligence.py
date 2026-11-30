@@ -49,3 +49,39 @@ class OfflineIntelligenceTests(unittest.TestCase):
 
             self.assertGreaterEqual(risk["threshold"], 0)
             self.assertLessEqual(risk["threshold"], 1)
+
+    def test_hybrid_contradiction_detection(self):
+
+        result = run_local_prediction(
+            "Use exactly 50 words. Use under 20 words."
+        )
+
+        self.assertEqual(
+            result["status"], "available", result
+        )
+
+        risks = result["prediction"]["risks"]
+
+        matching = [
+            r for r in risks
+            if r["label"] == "conflicting_instructions"
+        ]
+
+        self.assertEqual(len(matching), 1)
+        self.assertTrue(matching[0]["flagged"])
+        self.assertTrue(matching[0]["rule_flagged"])
+
+    def test_uncertainty_conflict_status(self):
+
+        result = run_local_prediction(
+            "Use exactly 50 words. Use under 20 words."
+        )
+
+        self.assertEqual(
+            result["status"], "available", result
+        )
+
+        self.assertEqual(
+            result["prediction"]["uncertainty"]["status"],
+            "explicit_conflict_detected"
+        )
