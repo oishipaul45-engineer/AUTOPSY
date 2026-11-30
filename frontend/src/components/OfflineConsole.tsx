@@ -1,3 +1,5 @@
+import OfflinePrediction from "./OfflinePrediction";
+import type { LocalPrediction } from "./OfflinePrediction";
 import EvidenceViewer from "./EvidenceViewer";
 import { useState } from "react";
 import {
@@ -53,6 +55,7 @@ interface Validation {
 }
 
 interface Report {
+  afpm?: LocalPrediction;
   mode: string;
   status: string;
   original_output: string;
@@ -442,7 +445,11 @@ export default function OfflineConsole() {
 
       )}
 
-    <EvidenceViewer />
+    {report?.afpm && (
+        <OfflinePrediction result={report.afpm} />
+      )}
+
+      <EvidenceViewer />
 
     </main>
 
