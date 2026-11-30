@@ -1,3 +1,4 @@
+﻿import PredictionPanel from "./components/PredictionPanel";
 import InvestigationResults, { LiveProgress, HistoryArchive } from "./components/AdvancedResults";
 import { prepareInvestigation, checkHealth } from "./services/autopsy";
 import type { Investigation } from "./services/autopsy";
@@ -313,7 +314,7 @@ function App() {
   <div className="specimen-scan" />
 
   <div className="specimen-caption">
-    FIG 01 — ANATOMY OF AN INSTRUCTION
+    FIG 01 â€” ANATOMY OF AN INSTRUCTION
   </div>
 
   <div className="signal-strip">
@@ -407,7 +408,7 @@ function App() {
                 </span>
                 <p>{fragments[selected].explanation}</p>
                 <small>
-                  HYPOTHESIS ONLY — REQUIRES MODEL EXPERIMENTS
+                  HYPOTHESIS ONLY â€” REQUIRES MODEL EXPERIMENTS
                 </small>
               </div>
             </div>
@@ -517,23 +518,24 @@ function App() {
               setMessage("Saved investigation loaded.");
             }} />
             <p className="live-muted">Prompts and outputs are sent to Gemini for processing and saved to the local evidence archive. Avoid sensitive information.</p>
-            <div className="lab-grid">
+            <PredictionPanel prompt={prompt} onPromptChange={setPrompt} />
+<div className="lab-grid">
               <div className="lab-inputs">
-                <label>01 — ORIGINAL PROMPT</label>
+                <label>01 â€” ORIGINAL PROMPT</label>
                 <textarea
                   value={prompt}
                   disabled={loading} onChange={e => setPrompt(e.target.value)}
                   placeholder="Paste the prompt that failed..."
                 />
 
-                <label>02 — FAILED OUTPUT</label>
+                <label>02 â€” FAILED OUTPUT</label>
                 <textarea
                   value={output}
                   disabled={loading} onChange={e => setOutput(e.target.value)}
                   placeholder="Paste the model's previous response (optional)..."
                 />
 
-                <label>03 — EXPECTED RESULT</label>
+                <label>03 â€” EXPECTED RESULT</label>
                 <textarea
                   value={expected}
                   disabled={loading} onChange={e => setExpected(e.target.value)}
@@ -555,9 +557,9 @@ function App() {
                     <label>REPEATS PER EXPERIMENT</label>
                     <select value={runs}
                       disabled={loading} onChange={e => setRuns(e.target.value)}>
-                      <option value="1">01 — Quick test</option>
-                      <option value="3">03 — Standard</option>
-                      <option value="5">05 — Extended</option>
+                      <option value="1">01 â€” Quick test</option>
+                      <option value="3">03 â€” Standard</option>
+                      <option value="5">05 â€” Extended</option>
                     </select>
                   </div>
                 </div>
@@ -619,6 +621,8 @@ function App() {
 }
 
 export default App;
+
+
 
 
 
