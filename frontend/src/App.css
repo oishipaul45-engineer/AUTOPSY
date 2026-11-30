@@ -2259,3 +2259,54 @@ footer > span {
   }
 }
 
+
+
+/* PERFORMANCE - WORKSPACE LOADING STATE */
+
+.workspace-loading {
+  min-height: 55vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  color: #f6f3eb;
+  background: #11130f;
+}
+
+.workspace-loading small {
+  color: #cbf640;
+  font: 10px monospace;
+  letter-spacing: 1.5px;
+}
+
+.workspace-loading strong {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: 36px;
+  font-weight: 400;
+}
+
+.workspace-loading p {
+  color: #9b9e91;
+  font-size: 12px;
+}
+
+.workspace-loading-signal {
+  width: 45px;
+  height: 45px;
+  border: 1px solid #cbf64030;
+  border-top-color: #cbf640;
+  border-radius: 50%;
+  animation: workspace-load-spin .85s linear infinite;
+}
+
+@keyframes workspace-load-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .workspace-loading-signal {
+    animation: none;
+  }
+}
+
