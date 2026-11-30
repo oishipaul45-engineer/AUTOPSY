@@ -139,3 +139,7 @@ app.include_router(benchmark_router)
 
 from app.repair import router as repair_router
 app.include_router(repair_router)
+
+
+from app.interaction import router as interaction_router
+app.include_router(interaction_router)
