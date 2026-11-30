@@ -1,3 +1,4 @@
+from app.evaluator_agreement import compare_evaluators
 import random
 import statistics
 from time import perf_counter
@@ -20,6 +21,7 @@ class ResearchRequest(BaseModel):
     optimized_prompt: str = Field(min_length=3, max_length=12000)
     expected_result: str = Field(min_length=3, max_length=6000)
     trials: int = Field(default=3, ge=2, le=5)
+    independent_evaluation: bool = False
 
 
 def mean_available(values):
@@ -190,6 +192,16 @@ def run_research(request: ResearchRequest):
 
         judge(client, request, groups)
 
+        agreement = None
+
+        if request.independent_evaluation:
+
+            agreement = compare_evaluators(
+                request.prompt,
+                request.expected_result,
+                groups
+            )
+
         for group in groups:
             summarize(group)
 
@@ -241,7 +253,10 @@ def run_research(request: ResearchRequest):
             "requested_trials_per_group": request.trials,
             "successful_generations": completed,
             "generation_attempts": request.trials * 2,
-            "evaluation_calls": 1,
+            "evaluation_calls": 1 + (
+                agreement["attempted"] if agreement else 0
+            ),
+            "evaluator_agreement": agreement,
             "randomization_seed": seed,
             "execution_order": execution_order,
             "expected_result": request.expected_result,
