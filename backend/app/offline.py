@@ -1,3 +1,4 @@
+from app.offline_prediction import run_local_prediction
 from time import perf_counter
 
 from fastapi import APIRouter
@@ -40,7 +41,9 @@ def offline_status():
             "constraint_extraction",
             "conflict_detection",
             "mechanical_validation",
-            "local_json_repair"
+            "local_json_repair",
+            "local_afpm_prediction",
+            "local_uncertainty_analysis"
         ]
     }
 
@@ -64,6 +67,11 @@ def diagnose(request: OfflineRequest):
     structural = analyze_structure(
         request.prompt
     )
+
+    afpm = run_local_prediction(
+        request.prompt
+    )
+
 
     selected = request.output
     after = before
@@ -107,6 +115,7 @@ def diagnose(request: OfflineRequest):
         "constraints": constraints,
         "conflicts": conflicts,
         "structural_analysis": structural,
+        "afpm": afpm,
         "before": before,
         "after": after,
         "repair": repair,
