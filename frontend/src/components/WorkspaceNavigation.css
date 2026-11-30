@@ -1051,3 +1051,66 @@
   height: 15px;
   stroke-width: 1.4;
 }
+
+.workspace-link:hover .workspace-link-icon {
+  transform: none;
+}
+
+.workspace-link-text strong {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -.15px;
+}
+
+.workspace-link-text small,
+.workspace-link-number {
+  display: none;
+}
+
+.workspace-link > svg {
+  color: #858478;
+  width: 12px;
+}
+
+.workspace-submenu {
+  margin: 3px 0 10px 18px;
+  padding-left: 13px;
+  border-left: 1px solid #20201e20;
+  gap: 1px;
+}
+
+.workspace-sub-link {
+  min-height: 29px;
+  padding: 6px 7px;
+  color: #45453e !important;
+  font-size: 12px;
+  font-weight: 400;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+}
+
+.workspace-sub-link:hover,
+.workspace-sub-link:focus-visible {
+  background: #e7e8d9;
+  color: #161616 !important;
+}
+
+.workspace-sub-dot {
+  width: 3px;
+  height: 3px;
+  background: #88897d;
+}
+
+.workspace-sub-link:hover .workspace-sub-dot {
+  background: #8da600;
+}
+
+.workspace-sub-link > svg {
+  color: #77766c;
+  opacity: .65;
+}
+
+.workspace-drawer-footer {
+  padding-top: 20px;
+}
