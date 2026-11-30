@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import {
   Menu, X, House, FlaskConical,
   ShieldCheck, Activity, GitBranch,
-  ScanLine, ArrowUpRight, ChevronRight
+  ScanLine, ArrowUpRight, ChevronRight, WifiOff
 } from "lucide-react";
 import "./WorkspaceNavigation.css";
 
@@ -12,7 +12,8 @@ type Page =
   | "repair"
   | "efficiency"
   | "interaction"
-  | "validation";
+  | "validation"
+  | "offline";
 
 interface Props {
   page: Page;
@@ -24,51 +25,61 @@ interface Props {
 const laboratorySections = [
   {
     label: "Investigation",
+    description: "Dissect and diagnose prompt failures.",
     id: "lab-investigation",
     color: "#f5f5f0"
   },
   {
     label: "AFPM Failure Prediction",
+    description: "Predict risks before AI execution.",
     id: "lab-prediction",
     color: "#bd9aff"
   },
   {
     label: "Uncertainty Analysis",
+    description: "Assess the reliability of predictions.",
     id: "lab-prediction",
     color: "#bd9aff"
   },
   {
     label: "Prompt Genome",
+    description: "Map instructions and relationships.",
     id: "lab-genome",
     color: "#00ffcc"
   },
   {
     label: "Model Arena",
+    description: "Compare responses across AI models.",
     id: "lab-arena",
     color: "#00ffcc"
   },
   {
     label: "Research Lab",
+    description: "Run controlled prompt experiments.",
     id: "lab-research",
     color: "#ffc247"
   },
   {
     label: "Evaluator Agreement",
+    description: "Compare independent AI evaluations.",
     id: "lab-research",
     color: "#ffc247"
   },
   {
     label: "Efficiency Analytics",
+    description: "Measure token usage and latency.",
     id: "lab-efficiency",
     color: "#ffc247"
   },
   {
     label: "Benchmark Laboratory",
+    description: "Compare prompt optimization strategies.",
     id: "lab-benchmark",
     color: "#cbf640"
   },
   {
     label: "Evidence Archive",
+    description: "Revisit previous investigations.",
     id: "lab-archive",
     color: "#a3a99c"
   }
@@ -121,6 +132,15 @@ const items = [
     label: "Validation",
     description: "Experimental evidence",
     icon: ScanLine,
+    color: "#cbf640"
+  }
+,
+  {
+    id: "offline",
+    number: "07",
+    label: "Offline Console",
+    description: "Local diagnostic execution",
+    icon: WifiOff,
     color: "#cbf640"
   }
 ] as const;
@@ -388,7 +408,14 @@ export default function WorkspaceNavigation({
                     }}
                   >
                     <span className="workspace-sub-dot" />
-                    <span>{section.label}</span>
+                    <span className="workspace-sub-content">
+        <span className="workspace-sub-title">
+          {section.label}
+        </span>
+        <span className="workspace-sub-description">
+          {section.description}
+        </span>
+      </span>
                     <ChevronRight size={11} />
                   </button>
 
