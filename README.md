@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/autopsy-banner.svg" alt="AUTOPSY â€” The anatomy of intelligence" width="100%" />
+<img src="docs/autopsy-banner.svg" alt="AUTOPSY — The anatomy of intelligence" width="100%" />
 
 [![Typing SVG](https://readme-typing-svg.demolab.com?font=IBM+Plex+Mono&size=17&pause=1200&color=91B900&center=true&vCenter=true&width=560&lines=Every+failed+prompt+leaves+a+trace.;Dissect.+Experiment.+Evaluate.+Reconstruct.)](https://github.com/oishipaul45-engineer/AUTOPSY)
 
@@ -13,7 +13,7 @@
 
 **A forensic laboratory for natural-language instructions.**
 
-[The problem](#01--the-problem) Â· [Architecture](#03--architecture) Â· [Evidence](#04--a-real-investigation) Â· [Run locally](#06--run-locally)
+[The problem](#01--the-problem) · [Architecture](#03--architecture) · [Evidence](#04--a-real-investigation) · [Run locally](#06--run-locally)
 
 </div>
 
@@ -74,7 +74,7 @@ flowchart TD
 
 **Score** = (relevance + clarity + completeness + adherence) / 4.
 
-**Observed impact** = variation mean score âˆ’ baseline mean score. Positive values indicate improvement according to the evaluator, not proof of causal effects.
+**Observed impact** = variation mean score − baseline mean score. Positive values indicate improvement according to the evaluator, not proof of causal effects.
 
 ## 04 / A real investigation
 
@@ -86,16 +86,16 @@ Example recorded locally on 30 November 2026 using `gemini-3.5-flash-lite`. Four
 
 | Experiment | Final judge score | Observed impact |
 | --- | ---: | ---: |
-| Original baseline | 91.25 | â€” |
+| Original baseline | 91.25 | — |
 | Remove technical-detail requirement | 95.00 | +3.75 |
-| Remove beginner-friendly instruction | 60.00 | âˆ’31.25 |
-| Remove word limit | 72.50 | âˆ’18.75 |
+| Remove beginner-friendly instruction | 60.00 | −31.25 |
+| Remove word limit | 72.50 | −18.75 |
 | Remove major-concepts requirement | 91.25 | 0.00 |
-| Independent reconstruction replay | 83.75 | âˆ’7.50 |
+| Independent reconstruction replay | 83.75 | −7.50 |
 
 ```mermaid
 xychart-beta
-    title "One observed investigation â€” AI judge scores"
+    title "One observed investigation — AI judge scores"
     x-axis [Baseline, EXP-001, EXP-002, EXP-003, EXP-004, Reconstruction]
     y-axis "Score" 0 --> 100
     bar [91.25, 95, 60, 72.5, 91.25, 83.75]
@@ -201,7 +201,7 @@ Example job request:
 
 <div align="center">
 
-**AUTOPSY.** â€” The anatomy of intelligence.
+**AUTOPSY.** — The anatomy of intelligence.
 
 Built by [Oishi Paul](https://github.com/oishipaul45-engineer).
 
