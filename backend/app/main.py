@@ -135,3 +135,7 @@ app.include_router(research_router)
 
 from app.benchmark import router as benchmark_router
 app.include_router(benchmark_router)
+
+
+from app.repair import router as repair_router
+app.include_router(repair_router)

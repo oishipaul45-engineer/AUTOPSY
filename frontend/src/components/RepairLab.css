@@ -1,0 +1,310 @@
+.acre-panel {
+  margin: 40px 0;
+  padding: clamp(20px,4vw,45px);
+  background: #101714;
+  color: #f5f5f0;
+  border: 1px solid #00ffcc40;
+  border-top: 3px solid #00ffcc;
+  min-width: 0;
+}
+
+.acre-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  color: #00ffcc;
+}
+
+.acre-panel small {
+  color: #00ffcc;
+  font: 10px/1.7 monospace;
+  letter-spacing: .6px;
+}
+
+.acre-panel h2 {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(36px,6vw,76px);
+  line-height: 1;
+  margin: 24px 0;
+}
+
+.acre-panel h3 {
+  font-weight: 500;
+  font-size: 22px;
+  margin: 24px 0 18px;
+}
+
+.acre-panel p {
+  color: #b6c5bc;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.acre-panel label {
+  display: block;
+  color: #00ffcc;
+  margin: 20px 0 10px;
+  font: 11px monospace;
+}
+
+.acre-panel textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 20px;
+  resize: vertical;
+  background: #080d0b;
+  color: #f5f5f0;
+  border: 1px solid #00ffcc30;
+  font: 13px/1.8 monospace;
+}
+
+.acre-panel textarea:focus {
+  outline: 1px solid #00ffcc;
+}
+
+.acre-input-count {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  color: #91b9ab;
+  font: 11px monospace;
+  padding: 12px 0;
+}
+
+.acre-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 22px 0;
+}
+
+.acre-controls label {
+  margin: 0 8px 0 0;
+}
+
+.acre-controls button {
+  padding: 12px 20px;
+  background: #ffffff06;
+  color: #00ffcc;
+  border: 1px solid #00ffcc40;
+}
+
+.acre-controls button.active {
+  background: #00ffcc;
+  color: #10110e;
+}
+
+.acre-panel .acre-option {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px;
+  border: 1px solid #00ffcc30;
+  background: #00ffcc08;
+  line-height: 1.8;
+}
+
+.acre-option input {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  accent-color: #00ffcc;
+}
+
+.acre-run {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: 100%;
+  border: 0;
+  padding: 20px;
+  background: #00ffcc;
+  color: #10110e;
+  font: bold 12px/1.6 monospace;
+  letter-spacing: .7px;
+  margin-top: 20px;
+}
+
+.acre-run:disabled {
+  opacity: .4;
+}
+
+.acre-loading {
+  height: 4px;
+  margin-top: 16px;
+  background: #ffffff10;
+  overflow: hidden;
+}
+
+.acre-loading i {
+  display: block;
+  width: 30%;
+  height: 4px;
+  background: #00ffcc;
+  animation: acre-scan 1.5s linear infinite;
+}
+
+.acre-report {
+  border-top: 1px solid #00ffcc30;
+  margin-top: 30px;
+  padding-top: 25px;
+}
+
+.acre-status {
+  border: 1px solid #ffc24760;
+  padding: 24px;
+  background: #ffc24708;
+  color: #ffc247;
+}
+
+.acre-status.verified {
+  color: #00ffcc;
+  background: #00ffcc08;
+  border-color: #00ffcc60;
+}
+
+.acre-status h3 {
+  font: bold 15px/1.8 monospace;
+}
+
+.acre-comparison,
+.acre-output-grid,
+.acre-metrics {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 14px;
+  margin: 24px 0;
+}
+
+.acre-comparison > div,
+.acre-output-grid > div,
+.acre-metrics > div {
+  padding: 22px;
+  border: 1px solid #00ffcc30;
+  background: #ffffff04;
+  min-width: 0;
+  animation: acre-enter .8s ease both;
+}
+
+.acre-comparison strong {
+  display: block;
+  font-size: clamp(34px,6vw,68px);
+  margin-top: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.acre-output-grid pre,
+.acre-panel details pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 13px/1.9 monospace;
+  color: #d1dcd5;
+}
+
+.acre-check {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 18px;
+  border-bottom: 1px solid #ffffff15;
+  font: 12px/1.7 monospace;
+}
+
+.acre-panel details {
+  border: 1px solid #ffffff20;
+  padding: 18px;
+  margin: 14px 0;
+}
+
+.acre-panel summary {
+  color: #00ffcc;
+  font: 12px/1.8 monospace;
+}
+
+.acre-metrics {
+  grid-template-columns: repeat(3,minmax(0,1fr));
+}
+
+.acre-metrics strong {
+  display: block;
+  color: #00ffcc;
+  font-size: clamp(22px,3vw,38px);
+  margin-top: 12px;
+}
+
+.acre-panel .acre-error {
+  color: #ff9166;
+  background: #ff916608;
+  border-left: 3px solid #ff9166;
+  padding: 16px;
+}
+
+@keyframes acre-scan {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(340%); }
+}
+
+@keyframes acre-enter {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 700px) {
+  .acre-comparison,
+  .acre-output-grid,
+  .acre-metrics {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .acre-loading i,
+  .acre-comparison > div,
+  .acre-output-grid > div,
+  .acre-metrics > div {
+    animation: none;
+  }
+}
+
+
+/* ACRE V2 execution intelligence */
+
+.acre-source {
+  margin: 24px 0;
+  padding: 24px;
+  background: #00ffcc07;
+  border: 1px solid #00ffcc40;
+  border-left: 3px solid #00ffcc;
+  animation: acre-enter .8s ease both;
+}
+
+.acre-source strong {
+  display: block;
+  color: #00ffcc;
+  font: bold 14px/1.8 monospace;
+  margin: 12px 0;
+}
+
+.acre-metrics {
+  grid-template-columns:
+    repeat(2,minmax(0,1fr));
+}
+
+@media (max-width: 700px) {
+  .acre-metrics {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .acre-source {
+    animation: none;
+  }
+}

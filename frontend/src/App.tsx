@@ -1,3 +1,4 @@
+import RepairLab from "./components/RepairLab";
 import BenchmarkLab from "./components/BenchmarkLab";
 import EfficiencyObservatory from "./components/EfficiencyObservatory";
 import ResearchLab from "./components/ResearchLab";
@@ -120,9 +121,10 @@ const fragments = [
 ];
 
 function App() {
-  const [page, setPage] = useState<"home" | "lab">("home");
+  const [page, setPage] = useState<"home" | "lab" | "repair">("home");
   const [selected, setSelected] = useState(0);
   const [prompt, setPrompt] = useState("");
+  const [repairPrompt, setRepairPrompt] = useState("");
   const [output, setOutput] = useState("");
   const [expected, setExpected] = useState("");
   const [model, setModel] = useState("gemini");
@@ -165,7 +167,7 @@ function App() {
     return () => window.removeEventListener("pointermove", move);
   }, []);
 
-  function navigate(target: "home" | "lab") {
+  function navigate(target: "home" | "lab" | "repair") {
     setPage(target);
     window.scrollTo({ top: 0, behavior: "instant" });
   }
@@ -225,6 +227,14 @@ function App() {
         <nav>
           <button onClick={() => navigate("home")}>Index</button>
           <button onClick={() => navigate("lab")}>Laboratory</button>
+
+          <button
+            className={page === "repair" ? "acre-nav active" : "acre-nav"}
+            aria-current={page === "repair" ? "page" : undefined}
+            onClick={() => navigate("repair")}
+          >
+            Adaptive Repair
+          </button>
         </nav>
 
         <button className="nav-launch" onClick={() => navigate("lab")}>
@@ -472,6 +482,82 @@ function App() {
             </button>
           </section>
         </main>
+      ) : page === "repair" ? (
+
+        <main className="acre-workspace">
+
+          <div className="acre-workspace-top">
+
+            <div className="lab-breadcrumb">
+              Workspace <ChevronRight size={14} />
+              Adaptive Repair
+            </div>
+
+            <button
+              className="acre-back"
+              onClick={() => navigate("lab")}
+            >
+              Back to Laboratory
+            </button>
+
+          </div>
+
+          <div className="acre-workspace-index">
+
+            <span>WORKSPACE / 002</span>
+
+            <span>
+              <span className="status-dot" />
+              {engineOnline ? "ENGINE ONLINE" : "ENGINE OFFLINE"}
+            </span>
+
+          </div>
+
+          <div className="acre-workspace-hero">
+
+            <div>
+
+              <small>ACRE / RESPONSE RECOVERY SYSTEM</small>
+
+              <h1>
+                Repair<span>.</span>
+                <br />
+                Revalidate<span>.</span>
+              </h1>
+
+              <p>
+                A dedicated environment for targeted response
+                correction and measurable constraint verification.
+              </p>
+
+            </div>
+
+            <div className="acre-workspace-visual">
+
+              <div className="acre-orbit orbit-a" />
+              <div className="acre-orbit orbit-b" />
+              <div className="acre-orbit orbit-c" />
+
+              <Crosshair size={75} strokeWidth={0.6} />
+
+              <span>ACRE / 001</span>
+
+            </div>
+
+          </div>
+
+          <p className="acre-privacy">
+            Repair requests and optional quality evaluations
+            are processed by Gemini. Avoid sensitive information.
+          </p>
+
+          <RepairLab
+            prompt={repairPrompt}
+            onPromptChange={setRepairPrompt}
+          />
+
+        </main>
+
       ) : (
         <main className="laboratory">
           <aside className="lab-sidebar">
@@ -529,6 +615,7 @@ function App() {
 <ResearchLab prompt={prompt} onPromptChange={setPrompt} />
 <EfficiencyObservatory />
 <BenchmarkLab prompt={prompt} onPromptChange={setPrompt} />
+
 <div className="lab-grid">
               <div className="lab-inputs">
                 <label>01 — ORIGINAL PROMPT</label>
