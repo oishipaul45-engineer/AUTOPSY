@@ -98,3 +98,17 @@ class ConstraintTests(unittest.TestCase):
             "This is perfect."
         )
         self.assertEqual(result["compliance_score"], 0)
+
+    def test_case_insensitive_phrase(self):
+        result = self.validate(
+            'Must include "trust".',
+            "TRUST matters."
+        )
+        self.assertEqual(result["compliance_score"], 100)
+
+    def test_constraint_deduplication(self):
+        constraints = extract_constraints(
+            "Use exactly 10 words.",
+            "Use exactly 10 words."
+        )
+        self.assertEqual(len(constraints), 1)
