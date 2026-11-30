@@ -85,3 +85,52 @@ class OfflineIntelligenceTests(unittest.TestCase):
             result["prediction"]["uncertainty"]["status"],
             "explicit_conflict_detected"
         )
+
+    def test_missing_model_fallback(self):
+
+        with patch(
+            "app.offline_prediction.get_model",
+            side_effect=FileNotFoundError()
+        ):
+
+            result = run_local_prediction(
+                "Explain artificial intelligence."
+            )
+
+        self.assertEqual(result["status"], "unavailable")
+        self.assertEqual(result["external_api_calls"], 0)
+
+    def test_complete_offline_diagnostics(self):
+
+        request = OfflineRequest(
+            prompt="Return valid JSON.",
+            output='```json\n{"status":"online"}\n```'
+        )
+
+        with patch(
+            "socket.socket.connect",
+            side_effect=AssertionError("Network forbidden")
+        ), patch(
+            "socket.socket.connect_ex",
+            side_effect=AssertionError("Network forbidden")
+        ):
+
+            result = diagnose(request)
+
+        self.assertEqual(
+            result["status"],
+            "verified_local_repair"
+        )
+
+        self.assertEqual(result["external_api_calls"], 0)
+        self.assertEqual(result["external_api_tokens"], 0)
+
+        self.assertEqual(
+            result["afpm"]["status"],
+            "available"
+        )
+
+        self.assertEqual(
+            result["after"]["compliance_score"],
+            100
+        )
