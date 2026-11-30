@@ -1,3 +1,4 @@
+import OfflineConsole from "./components/OfflineConsole";
 import WorkspaceNavigation from "./components/WorkspaceNavigation";
 import ValidationLab from "./components/ValidationLab";
 import InteractionLab from "./components/InteractionLab";
@@ -125,7 +126,7 @@ const fragments = [
 ];
 
 function App() {
-  const [page, setPage] = useState<"home" | "lab" | "repair" | "efficiency" | "interaction" | "validation">("home");
+  const [page, setPage] = useState<"home" | "lab" | "repair" | "efficiency" | "interaction" | "validation" | "offline">("home");
   const [selected, setSelected] = useState(0);
 
   const [sectionTarget, setSectionTarget] =
@@ -193,7 +194,7 @@ function App() {
     return () => window.removeEventListener("pointermove", move);
   }, []);
 
-  function navigate(target: "home" | "lab" | "repair" | "efficiency" | "interaction" | "validation") {
+  function navigate(target: "home" | "lab" | "repair" | "efficiency" | "interaction" | "validation" | "offline") {
     setPage(target);
     window.scrollTo({ top: 0, behavior: "instant" });
   }
@@ -488,6 +489,10 @@ function App() {
             </button>
           </section>
         </main>
+      ) : page === "offline" ? (
+
+        <OfflineConsole />
+
       ) : page === "validation" ? (
 
         <main className="validation-workspace">
