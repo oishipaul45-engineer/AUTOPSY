@@ -1536,3 +1536,20 @@
 .workspace-drawer .workspace-sub-dot {
   margin-top: 7px;
 }
+
+.workspace-drawer .workspace-sub-link > svg {
+  margin-top: 4px;
+  flex-shrink: 0;
+}
+
+.workspace-sub-link:hover .workspace-sub-title {
+  color: #151515;
+}
+
+.workspace-sub-link:hover .workspace-sub-description {
+  color: #55564b;
+}
+
+.workspace-drawer .workspace-submenu {
+  gap: 2px;
+}
