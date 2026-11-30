@@ -39,3 +39,22 @@ class StructuralTests(unittest.TestCase):
             "ambiguous_requirements",
             self.flags("Make the design better.")
         )
+
+    def test_repeated_instruction(self):
+
+        self.assertIn(
+            "redundant_instructions",
+            self.flags(
+                "Explain artificial intelligence. "
+                "Explain artificial intelligence."
+            )
+        )
+
+    def test_clear_prompt(self):
+
+        self.assertEqual(
+            self.flags(
+                "Explain photosynthesis in exactly 30 words."
+            ),
+            []
+        )
