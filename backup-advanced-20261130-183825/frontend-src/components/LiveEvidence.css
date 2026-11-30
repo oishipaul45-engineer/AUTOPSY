@@ -1,0 +1,484 @@
+﻿/* AUTOPSY / LIVE EVIDENCE */
+
+.lab-grid:has(.investigation-results) {
+  grid-template-columns: minmax(250px, .65fr) minmax(0, 1.35fr);
+  align-items: start;
+}
+
+.evidence-panel {
+  min-width: 0;
+}
+
+.live-model {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  font: 10px/1.6 "IBM Plex Mono", monospace;
+  color: #00ffcc;
+  padding: 12px;
+  background: #00ffcc09;
+  border: 1px solid #00ffcc30;
+}
+
+.live-model span {
+  margin-left: auto;
+  color: #a7aaa0;
+}
+
+.result-metric strong {
+  font-size: clamp(25px, 3vw, 44px);
+  letter-spacing: -1.8px;
+}
+
+.evidence-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 20px 0;
+  border-bottom: 1px solid #ffffff25;
+}
+
+.evidence-tabs button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: transparent;
+  color: #b8bcb0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  padding: 12px 9px;
+  font-size: 11px;
+}
+
+.evidence-tabs button:hover {
+  color: #ccff00;
+}
+
+.evidence-tabs button.active {
+  color: #ccff00;
+  border-bottom-color: #ccff00;
+}
+
+.live-tab-content {
+  animation: live-reveal .5s ease both;
+}
+
+.dna-panel,
+.spectrum-panel,
+.selected-specimen {
+  padding: 23px;
+  margin: 0 0 15px;
+  border: 1px solid #ffffff25;
+  background: #1a1d17;
+}
+
+.dna-panel h3,
+.spectrum-panel h3,
+.selected-specimen h3,
+.best-prompt-panel h3 {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(32px, 4vw, 46px);
+  line-height: 1;
+  letter-spacing: -1.3px;
+  margin: 18px 0;
+}
+
+.dna-text {
+  background: #10110e;
+  padding: 22px;
+  border: 1px solid #ffffff20;
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: 29px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.dna-fragment {
+  font: inherit;
+  display: inline;
+  padding: 0 4px;
+  border: 1px solid transparent;
+  border-bottom: 2px solid currentColor;
+  transition: background .25s;
+}
+
+.impact-positive {
+  color: #ccff00;
+  background: #ccff0025;
+}
+
+.impact-negative {
+  color: #ff9166;
+  background: #ff510025;
+}
+
+.impact-neutral {
+  color: #a7aaa0;
+  background: #ffffff10;
+}
+
+.dna-selected {
+  outline: 1px solid currentColor;
+  outline-offset: 2px;
+}
+
+.dna-fragment:hover {
+  background: #ffffff20;
+}
+
+.dna-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 18px;
+  font-size: 10px;
+  color: #b5b9af;
+}
+
+.dna-legend span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dna-legend i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.legend-positive { background: #ccff00; }
+.legend-negative { background: #ff5100; }
+.legend-neutral { background: #929292; }
+
+.spectrum-row {
+  display: block;
+  width: 100%;
+  padding: 16px 12px;
+  text-align: left;
+  background: transparent;
+  color: #f5f5f0;
+  border: 1px solid transparent;
+  border-bottom-color: #ffffff15;
+}
+
+.spectrum-row:hover,
+.spectrum-active {
+  background: #ffffff06;
+  border-color: #ffffff25;
+}
+
+.spectrum-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  font-size: 13px;
+}
+
+.spectrum-label span {
+  overflow-wrap: anywhere;
+}
+
+.positive-text { color: #ccff00; }
+.negative-text { color: #ff9166; }
+
+.spectrum-track {
+  position: relative;
+  height: 15px;
+  background: #ffffff09;
+  margin: 13px 0;
+}
+
+.spectrum-zero {
+  position: absolute;
+  left: 50%;
+  width: 1px;
+  height: 100%;
+  background: #ffffff60;
+}
+
+.spectrum-bar {
+  position: absolute;
+  top: 3px;
+  height: 9px;
+  animation: spectrum-in .8s ease both;
+}
+
+.positive-bar {
+  background: #ccff00;
+  box-shadow: 0 0 12px #ccff0040;
+  transform-origin: left;
+}
+
+.negative-bar {
+  background: #ff5100;
+  box-shadow: 0 0 12px #ff510040;
+  transform-origin: right;
+}
+
+.spectrum-row small {
+  font-size: 9px;
+}
+
+.live-muted {
+  color: #b5b9af;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.selected-specimen {
+  border-left: 3px solid #7928ff;
+  background: linear-gradient(
+    120deg,
+    #7928ff12,
+    #1a1d17
+  );
+}
+
+.selected-specimen h3 {
+  overflow-wrap: anywhere;
+}
+
+.specimen-metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: 20px 0;
+  gap: 15px;
+}
+
+.specimen-metrics small {
+  display: block;
+  margin-bottom: 9px;
+}
+
+.specimen-metrics strong {
+  font-size: 30px;
+  color: #bd9aff;
+}
+
+.live-outline {
+  background: transparent;
+  border: 1px solid #bd9aff60;
+  color: #bd9aff;
+  padding: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  gap: 10px;
+  font-size: 12px;
+}
+
+.live-outline:hover {
+  color: #10110e;
+  background: #bd9aff;
+}
+
+.node-live-score {
+  font-size: 30px;
+  color: #ccff00;
+  margin-top: 10px;
+}
+
+.response-controls {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.response-controls select {
+  margin-top: 8px;
+}
+
+.live-comparison {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.live-response {
+  min-width: 0;
+  border: 1px solid #ffffff25;
+  background: #1a1d17;
+}
+
+.live-response-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px;
+  border-bottom: 1px solid #ffffff25;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 10px;
+  color: #00ffcc;
+}
+
+.live-response-label strong {
+  font-size: 19px;
+}
+
+.response-content {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 15px;
+  font-size: 12px;
+  line-height: 1.8;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.evaluation-scores {
+  display: grid;
+  gap: 13px;
+  padding: 15px;
+  border-top: 1px solid #ffffff25;
+}
+
+.evaluation-score > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 10px;
+  color: #b5b9af;
+  margin-bottom: 7px;
+}
+
+.evaluation-track {
+  height: 5px;
+  background: #ffffff12;
+}
+
+.evaluation-track i {
+  display: block;
+  height: 100%;
+  background: #00ffcc;
+  animation: spectrum-in .6s ease both;
+  transform-origin: left;
+}
+
+.evaluation-explanation {
+  font-size: 11px;
+  line-height: 1.8;
+  margin: 0;
+  padding: 15px;
+  color: #b5b9af;
+  border-top: 1px solid #ffffff25;
+}
+
+.previous-output {
+  margin: 15px 0;
+  padding: 15px;
+  border: 1px solid #ffffff25;
+}
+
+.previous-output summary {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.previous-output p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.best-prompt-panel {
+  background: #ccff00;
+  color: #10110e;
+  margin-top: 20px;
+  padding: 25px;
+  position: relative;
+  overflow: hidden;
+}
+
+.best-prompt-label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font: 10px "IBM Plex Mono", monospace;
+}
+
+.best-prompt-panel p {
+  font-size: 17px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.best-copy-button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  background: #10110e;
+  color: #ccff00;
+  border: 0;
+  padding: 14px;
+  font-size: 12px;
+}
+
+.best-copy-button:hover {
+  background: #303828;
+}
+
+@keyframes live-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes spectrum-in {
+  from {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 1250px) {
+  .lab-grid:has(.investigation-results) {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 650px) {
+  .live-comparison,
+  .response-controls {
+    grid-template-columns: 1fr;
+  }
+
+  .dna-panel,
+  .spectrum-panel,
+  .selected-specimen {
+    padding: 15px;
+  }
+
+  .dna-text {
+    padding: 15px;
+    font-size: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .live-tab-content,
+  .spectrum-bar,
+  .evaluation-track i {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,620 @@
+﻿import InvestigationResults from "./components/InvestigationResults";
+import { prepareInvestigation, checkHealth } from "./services/autopsy";
+import type { Investigation } from "./services/autopsy";
+import { useEffect, useRef, useState } from "react";
+import {
+  ArrowUpRight, ArrowRight, Activity,
+  ScanLine, FlaskConical, GitBranch,
+  Fingerprint, Terminal, Crosshair,
+  ChevronRight, RotateCcw
+} from "lucide-react";
+import "./App.css";
+import ChromaticMotion from "./ChromaticMotion";
+
+function Waveform() {
+  const canvas = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const el = canvas.current;
+    if (!el) return;
+
+    const ctx = el.getContext("2d");
+    if (!ctx) return;
+
+    let frame = 0;
+    let animation = 0;
+    let mouseX = 0;
+    let mouseY = 0;
+
+    const resize = () => {
+      const ratio = Math.min(window.devicePixelRatio, 2);
+      el.width = el.clientWidth * ratio;
+      el.height = el.clientHeight * ratio;
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    };
+
+    const move = (e: PointerEvent) => {
+      mouseX = e.clientX / window.innerWidth - 0.5;
+      mouseY = e.clientY / window.innerHeight - 0.5;
+    };
+
+    resize();
+    window.addEventListener("resize", resize);
+    window.addEventListener("pointermove", move);
+
+    const draw = () => {
+      const w = el.clientWidth;
+      const h = el.clientHeight;
+
+      ctx.clearRect(0, 0, w, h);
+      frame += 0.012;
+
+      for (let j = 0; j < 70; j++) {
+        ctx.beginPath();
+
+        for (let i = 0; i <= 220; i++) {
+          const u = i / 220;
+          const x = u * w;
+          const envelope = Math.sin(u * Math.PI);
+
+          const y =
+            h * 0.5 +
+            Math.sin(u * 12 + j * 0.085 + frame) *
+              envelope * h * 0.19 +
+            Math.cos(u * 5 - frame + j * 0.12) *
+              h * 0.09 +
+            (j - 35) * 2.2 +
+            Math.sin(u * 9 + mouseX * 5) *
+              mouseY * envelope * 95;
+
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+
+        ctx.strokeStyle =
+          j % 5 === 0
+            ? "rgba(255,84,46,0.85)"
+            : `rgba(240,219,203,${0.08 + j / 220})`;
+
+        ctx.lineWidth = j % 5 === 0 ? 1.2 : 0.65;
+        ctx.stroke();
+      }
+
+      animation = requestAnimationFrame(draw);
+    };
+
+    draw();
+
+    return () => {
+      cancelAnimationFrame(animation);
+      window.removeEventListener("resize", resize);
+      window.removeEventListener("pointermove", move);
+    };
+  }, []);
+
+  return <canvas ref={canvas} className="wave-canvas" />;
+}
+
+const fragments = [
+  {
+    word: "simple",
+    type: "AMBIGUITY",
+    explanation: "Simplicity has no defined measurable criteria."
+  },
+  {
+    word: "modern",
+    type: "SUBJECTIVITY",
+    explanation: "The desired visual language is unspecified."
+  },
+  {
+    word: "very creative",
+    type: "VAGUE INSTRUCTION",
+    explanation: "Creativity is requested without concrete constraints."
+  }
+];
+
+function App() {
+  const [page, setPage] = useState<"home" | "lab">("home");
+  const [selected, setSelected] = useState(0);
+  const [prompt, setPrompt] = useState("");
+  const [output, setOutput] = useState("");
+  const [expected, setExpected] = useState("");
+  const [model, setModel] = useState("gemini");
+  const [runs, setRuns] = useState("1");
+  const [message, setMessage] = useState("");
+  const [investigation, setInvestigation] =
+    useState<Investigation | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [engineOnline, setEngineOnline] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+
+    const refresh = async () => {
+      const online = await checkHealth();
+      if (active) setEngineOnline(online);
+    };
+
+    void refresh();
+
+    const timer = window.setInterval(refresh, 5000);
+
+    return () => {
+      active = false;
+      window.clearInterval(timer);
+    };
+  }, []);
+
+  useEffect(() => {
+    const move = (e: PointerEvent) => {
+      document.documentElement.style.setProperty(
+        "--cursor-x", `${e.clientX}px`
+      );
+      document.documentElement.style.setProperty(
+        "--cursor-y", `${e.clientY}px`
+      );
+    };
+
+    window.addEventListener("pointermove", move);
+    return () => window.removeEventListener("pointermove", move);
+  }, []);
+
+  function navigate(target: "home" | "lab") {
+    setPage(target);
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+
+  async function runAutopsy() {
+    if (!prompt.trim() || !expected.trim()) {
+      setMessage(
+        "Provide an original prompt and your expected result."
+      );
+      return;
+    }
+
+    setLoading(true);
+    setMessage("");
+    setInvestigation(null);
+
+    try {
+      const result = await prepareInvestigation({
+        prompt,
+        failed_output: output,
+        expected_result: expected,
+        model,
+        repeats: Number(runs)
+      });
+
+      setInvestigation(result);
+      setEngineOnline(true);
+      setMessage("Live investigation completed successfully.");
+    } catch (error) {
+      setMessage(
+        error instanceof Error
+          ? error.message
+          : "Unable to connect to the backend."
+      );
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <>
+      <ChromaticMotion /><div className="custom-cursor" aria-hidden="true">
+        <Crosshair size={25} strokeWidth={1} />
+      </div>
+
+      <header className="navigation">
+        <button className="brand" onClick={() => navigate("home")}>
+          <Activity size={26} />
+          AUTOPSY<span>.</span>
+        </button>
+
+        <div className="nav-center">
+          <span className="status-dot" />
+          LANGUAGE FORENSICS / V.01
+        </div>
+
+        <nav>
+          <button onClick={() => navigate("home")}>Index</button>
+          <button onClick={() => navigate("lab")}>Laboratory</button>
+        </nav>
+
+        <button className="nav-launch" onClick={() => navigate("lab")}>
+          Launch Autopsy <ArrowUpRight size={15} />
+        </button>
+      </header>
+
+      {page === "home" ? (
+        <main>
+          <section className="hero">
+            <div className="hero-content">
+              <div className="eyebrow">
+                <span className="status-dot" />
+                INDEPENDENT INSTITUTE OF LANGUAGE FORENSICS
+              </div>
+
+              <h1>
+                Language<br />
+                
+                <span>has an anatomy.</span>
+              </h1>
+
+              <div className="hero-description">
+                <span className="vertical-line" />
+                <p>
+                  Natural language is the newest programming
+                  language. It's time it had a debugger.
+                </p>
+              </div>
+
+              <button
+                className="primary-button"
+                onClick={() => navigate("lab")}
+              >
+                Initiate Autopsy <ArrowUpRight size={21} />
+              </button>
+
+              <a className="text-link" href="#methodology">
+                Explore methodology <ArrowRight size={15} />
+              </a>
+            </div>
+
+            <div className="hero-visual">
+              <div className="visual-label">
+                <span>ARCHIVE / SPECIMEN 001</span>
+                <span>LIVE SPECIMEN</span>
+              </div>
+
+              <div className="specimen-stage">
+  <div className="specimen-grid" />
+  <div className="specimen-coordinate coord-one">
+    23.041 / 88.369
+  </div>
+  <div className="specimen-coordinate coord-two">
+    SUBJECT / L-001
+  </div>
+
+  <div className="orbital-system">
+    {Array.from({ length: 12 }, (_, i) => (
+      <div
+        className="orbit"
+        key={i}
+        style={{
+          transform:
+            `rotate(${i * 15}deg) scale(${1 - i * .025})`
+        }}
+      />
+    ))}
+
+    <div className="specimen-letter">Aa</div>
+    <div className="specimen-letter echo">Aa</div>
+    <div className="specimen-axis axis-x" />
+    <div className="specimen-axis axis-y" />
+    <div className="specimen-core" />
+  </div>
+
+  <div className="annotation annotation-one">
+    <span>01</span>
+    SEMANTIC<br />AMBIGUITY
+  </div>
+
+  <div className="annotation annotation-two">
+    <span>02</span>
+    INSTRUCTION<br />CONFLICT
+  </div>
+
+  <div className="annotation annotation-three">
+    <span>03</span>
+    CONTEXTUAL<br />FRAGMENT
+  </div>
+
+  <div className="specimen-scan" />
+
+  <div className="specimen-caption">
+    FIG 01 — ANATOMY OF AN INSTRUCTION
+  </div>
+
+  <div className="signal-strip">
+    <Waveform />
+  </div>
+</div>
+
+              <div className="visual-cross cross-one">+</div>
+              <div className="visual-cross cross-two">+</div>
+
+              <div className="visual-footer">
+                <span>SIMULATED SIGNAL / 001</span>
+                <span>INTERACTIVE FIELD</span>
+              </div>
+            </div>
+
+            <div className="hero-index">01 / 04</div>
+          </section>
+
+          <div className="ticker">
+            <span>DISSECT</span><Activity />
+            <span>ISOLATE</span><Activity />
+            <span>INVESTIGATE</span><Activity />
+            <span>RECONSTRUCT</span><Activity />
+            <span>VERIFY</span><Activity />
+          </div>
+
+          <section className="section problem">
+            <div className="section-index">
+              01 / THE PROBLEM
+            </div>
+
+            <h2>
+              Failure is not<br />
+              <em>an accident.</em>
+            </h2>
+
+            <p>
+              A failed prompt is more than a bad instruction.
+              It's an experiment waiting to be understood.
+              AUTOPSY is designed to isolate the variables,
+              investigate their effects and reconstruct prompts
+              with measurable evidence.
+            </p>
+          </section>
+
+          <section className="section dissection">
+            <div className="section-index">
+              02 / THE DISSECTION
+            </div>
+
+            <div className="section-heading">
+              <h2>The dissection<br />table.</h2>
+              <ScanLine size={60} strokeWidth={0.8} />
+            </div>
+
+            <div className="dissection-grid">
+              <div className="prompt-specimen">
+                <div className="panel-label">
+                  SPECIMEN 001
+                  <span>ILLUSTRATIVE DEMO</span>
+                </div>
+
+                <p className="specimen-text">
+                  Build a{" "}
+                  <button onClick={() => setSelected(0)}
+                    className={selected === 0 ? "fragment active" : "fragment"}>
+                    simple
+                  </button>{" "}
+                  website with a{" "}
+                  <button onClick={() => setSelected(1)}
+                    className={selected === 1 ? "fragment active" : "fragment"}>
+                    modern
+                  </button>{" "}
+                  interface that is{" "}
+                  <button onClick={() => setSelected(2)}
+                    className={selected === 2 ? "fragment active" : "fragment"}>
+                    very creative
+                  </button>.
+                </p>
+
+                <small>SELECT A HIGHLIGHTED FRAGMENT</small>
+              </div>
+
+              <div className="diagnosis">
+                <Fingerprint size={34} strokeWidth={1} />
+                <div className="panel-label">POTENTIAL DIAGNOSIS</div>
+                <h3>{fragments[selected].word}</h3>
+                <span className="diagnosis-tag">
+                  {fragments[selected].type}
+                </span>
+                <p>{fragments[selected].explanation}</p>
+                <small>
+                  HYPOTHESIS ONLY — REQUIRES MODEL EXPERIMENTS
+                </small>
+              </div>
+            </div>
+          </section>
+
+          <section className="section methodology" id="methodology">
+            <div className="section-index">
+              03 / THE METHODOLOGY
+            </div>
+
+            <h2>A method<br />for the madness.</h2>
+
+            <div className="method-grid">
+              {[
+                {
+                  icon: ScanLine,
+                  title: "Dissect",
+                  text: "Separate the original prompt into meaningful instructions."
+                },
+                {
+                  icon: FlaskConical,
+                  title: "Experiment",
+                  text: "Remove or replace instructions in controlled variations."
+                },
+                {
+                  icon: GitBranch,
+                  title: "Evaluate",
+                  text: "Compare repeated outputs against the intended goal."
+                },
+                {
+                  icon: Fingerprint,
+                  title: "Reconstruct",
+                  text: "Build an improved prompt supported by experimental evidence."
+                }
+              ].map((item, i) => (
+                <article className="method-card" key={item.title}>
+                  <div className="method-top">
+                    <span>0{i + 1}</span>
+                    <item.icon size={34} strokeWidth={1} />
+                  </div>
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
+                </article>
+              ))}
+            </div>
+          </section>
+
+          <section className="section final-section">
+            <div className="section-index">04 / ENTER THE LAB</div>
+            <h2>Every failure<br />leaves a trace.</h2>
+            <button
+              className="primary-button"
+              onClick={() => navigate("lab")}
+            >
+              Begin Investigation <ArrowUpRight />
+            </button>
+          </section>
+        </main>
+      ) : (
+        <main className="laboratory">
+          <aside className="lab-sidebar">
+            <div className="panel-label">WORKSPACE / 001</div>
+            <button className="sidebar-active">
+              <Crosshair size={17} /> Investigation
+            </button>
+            <button onClick={() => setMessage("No experiments recorded yet.")}>
+              <GitBranch size={17} /> Experiment Tree
+            </button>
+            <button onClick={() => setMessage("No evidence recorded yet.")}>
+              <Fingerprint size={17} /> Evidence
+            </button>
+            <button onClick={() => {
+              setPrompt("");
+              setOutput("");
+              setExpected("");
+              setMessage("");
+            }}>
+              <RotateCcw size={17} /> Reset Case
+            </button>
+
+            <div className="sidebar-bottom">
+              <span className="status-dot" />
+              WORKSPACE READY
+              <p>{engineOnline ? "BACKEND ONLINE" : "ENGINE OFFLINE"}</p>
+            </div>
+          </aside>
+
+          <div className="lab-main">
+            <div className="lab-breadcrumb">
+              Laboratory <ChevronRight size={14} /> New Investigation
+            </div>
+
+            <div className="section-index">CASE FILE / NEW</div>
+            <h1>Investigate<span>.</span></h1>
+
+            <p className="lab-intro">
+              Submit a failed prompt and define the result you expected.
+            </p>
+
+            <div className="lab-grid">
+              <div className="lab-inputs">
+                <label>01 — ORIGINAL PROMPT</label>
+                <textarea
+                  value={prompt}
+                  onChange={e => setPrompt(e.target.value)}
+                  placeholder="Paste the prompt that failed..."
+                />
+
+                <label>02 — FAILED OUTPUT</label>
+                <textarea
+                  value={output}
+                  onChange={e => setOutput(e.target.value)}
+                  placeholder="Paste the model's previous response (optional)..."
+                />
+
+                <label>03 — EXPECTED RESULT</label>
+                <textarea
+                  value={expected}
+                  onChange={e => setExpected(e.target.value)}
+                  placeholder="Describe what a successful response should achieve..."
+                />
+
+                <div className="settings">
+                  <div>
+                    <label>MODEL FAMILY</label>
+                    <select value={model}
+                      onChange={e => setModel(e.target.value)}>
+                      <option value="gemini">Gemini</option>
+                      <option value="openai" disabled>OpenAI</option>
+                      <option value="local" disabled>Local model</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label>REPEATS PER EXPERIMENT</label>
+                    <select value={runs}
+                      onChange={e => setRuns(e.target.value)}>
+                      <option value="1">01 — Quick test</option>
+                      <option value="3">03 — Standard</option>
+                      <option value="5">05 — Extended</option>
+                    </select>
+                  </div>
+                </div>
+
+                <button className="primary-button" onClick={runAutopsy} disabled={loading}>
+                  {loading ? "Investigating..." : "Run Autopsy"} <Activity size={20} />
+                </button>
+
+                {message && <div className="lab-message">{message}</div>}
+              </div>
+
+              <div className="evidence-panel">
+                <div className="panel-label">
+                  EVIDENCE TERMINAL
+                  <Terminal size={18} />
+                </div>
+
+                {loading ? (
+                  <div className="engine-loading">
+                    <Activity size={45} />
+                    <h3>Running live experiments</h3>
+                    <p>Replaying prompts and evaluating Gemini responses...</p>
+                  </div>
+                ) : investigation ? (
+                  <InvestigationResults
+                    key={investigation.case_id}
+                    investigation={investigation}
+                  />
+                ) : (
+                  <div className="empty-evidence">
+                    <div className="radar">
+                      <div className="radar-inner" />
+                      <Crosshair size={45} strokeWidth={0.7} />
+                    </div>
+
+                    <h3>Awaiting investigation</h3>
+
+                    <p>
+                      Submit a prompt to begin a real
+                      AI-powered investigation.
+                    </p>
+
+                    <span>
+                      {engineOnline
+                        ? "BACKEND ONLINE"
+                        : "ENGINE OFFLINE"}
+                    </span>
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        </main>
+      )}
+
+      <footer>
+        <div className="brand">AUTOPSY<span>.</span></div>
+        <span>DESIGNED FOR THE CURIOUS.</span>
+        <span>LANGUAGE FORENSICS / 2026</span>
+      </footer>
+    </>
+  );
+}
+
+export default App;
+
+
+
+
+
