@@ -70,3 +70,17 @@ class ConstraintTests(unittest.TestCase):
             '{"status":}'
         )
         self.assertEqual(result["compliance_score"], 0)
+
+    def test_nonstandard_json_constant(self):
+        result = self.validate(
+            "Return valid JSON.",
+            '{"value":NaN}'
+        )
+        self.assertEqual(result["compliance_score"], 0)
+
+    def test_required_phrase(self):
+        result = self.validate(
+            'Must include "trust".',
+            "Teamwork requires trust."
+        )
+        self.assertEqual(result["compliance_score"], 100)
