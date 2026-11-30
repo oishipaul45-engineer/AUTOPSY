@@ -1,0 +1,255 @@
+﻿.arena-panel {
+  margin: 25px 0;
+  padding: clamp(20px, 4vw, 44px);
+  background: #101d1b;
+  color: #f5f5f0;
+  border: 1px solid #00ffcc45;
+  border-top: 3px solid #00ffcc;
+  min-width: 0;
+}
+
+.arena-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #00ffcc;
+  font: 11px monospace;
+}
+
+.arena-panel h2 {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: clamp(36px, 6vw, 80px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -2px;
+  margin: 24px 0;
+}
+
+.arena-panel h2 span {
+  color: #00ffcc;
+}
+
+.arena-muted {
+  color: #b5b9af;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.arena-label {
+  display: block;
+  color: #00ffcc;
+  font: 10px monospace;
+  margin-top: 20px;
+}
+
+.arena-panel textarea {
+  display: block;
+  width: 100%;
+  padding: 18px;
+  margin: 10px 0;
+  box-sizing: border-box;
+  background: #10110e;
+  color: #f5f5f0;
+  border: 1px solid #00ffcc40;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.8;
+  resize: vertical;
+}
+
+.arena-panel textarea:focus {
+  outline: 1px solid #00ffcc;
+}
+
+.arena-select-heading {
+  display: flex;
+  justify-content: space-between;
+  color: #00ffcc;
+  font: 11px monospace;
+  margin: 25px 0 12px;
+}
+
+.arena-models {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 9px;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.arena-model {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  text-align: left;
+  background: #ffffff06;
+  color: #b5b9af;
+  border: 1px solid #ffffff20;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.arena-model.selected {
+  background: #00ffcc15;
+  color: #00ffcc;
+  border-color: #00ffcc;
+}
+
+.arena-run {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 18px;
+  margin: 20px 0;
+  background: #00ffcc;
+  color: #10110e;
+  border: 0;
+  font: bold 12px monospace;
+}
+
+.arena-run:disabled {
+  opacity: .4;
+}
+
+.arena-loading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #00ffcc;
+  padding: 20px;
+  background: #00ffcc08;
+  border: 1px solid #00ffcc30;
+}
+
+.arena-verdict {
+  padding: 25px;
+  background: #ccff0010;
+  border: 1px solid #ccff0060;
+  margin-bottom: 20px;
+}
+
+.arena-verdict h3 {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: 40px;
+  font-weight: 400;
+  margin: 15px 0;
+}
+
+.arena-verdict > strong {
+  color: #ccff00;
+  overflow-wrap: anywhere;
+}
+
+.arena-verdict p {
+  font-size: 12px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.arena-result-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+  gap: 15px;
+}
+
+.arena-result {
+  min-width: 0;
+  padding: 20px;
+  background: #10110e;
+  border: 1px solid #00ffcc30;
+  border-top: 3px solid #00ffcc;
+}
+
+.arena-panel small {
+  color: #00ffcc;
+  font: 10px/1.6 monospace;
+}
+
+.arena-result h3 {
+  font-size: 17px;
+  overflow-wrap: anywhere;
+}
+
+.arena-score {
+  font-size: 48px;
+  color: #00ffcc;
+  font-weight: 700;
+}
+
+.arena-score span {
+  font-size: 14px;
+  color: #b5b9af;
+}
+
+.arena-track {
+  height: 8px;
+  background: #ffffff15;
+  margin: 14px 0 20px;
+}
+
+.arena-track i {
+  display: block;
+  height: 100%;
+  background: #00ffcc;
+  animation: arena-fill .6s ease both;
+  transform-origin: left;
+}
+
+.arena-stat {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 0;
+  font-size: 11px;
+  border-bottom: 1px solid #ffffff15;
+}
+
+.arena-response {
+  margin: 20px 0;
+  border: 1px solid #ffffff20;
+  padding: 12px;
+}
+
+.arena-response p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+  line-height: 1.8;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.arena-error {
+  color: #ff9166;
+  background: #ff510010;
+  border-left: 3px solid #ff5100;
+  padding: 14px;
+  margin: 12px 0;
+  font-size: 12px;
+}
+
+.arena-export {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+  background: transparent;
+  color: #00ffcc;
+  padding: 14px 20px;
+  border: 1px solid #00ffcc60;
+}
+
+@keyframes arena-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arena-track i {
+    animation: none;
+  }
+}

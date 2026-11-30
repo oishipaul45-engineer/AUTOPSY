@@ -1,3 +1,4 @@
+﻿import HybridEvidence from "./HybridEvidence";
 import { useState } from "react";
 import {
   Activity, GitBranch, Fingerprint,
@@ -184,7 +185,14 @@ export default function InvestigationResults({
           {replay?.output || "No response recorded."}
         </div>
 
-        {replay?.evaluation && (
+        <HybridEvidence
+  validation={replay?.validation}
+  aiScore={replay?.ai_score}
+  semanticScore={replay?.semantic_score}
+  hybridScore={replay?.hybrid_score}
+/>
+
+{replay?.evaluation && (
           <>
             <div className="evaluation-scores">
               {[
@@ -697,3 +705,4 @@ export default function InvestigationResults({
     </div>
   );
 }
+

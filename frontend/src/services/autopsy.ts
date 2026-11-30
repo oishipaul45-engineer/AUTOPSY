@@ -1,3 +1,4 @@
+﻿import type { Validation } from "../components/HybridEvidence";
 import { runAdvanced } from "./advanced";
 export interface InvestigationRequest {
   prompt: string;
@@ -20,6 +21,10 @@ export interface Replay {
   repeat: number;
   output: string;
   score: number;
+  validation?: Validation;
+  ai_score?: number;
+  semantic_score?: number;
+  hybrid_score?: number;
   evaluation: Evaluation;
 }
 
@@ -99,3 +104,4 @@ export async function prepareInvestigation(
 
   return runAdvanced(data);
 }
+

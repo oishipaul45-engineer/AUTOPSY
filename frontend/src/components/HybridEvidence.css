@@ -1,0 +1,123 @@
+﻿.hybrid-panel {
+  margin: 15px;
+  padding: 20px;
+  background: #101815;
+  border: 1px solid #00ffcc40;
+  border-top: 3px solid #00ffcc;
+  color: #f5f5f0;
+}
+
+.hybrid-label {
+  color: #00ffcc;
+  font: 10px/1.6 monospace;
+}
+
+.hybrid-panel h3 {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: clamp(25px, 3vw, 38px);
+  font-weight: 400;
+  margin: 15px 0;
+  line-height: 1.1;
+}
+
+.hybrid-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin: 18px 0;
+}
+
+.hybrid-stats > div {
+  padding: 10px;
+  background: #ffffff07;
+  border: 1px solid #ffffff15;
+}
+
+.hybrid-panel small {
+  display: block;
+  font: 9px/1.6 monospace;
+  color: #a7aaa0;
+  overflow-wrap: anywhere;
+}
+
+.hybrid-stats strong {
+  display: block;
+  color: #ccff00;
+  font-size: clamp(17px, 2vw, 24px);
+  margin-top: 6px;
+}
+
+.hybrid-check {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid #ffffff18;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.hybrid-check small {
+  margin-top: 6px;
+}
+
+.hybrid-pass {
+  color: #00ffcc;
+  font: bold 10px monospace;
+}
+
+.hybrid-fail {
+  color: #ff9166;
+  font: bold 10px monospace;
+}
+
+.hybrid-neutral {
+  color: #bd9aff;
+  font: bold 10px monospace;
+}
+
+.hybrid-warning {
+  background: #ff510015;
+  border-left: 2px solid #ff5100;
+  color: #ff9166;
+  padding: 12px;
+  margin: 12px 0;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.hybrid-breakdown {
+  margin-top: 20px;
+}
+
+.hybrid-breakdown > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  font-size: 11px;
+}
+
+.hybrid-breakdown .hybrid-final {
+  color: #00ffcc;
+  border-top: 1px solid #00ffcc50;
+  margin-top: 6px;
+}
+
+.hybrid-final strong {
+  font-size: 25px;
+}
+
+.hybrid-muted {
+  color: #b5b9af;
+  font-size: 10px;
+  line-height: 1.8;
+}
+
+@media (max-width: 650px) {
+  .hybrid-stats {
+    grid-template-columns: 1fr;
+  }
+}

@@ -50,3 +50,75 @@ backup-*/
 autopsy-*.json
 first-investigation.json
 
+
+# Local secrets and credentials
+.env
+.env.*
+!.env.example
+
+# Backup files
+*.bak
+*-backup
+backup-*/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Dependencies
+node_modules/
+.venv/
+
+# Temporary diagnostic scripts
+test_arena_models.py
+test_groq.py
+diagnose_openrouter.py
+integrate_openrouter.py
+upgrade_free_routing.py
+repair_arena.py
+
+# Private experimental reports
+autopsy-*.json
+prompt-genome.json
+
+
+# Local secrets and credentials
+.env
+.env.*
+!.env.example
+
+# Backup files
+*.bak
+*-backup
+backup-*/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Dependencies
+node_modules/
+.venv/
+
+# Temporary diagnostic scripts
+test_arena_models.py
+test_groq.py
+diagnose_openrouter.py
+integrate_openrouter.py
+upgrade_free_routing.py
+repair_arena.py
+
+# Private experimental reports
+autopsy-*.json
+prompt-genome.json
+

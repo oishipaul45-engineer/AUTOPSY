@@ -122,3 +122,9 @@ app.include_router(advanced_router)
 
 from app.prediction import router as prediction_router
 app.include_router(prediction_router)
+
+from app.genome import router as genome_router
+app.include_router(genome_router)
+
+from app.arena import router as arena_router
+app.include_router(arena_router)
