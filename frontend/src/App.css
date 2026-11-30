@@ -1542,3 +1542,138 @@ textarea, select {
     animation: none !important;
   }
 }
+
+
+/* Dedicated computational efficiency workspace */
+
+.navigation .efficiency-nav {
+  color: #ffc247;
+  white-space: nowrap;
+}
+
+.navigation .efficiency-nav.active {
+  border-bottom: 1px solid #ffc247;
+}
+
+.efficiency-workspace {
+  width: min(1440px,100%);
+  margin: 0 auto;
+  box-sizing: border-box;
+  min-height: 100vh;
+  padding: 120px clamp(20px,6vw,90px) 70px;
+}
+
+.efficiency-back {
+  color: #ffc247;
+  background: transparent;
+  padding: 12px 18px;
+  border: 1px solid #ffc24740;
+  font: 11px monospace;
+}
+
+.efficiency-index {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 20px 0;
+  margin-top: 38px;
+  border-top: 1px solid #ffc24730;
+  color: #ffc247;
+  font: 11px monospace;
+}
+
+.efficiency-hero {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  align-items: center;
+  gap: 30px;
+  padding: 30px 0;
+}
+
+.efficiency-hero small {
+  color: #ffc247;
+  font: 11px monospace;
+  letter-spacing: 1px;
+}
+
+.efficiency-hero h1 {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: clamp(55px,8vw,125px);
+  line-height: .92;
+  font-weight: 400;
+  letter-spacing: -.035em;
+  color: #f5f5f0;
+  margin: 25px 0;
+}
+
+.efficiency-hero h1 span {
+  color: #ffc247;
+}
+
+.efficiency-hero p {
+  color: #bcb9ad;
+  max-width: 550px;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.efficiency-signal {
+  width: 100%;
+  max-width: 380px;
+  justify-self: center;
+}
+
+.efficiency-signal svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.efficiency-signal-line {
+  stroke-dasharray: 1;
+  animation: efficiency-draw 2s ease both;
+}
+
+.efficiency-signal-dot {
+  animation: efficiency-dot 2.5s ease infinite;
+}
+
+@keyframes efficiency-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes efficiency-dot {
+  0%,100% { opacity: 1; }
+  50% { opacity: .35; }
+}
+
+@media (max-width: 1100px) {
+  .navigation .nav-center {
+    display: none;
+  }
+
+  .navigation nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 700px) {
+  .efficiency-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .efficiency-workspace {
+    padding-top: 150px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .efficiency-signal-line,
+  .efficiency-signal-dot {
+    animation: none;
+  }
+}
