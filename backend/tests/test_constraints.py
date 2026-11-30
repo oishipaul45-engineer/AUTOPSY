@@ -126,3 +126,18 @@ class ConstraintTests(unittest.TestCase):
             ""
         )
         self.assertEqual(detect_conflicts(constraints), [])
+
+    def test_no_supported_constraints(self):
+        result = self.validate(
+            "Explain artificial intelligence.",
+            "AI helps computers learn."
+        )
+        self.assertIsNone(result["compliance_score"])
+
+    def test_truncation_detection(self):
+        result = validate_output(
+            "Incomplete response",
+            [],
+            "MAX_TOKENS"
+        )
+        self.assertTrue(result["truncated"])
