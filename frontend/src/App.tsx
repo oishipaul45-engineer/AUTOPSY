@@ -1,19 +1,19 @@
-import OfflineConsole from "./components/OfflineConsole";
+
 import WorkspaceNavigation from "./components/WorkspaceNavigation";
-import ValidationLab from "./components/ValidationLab";
-import InteractionLab from "./components/InteractionLab";
-import BreakEvenLab from "./components/BreakEvenLab";
-import RepairLab from "./components/RepairLab";
-import BenchmarkLab from "./components/BenchmarkLab";
-import EfficiencyObservatory from "./components/EfficiencyObservatory";
-import ResearchLab from "./components/ResearchLab";
-import ModelArena from "./components/ModelArena";
-import PromptGenome from "./components/PromptGenome";
-import PredictionPanel from "./components/PredictionPanel";
+
+
+
+
+
+
+
+
+
+
 import InvestigationResults, { LiveProgress, HistoryArchive } from "./components/AdvancedResults";
 import { prepareInvestigation, checkHealth } from "./services/autopsy";
 import type { Investigation } from "./services/autopsy";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, lazy, Suspense } from "react";
 import {
   ArrowUpRight, ArrowRight, Activity,
   ScanLine, FlaskConical, GitBranch,
@@ -22,6 +22,33 @@ import {
 } from "lucide-react";
 import "./App.css";
 import ChromaticMotion from "./ChromaticMotion";
+
+const OfflineConsole = lazy(() => import("./components/OfflineConsole"));
+const ValidationLab = lazy(() => import("./components/ValidationLab"));
+const InteractionLab = lazy(() => import("./components/InteractionLab"));
+const BreakEvenLab = lazy(() => import("./components/BreakEvenLab"));
+const RepairLab = lazy(() => import("./components/RepairLab"));
+const BenchmarkLab = lazy(() => import("./components/BenchmarkLab"));
+const EfficiencyObservatory = lazy(() => import("./components/EfficiencyObservatory"));
+const ResearchLab = lazy(() => import("./components/ResearchLab"));
+const ModelArena = lazy(() => import("./components/ModelArena"));
+const PromptGenome = lazy(() => import("./components/PromptGenome"));
+const PredictionPanel = lazy(() => import("./components/PredictionPanel"));
+
+function WorkspaceLoading() {
+  return (
+    <div
+      className="workspace-loading"
+      role="status"
+      aria-live="polite"
+    >
+      <div className="workspace-loading-signal" />
+      <small>AUTOPSY / INITIALIZING MODULE</small>
+      <strong>Preparing workspace.</strong>
+      <p>Loading local application resources.</p>
+    </div>
+  );
+}
 
 function Waveform() {
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -37,6 +64,21 @@ function Waveform() {
     let animation = 0;
     let mouseX = 0;
     let mouseY = 0;
+    let waveformVisible = true;
+    let lastFrame = 0;
+
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    );
+
+    const waveformObserver = new IntersectionObserver(
+      entries => {
+        waveformVisible = entries[0].isIntersecting;
+      },
+      { threshold: 0 }
+    );
+
+    waveformObserver.observe(el);
 
     const resize = () => {
       const ratio = Math.min(window.devicePixelRatio, 2);
@@ -54,12 +96,25 @@ function Waveform() {
     window.addEventListener("resize", resize);
     window.addEventListener("pointermove", move);
 
-    const draw = () => {
+    const draw = (now: number) => {
+
+      animation = requestAnimationFrame(draw);
+
+      if (!waveformVisible || document.hidden)
+        return;
+
+      if (reducedMotion.matches)
+        return;
+
+      if (now - lastFrame < 1000 / 30)
+        return;
+
+      lastFrame = now;
       const w = el.clientWidth;
       const h = el.clientHeight;
 
       ctx.clearRect(0, 0, w, h);
-      frame += 0.012;
+      frame += 0.024;
 
       for (let j = 0; j < 70; j++) {
         ctx.beginPath();
@@ -92,13 +147,13 @@ function Waveform() {
         ctx.stroke();
       }
 
-      animation = requestAnimationFrame(draw);
     };
 
-    draw();
+    animation = requestAnimationFrame(draw);
 
     return () => {
       cancelAnimationFrame(animation);
+      waveformObserver.disconnect();
       window.removeEventListener("resize", resize);
       window.removeEventListener("pointermove", move);
     };
@@ -140,15 +195,34 @@ function App() {
   useEffect(() => {
     if (page !== "lab" || !sectionTarget) return;
 
-    const frame = requestAnimationFrame(() => {
-      document.getElementById(sectionTarget.id)
-        ?.scrollIntoView({
+    let timer = 0;
+    let attempts = 0;
+
+    const scrollToTarget = () => {
+
+      const target = document.getElementById(
+        sectionTarget.id
+      );
+
+      if (target) {
+        target.scrollIntoView({
           behavior: "smooth",
           block: "start"
         });
-    });
+        return;
+      }
 
-    return () => cancelAnimationFrame(frame);
+      attempts++;
+
+      if (attempts < 100)
+        timer = window.setTimeout(
+          scrollToTarget, 100
+        );
+    };
+
+    timer = window.setTimeout(scrollToTarget, 0);
+
+    return () => window.clearTimeout(timer);
   }, [page, sectionTarget]);
   const [prompt, setPrompt] = useState("");
   const [repairPrompt, setRepairPrompt] = useState("");
@@ -249,7 +323,8 @@ function App() {
       />
 
 
-      {page === "home" ? (
+      <Suspense fallback={<WorkspaceLoading />}>
+{page === "home" ? (
         <main>
           <section className="hero">
             <div className="hero-content">
@@ -1079,6 +1154,8 @@ function App() {
           </div>
         </main>
       )}
+
+      </Suspense>
 
       <footer>
         <div className="brand">AUTOPSY<span>.</span></div>
