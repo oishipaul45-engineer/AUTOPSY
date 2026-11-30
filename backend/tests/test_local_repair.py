@@ -137,3 +137,21 @@ class LocalRepairTests(unittest.TestCase):
 
         self.assertIsNotNone(result)
         self.assertEqual(result["output"], '{"a":1}')
+
+    def test_impossible_repair_rejected(self):
+
+        constraints = extract_constraints(
+            "Return valid JSON. Use exactly 1 character.",
+            ""
+        )
+
+        result = try_local_repair(
+            '```json\n{"a":1}\n```',
+            constraints
+        )
+
+        self.assertIsNone(result)
+
+
+if __name__ == "__main__":
+    unittest.main()
