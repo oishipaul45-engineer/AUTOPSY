@@ -1,3 +1,4 @@
+import InteractionLab from "./components/InteractionLab";
 import BreakEvenLab from "./components/BreakEvenLab";
 import RepairLab from "./components/RepairLab";
 import BenchmarkLab from "./components/BenchmarkLab";
@@ -122,7 +123,7 @@ const fragments = [
 ];
 
 function App() {
-  const [page, setPage] = useState<"home" | "lab" | "repair" | "efficiency">("home");
+  const [page, setPage] = useState<"home" | "lab" | "repair" | "efficiency" | "interaction">("home");
   const [selected, setSelected] = useState(0);
   const [prompt, setPrompt] = useState("");
   const [repairPrompt, setRepairPrompt] = useState("");
@@ -168,7 +169,7 @@ function App() {
     return () => window.removeEventListener("pointermove", move);
   }, []);
 
-  function navigate(target: "home" | "lab" | "repair" | "efficiency") {
+  function navigate(target: "home" | "lab" | "repair" | "efficiency" | "interaction") {
     setPage(target);
     window.scrollTo({ top: 0, behavior: "instant" });
   }
@@ -250,6 +251,21 @@ function App() {
             onClick={() => navigate("efficiency")}
           >
             Efficiency
+          </button>
+
+          <button
+            className={
+              page === "interaction"
+                ? "interaction-nav active"
+                : "interaction-nav"
+            }
+            aria-current={
+              page === "interaction"
+                ? "page" : undefined
+            }
+            onClick={() => navigate("interaction")}
+          >
+            Interaction Lab
           </button>
         </nav>
 
@@ -498,6 +514,144 @@ function App() {
             </button>
           </section>
         </main>
+      ) : page === "interaction" ? (
+
+        <main className="interaction-workspace">
+
+          <div className="acre-workspace-top">
+
+            <div className="lab-breadcrumb">
+              Workspace <ChevronRight size={14} />
+              Interaction Lab
+            </div>
+
+            <button
+              className="interaction-back"
+              onClick={() => navigate("lab")}
+            >
+              Back to Laboratory
+            </button>
+
+          </div>
+
+          <div className="interaction-index">
+
+            <span>WORKSPACE / 004</span>
+
+            <span>
+              {engineOnline
+                ? "ENGINE ONLINE"
+                : "ENGINE OFFLINE"}
+            </span>
+
+          </div>
+
+          <div className="interaction-hero">
+
+            <div>
+
+              <small>
+                INSTRUCTION DYNAMICS / AUTOPSY
+              </small>
+
+              <h1>
+                Nothing exists<br />
+                in isolation<span>.</span>
+              </h1>
+
+              <p>
+                Investigate how individual instructions
+                interact through controlled factorial
+                experiments and measurable evidence.
+              </p>
+
+            </div>
+
+            <svg
+              viewBox="0 0 320 300"
+              className="interaction-hero-graph"
+              aria-hidden="true"
+            >
+
+              <circle
+                cx="160" cy="150" r="110"
+                fill="none"
+                stroke="#e6a0ff20"
+                strokeDasharray="4 5"
+              />
+
+              {[0,1,2,3,4,5].map(i => {
+
+                const angle = i * Math.PI / 3;
+
+                const x = 160 + Math.cos(angle) * 105;
+                const y = 150 + Math.sin(angle) * 105;
+
+                return (
+
+                  <g key={i}>
+
+                    <line
+                      x1="160" y1="150"
+                      x2={x} y2={y}
+                      stroke="#e6a0ff60"
+                      strokeDasharray="4 5"
+                    />
+
+                    <circle
+                      cx={x} cy={y} r="17"
+                      fill="#14111b"
+                      stroke="#e6a0ff"
+                      className="interaction-hero-node"
+                      style={{
+                        animationDelay: `${i * .35}s`
+                      }}
+                    />
+
+                  </g>
+
+                );
+
+              })}
+
+              <circle
+                cx="160" cy="150" r="35"
+                fill="#14111b"
+                stroke="#e6a0ff"
+                strokeWidth="2"
+              />
+
+              <text
+                x="160" y="155"
+                fill="#e6a0ff"
+                textAnchor="middle"
+                fontSize="13"
+              >
+                CORE
+              </text>
+
+              <text
+                x="160" y="290"
+                fill="#bcb1c9"
+                textAnchor="middle"
+                fontSize="10"
+              >
+                ILLUSTRATIVE INSTRUCTION NETWORK
+              </text>
+
+            </svg>
+
+          </div>
+
+          <p className="acre-privacy">
+            Experiments send prompts and responses to
+            Gemini. Do not include sensitive information.
+          </p>
+
+          <InteractionLab />
+
+        </main>
+
       ) : page === "efficiency" ? (
 
         <main className="efficiency-workspace">
