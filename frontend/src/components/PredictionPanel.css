@@ -1,0 +1,182 @@
+﻿.afpm-panel {
+  background: #18131f;
+  color: #f5f5f0;
+  border: 1px solid #bd9aff55;
+  border-top: 3px solid #bd9aff;
+  padding: clamp(20px, 4vw, 42px);
+  margin: 25px 0;
+  overflow: hidden;
+}
+
+.afpm-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #bd9aff;
+  font: 11px monospace;
+}
+
+.afpm-panel h2 {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: clamp(36px, 6vw, 80px);
+  font-weight: 400;
+  letter-spacing: -2px;
+  line-height: 1.05;
+  margin: 20px 0;
+}
+
+.afpm-panel h2 span {
+  color: #bd9aff;
+}
+
+.afpm-description {
+  color: #b5b9af;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.afpm-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 25px 0;
+}
+
+.afpm-metrics > div {
+  background: #ffffff06;
+  border: 1px solid #ffffff20;
+  padding: 15px;
+  min-width: 0;
+}
+
+.afpm-panel small {
+  font: 10px/1.6 monospace;
+  color: #b5b9af;
+}
+
+.afpm-metrics strong {
+  display: block;
+  color: #ccff00;
+  font-size: clamp(18px, 3vw, 30px);
+  overflow-wrap: anywhere;
+  margin-top: 10px;
+}
+
+.afpm-specimen {
+  background: #10110e;
+  border: 1px solid #bd9aff30;
+  padding: 18px;
+}
+
+.afpm-specimen p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 200px;
+  overflow-y: auto;
+  line-height: 1.7;
+}
+
+.afpm-scan {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  background: #bd9aff;
+  color: #10110e;
+  font: 700 12px monospace;
+  border: 0;
+  padding: 17px;
+  margin: 15px 0;
+  transition: background .2s;
+}
+
+.afpm-scan:hover {
+  background: #ccff00;
+}
+
+.afpm-scan:disabled {
+  opacity: .4;
+}
+
+.afpm-risk {
+  border-bottom: 1px solid #ffffff15;
+  padding: 14px 0;
+}
+
+.afpm-risk-title {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px;
+  text-transform: capitalize;
+}
+
+.afpm-track {
+  height: 10px;
+  position: relative;
+  background: #ffffff12;
+  margin: 12px 0;
+}
+
+.afpm-track i {
+  display: block;
+  height: 100%;
+  transition: width .5s ease;
+}
+
+.afpm-track b {
+  position: absolute;
+  top: -3px;
+  height: 16px;
+  width: 1px;
+  background: #ffffff;
+}
+
+.afpm-disclaimer {
+  color: #b5b9af;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.afpm-footer {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #ccff00;
+  font: 10px monospace;
+  margin-top: 20px;
+}
+
+@media (max-width: 600px) {
+  .afpm-metrics {
+    grid-template-columns: 1fr;
+  }
+}
+
+.afpm-input {
+    display: block;
+    width: 100%;
+    min-height: 150px;
+    margin-top: 15px;
+    padding: 18px;
+    background: #10110e;
+    color: #f5f5f0;
+    border: 1px solid #bd9aff55;
+    font-family: inherit;
+    font-size: 15px;
+    line-height: 1.8;
+    resize: vertical;
+    box-sizing: border-box;
+    outline: none;
+}
+
+.afpm-input:focus {
+    border-color: #bd9aff;
+    box-shadow: 0 0 18px #bd9aff15;
+}
+
+.afpm-input::placeholder {
+    color: #888491;
+}
+
