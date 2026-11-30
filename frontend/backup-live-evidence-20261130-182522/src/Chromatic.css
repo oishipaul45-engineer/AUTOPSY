@@ -1,0 +1,1247 @@
+﻿/* =========================================
+   AUTOPSY — CHROMATIC INTELLIGENCE
+   One identity. Multiple environments.
+========================================= */
+
+:root {
+  --ink: #10110e;
+  --paper: #f5f5f0;
+  --orange: #ccff00;
+  --green: #ccff00;
+  --muted: #a7aaa0;
+  --line: #ffffff25;
+
+  --acid: #ccff00;
+  --electric: #1924ff;
+  --fluoro-orange: #ff5100;
+  --toxic: #00ffcc;
+  --ultraviolet: #7928ff;
+  --yellow: #dcff00;
+  --hot-pink: #ff79da;
+
+  --current-accent: #ccff00;
+
+  color: #f5f5f0;
+  background: #10110e;
+}
+
+body {
+  background: #10110e;
+}
+
+::selection {
+  background: #ff5100;
+  color: #10110e;
+}
+
+.chromatic-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  z-index: 9999;
+  transform-origin: left;
+  background: linear-gradient(
+    90deg,
+    #ccff00,
+    #ff5100,
+    #1924ff,
+    #00ffcc,
+    #7928ff,
+    #ff79da
+  );
+  pointer-events: none;
+}
+
+/* NAVIGATION */
+
+.navigation {
+  color: #f5f5f0;
+  background: #10110ef5;
+  border-bottom: 1px solid #ffffff25;
+  backdrop-filter: blur(18px);
+}
+
+.brand {
+  color: #f5f5f0;
+}
+
+.brand svg,
+.brand span {
+  color: #ccff00;
+}
+
+.brand svg {
+  transition: transform .6s;
+}
+
+.brand:hover svg {
+  transform: rotate(-18deg) scale(1.15);
+}
+
+.nav-center {
+  color: #a7aaa0;
+}
+
+nav button {
+  color: #d5d8cd;
+}
+
+nav button:hover {
+  color: #ccff00;
+}
+
+.status-dot {
+  background: #ccff00;
+  box-shadow: 0 0 12px #ccff0080;
+  animation: chromatic-pulse 2.6s infinite;
+}
+
+.nav-launch {
+  border: 1px solid #ccff00;
+  color: #10110e;
+  background: #ccff00;
+  border-radius: 3px;
+  transition: .3s;
+}
+
+.nav-launch:hover {
+  color: #10110e;
+  background: #f5f5f0;
+  border-color: #f5f5f0;
+  box-shadow: 0 0 30px #ccff0045;
+}
+
+/* CHAPTER 01 — RADIOACTIVE INTELLIGENCE */
+
+.hero {
+  --chapter-accent: #ccff00;
+
+  background:
+    radial-gradient(
+      ellipse at var(--light-x, 75%) var(--light-y, 40%),
+      #ccff0018,
+      transparent 32%
+    ),
+    radial-gradient(
+      ellipse at 90% 80%,
+      #1924ff25,
+      transparent 48%
+    ),
+    #10110e;
+
+  color: #f5f5f0;
+  isolation: isolate;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  background-image:
+    linear-gradient(#ccff0009 1px, transparent 1px),
+    linear-gradient(90deg, #ccff0009 1px, transparent 1px);
+
+  background-size: 55px 55px;
+  mask-image: radial-gradient(
+    ellipse at 70% 50%,
+    black,
+    transparent 85%
+  );
+
+  z-index: -1;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  right: -200px;
+  bottom: -220px;
+  background: #ccff0018;
+  filter: blur(90px);
+  pointer-events: none;
+  animation: ambient-shift 9s ease-in-out infinite alternate;
+  z-index: -1;
+}
+
+.eyebrow {
+  color: #ccff00;
+  animation: chapter-enter .8s both;
+}
+
+.hero-content {
+  animation: none;
+}
+
+.hero h1 {
+  color: #f5f5f0;
+  animation: headline-in 1.1s
+    cubic-bezier(.16,1,.3,1) both;
+}
+
+.hero h1 span {
+  color: #ccff00;
+  animation: italic-in 1.25s .2s both;
+}
+
+.hero h1:hover span {
+  text-shadow:
+    3px 0 #ff5100,
+    -3px 0 #1924ff;
+}
+
+.hero-description {
+  animation: chapter-enter .8s .35s both;
+}
+
+.hero-description p {
+  color: #c2c5bb;
+}
+
+.vertical-line {
+  background: #ccff00;
+}
+
+.primary-button {
+  background: #ccff00;
+  border: 1px solid #ccff00;
+  color: #10110e;
+  border-radius: 3px;
+
+  position: relative;
+  overflow: hidden;
+
+  transition:
+    color .3s,
+    background .3s,
+    transform .3s,
+    box-shadow .3s;
+}
+
+.primary-button::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -100%;
+  width: 50%;
+  height: 200%;
+  background: #ffffff55;
+  transform: rotate(25deg);
+  transition: left .6s ease;
+  pointer-events: none;
+}
+
+.primary-button:hover::after {
+  left: 150%;
+}
+
+.primary-button:hover {
+  color: #10110e;
+  background: #f5f5f0;
+  border-color: #f5f5f0;
+  transform: translateY(-4px);
+  box-shadow: 0 0 35px #ccff0030;
+}
+
+.primary-button svg {
+  transition: transform .35s;
+}
+
+.primary-button:hover svg {
+  transform: translate(3px, -3px) rotate(-8deg);
+}
+
+.text-link {
+  color: #b4b7ab;
+}
+
+.text-link:hover {
+  color: #ccff00;
+}
+
+.hero-index {
+  color: #a7aaa0;
+}
+
+/* NEON ANATOMICAL SCULPTURE */
+
+.hero-visual {
+  background: transparent;
+  border-left-color: #ccff0030;
+}
+
+.specimen-stage {
+  perspective: 1200px;
+}
+
+.specimen-grid {
+  background-image:
+    linear-gradient(#ccff001a 1px, transparent 1px),
+    linear-gradient(90deg, #ccff001a 1px, transparent 1px);
+}
+
+.orbital-system {
+  transform-style: preserve-3d;
+  animation: radioactive-orbit 9s
+    ease-in-out infinite;
+}
+
+.orbit {
+  border-color: #ccff0075;
+  box-shadow:
+    0 0 7px #ccff0020,
+    inset 0 0 5px #ccff0010;
+
+  animation: orbit-energy 4s infinite alternate;
+}
+
+.orbit:nth-child(3n) {
+  border-color: #ff5100;
+  animation-delay: -1.3s;
+}
+
+.orbit:nth-child(4n) {
+  border-color: #425dff;
+  animation-delay: -2.5s;
+}
+
+.specimen-letter {
+  color: #f5f5f0;
+  text-shadow:
+    3px 6px 0 #ccff0035,
+    10px 12px 30px #00000070;
+}
+
+.specimen-letter.echo {
+  color: transparent;
+  -webkit-text-stroke: 1.5px #ccff00;
+  text-shadow: none;
+}
+
+.specimen-stage:hover .specimen-letter {
+  transform:
+    translate(-53%, -52%)
+    rotate(6deg)
+    translateZ(60px)
+    scale(1.1);
+}
+
+.specimen-stage:hover .specimen-letter.echo {
+  transform:
+    translate(-30%, -38%)
+    rotate(-25deg)
+    translateZ(-40px);
+}
+
+.specimen-axis {
+  background: #ccff0055;
+}
+
+.specimen-core {
+  background: #ff5100;
+  box-shadow:
+    0 0 15px #ff5100,
+    0 0 35px #ff510080;
+
+  animation: chromatic-pulse 2s infinite;
+}
+
+.annotation {
+  color: #ccff00;
+  animation: annotation-drift 5s infinite;
+}
+
+.annotation::after {
+  background: #ccff0070;
+}
+
+.annotation-two {
+  color: #ff793d;
+  animation-delay: -1.8s;
+}
+
+.annotation-two::after {
+  background: #ff793d;
+}
+
+.annotation-three {
+  color: #9baaff;
+  animation-delay: -3.4s;
+}
+
+.annotation-three::after {
+  background: #9baaff;
+}
+
+.specimen-scan {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #ccff00,
+    #ffffff,
+    #ccff00,
+    transparent
+  );
+
+  height: 2px;
+
+  box-shadow:
+    0 0 10px #ccff00,
+    0 0 35px #ccff0080;
+
+  animation: specimen-scan 6s linear infinite;
+}
+
+.specimen-coordinate,
+.specimen-caption,
+.visual-label,
+.visual-footer {
+  color: #adb1a5;
+}
+
+.visual-cross {
+  color: #ccff00;
+}
+
+.signal-strip {
+  filter: none;
+  opacity: .8;
+}
+
+/* CHROMATIC TRANSITION BAND */
+
+.ticker {
+  color: #10110e;
+  background: #ccff00;
+  border-block: 1px solid #10110e;
+
+  font-weight: 600;
+  position: relative;
+  overflow: hidden;
+}
+
+.ticker svg {
+  color: #10110e;
+  animation: symbol-spin 9s linear infinite;
+}
+
+.ticker span {
+  transition: transform .35s;
+}
+
+.ticker span:hover {
+  transform: translateY(-3px);
+}
+
+/* CHAPTER 02 — ACID EDITORIAL */
+
+.problem {
+  --chapter-accent: #10110e;
+
+  background: #ccff00;
+  color: #10110e;
+
+  position: relative;
+  isolation: isolate;
+  border: 0;
+  overflow: hidden;
+}
+
+.problem::after {
+  content: "✳";
+  position: absolute;
+  right: -8vw;
+  bottom: -20vw;
+
+  font-size: 55vw;
+  line-height: 1;
+  color: #10110e09;
+
+  animation: symbol-spin 35s linear infinite;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.problem .section-index {
+  color: #10110e;
+}
+
+.problem h2 {
+  color: #10110e;
+}
+
+.problem h2 em {
+  color: #10110e;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 10px;
+}
+
+.problem p {
+  color: #24281b;
+}
+
+/* CHAPTER 03 — ELECTRIC COLLISION */
+
+.dissection {
+  --chapter-accent: #ff5100;
+
+  background:
+    radial-gradient(
+      ellipse at 100% 0%,
+      #5264ff,
+      transparent 65%
+    ),
+    #1924ff;
+
+  color: #ffffff;
+  position: relative;
+  isolation: isolate;
+  border: 0;
+}
+
+.dissection::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background-image:
+    linear-gradient(#ffffff0b 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff0b 1px, transparent 1px);
+
+  background-size: 70px 70px;
+}
+
+.dissection .section-index {
+  color: #ffffff;
+}
+
+.dissection .section-heading svg {
+  color: #ff793d;
+  animation: annotation-drift 4s infinite;
+}
+
+.dissection-grid {
+  border: 1px solid #ffffff70;
+  box-shadow: 12px 12px 0 #10110e45;
+}
+
+.prompt-specimen {
+  background-color: #151ed5;
+
+  background-image:
+    linear-gradient(#ffffff0c 1px, transparent 1px);
+
+  color: #ffffff;
+}
+
+.prompt-specimen .panel-label {
+  color: #e3e5ff;
+}
+
+.prompt-specimen .panel-label span {
+  color: #ffe4d4;
+}
+
+.prompt-specimen small {
+  color: #d9e0ff;
+}
+
+.specimen-text {
+  color: #ffffff;
+}
+
+.fragment {
+  background: transparent;
+  color: #ffffff;
+  border-bottom: 2px solid #ff793d;
+
+  transition:
+    transform .3s,
+    background .3s,
+    color .3s;
+}
+
+.fragment:hover {
+  background: #ff793d;
+  color: #10110e;
+  transform: translateY(-5px) rotate(-2deg);
+}
+
+.fragment.active {
+  background: #ff5100;
+  color: #10110e;
+  border-color: #ff5100;
+
+  box-shadow: 4px 5px 0 #10110e50;
+}
+
+.diagnosis {
+  background: #d9e0ff;
+  border-color: #ffffff80;
+  color: #10110e;
+}
+
+.diagnosis .panel-label {
+  color: #333b84;
+}
+
+.diagnosis h3 {
+  color: #1924d0;
+}
+
+.diagnosis > svg {
+  color: #1924ff;
+}
+
+.diagnosis-tag {
+  color: #a52e00;
+}
+
+.diagnosis p {
+  color: #292e56;
+}
+
+.diagnosis small {
+  color: #454b77;
+}
+
+/* CHAPTER 04 — TOXIC SPECTRUM */
+
+.methodology {
+  --chapter-accent: #00ffcc;
+
+  background:
+    radial-gradient(
+      ellipse at 90% 10%,
+      #104b47,
+      transparent 55%
+    ),
+    #071c20;
+
+  color: #e9fff8;
+  position: relative;
+  isolation: isolate;
+  border: 0;
+}
+
+.methodology::before {
+  content: "";
+  position: absolute;
+
+  width: 450px;
+  height: 450px;
+
+  right: -150px;
+  top: 50px;
+
+  border-radius: 50%;
+  background: #00ffcc0b;
+  filter: blur(70px);
+  z-index: -1;
+  pointer-events: none;
+
+  animation: ambient-shift 10s infinite alternate;
+}
+
+.methodology .section-index {
+  color: #00ffcc;
+}
+
+.methodology h2 {
+  color: #e9fff8;
+}
+
+.method-grid {
+  border-color: #00ffcc50;
+}
+
+.method-card {
+  position: relative;
+  overflow: hidden;
+
+  border-color: #00ffcc50;
+  color: #e9fff8;
+
+  transition:
+    background .5s,
+    color .5s,
+    transform .4s;
+}
+
+.method-card::after {
+  content: "";
+  width: 100%;
+  height: 2px;
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  background: #00ffcc;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .5s;
+}
+
+.method-card:hover::after {
+  transform: scaleX(1);
+}
+
+.method-card:hover {
+  background: #00ffcc;
+  color: #071c20;
+  transform: translateY(-6px);
+}
+
+.method-top {
+  color: #00ffcc;
+}
+
+.method-card:hover .method-top {
+  color: #071c20;
+}
+
+.method-card p {
+  color: #b1d1cc;
+}
+
+.method-card:hover p {
+  color: #071c20;
+}
+
+.method-card svg {
+  transition: transform .5s
+    cubic-bezier(.16,1,.3,1);
+}
+
+.method-card:hover svg {
+  transform: rotate(-15deg) scale(1.25);
+}
+
+/* CHAPTER 05 — ULTRAVIOLET RADIATION */
+
+.final-section {
+  --chapter-accent: #dcff00;
+
+  background:
+    radial-gradient(
+      ellipse at 95% 80%,
+      #c354ff,
+      transparent 50%
+    ),
+    #7928ff;
+
+  color: #ffffff;
+  border: 0;
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+}
+
+.final-section::before,
+.final-section::after {
+  content: "✳";
+  position: absolute;
+  line-height: 1;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.final-section::before {
+  color: #dcff00;
+  font-size: 28vw;
+  right: 5vw;
+  bottom: -5vw;
+  opacity: .13;
+  animation: symbol-spin 25s linear infinite;
+}
+
+.final-section::after {
+  color: #ff79da;
+  font-size: 45vw;
+  right: -15vw;
+  top: -20vw;
+  opacity: .18;
+  animation: symbol-spin 40s linear infinite reverse;
+}
+
+.final-section .section-index {
+  color: #ffffff;
+}
+
+.final-section h2 {
+  color: #ffffff;
+}
+
+.final-section .primary-button {
+  color: #190b36;
+  background: #dcff00;
+  border-color: #dcff00;
+}
+
+.final-section .primary-button:hover {
+  color: #190b36;
+  background: #ffffff;
+  border-color: #ffffff;
+  box-shadow: 0 0 35px #dcff0050;
+}
+
+/* SHARED CHAPTER DETAILS */
+
+.section {
+  border-bottom: 0;
+}
+
+.section-index {
+  border-color: currentColor;
+}
+
+.section h2 {
+  transition: letter-spacing .45s;
+}
+
+.section h2:hover {
+  letter-spacing: -.07em;
+}
+
+/* LABORATORY — CONTROLLED NEON */
+
+.laboratory {
+  --chapter-accent: #ccff00;
+
+  background: #151714;
+  color: #f5f5f0;
+}
+
+.lab-sidebar {
+  background: #10110e;
+  border-right: 1px solid #ffffff20;
+  color: #f5f5f0;
+}
+
+.lab-sidebar button {
+  color: #b9bcb2;
+}
+
+.lab-sidebar .panel-label {
+  color: #a7aaa0;
+}
+
+.lab-sidebar .sidebar-active {
+  color: #10110e;
+  background: #ccff00;
+  border-color: #ccff00;
+  border-radius: 3px;
+}
+
+.lab-sidebar button:hover {
+  background: #ccff0015;
+  color: #ccff00;
+  border-color: #ccff0035;
+}
+
+.lab-sidebar .sidebar-active:hover {
+  background: #ccff00;
+  color: #10110e;
+}
+
+.sidebar-bottom {
+  color: #ccff00;
+}
+
+.sidebar-bottom p {
+  color: #a7aaa0;
+}
+
+.lab-main h1 {
+  color: #f5f5f0;
+}
+
+.lab-main h1 span,
+.lab-main .section-index {
+  color: #ccff00;
+}
+
+.lab-breadcrumb,
+.lab-intro,
+.lab-main label {
+  color: #b0b4a9;
+}
+
+textarea,
+select {
+  background: #20231e;
+  color: #f5f5f0;
+
+  border: 1px solid #ffffff25;
+  border-radius: 3px;
+
+  transition:
+    border-color .3s,
+    box-shadow .3s,
+    background .3s;
+}
+
+textarea:focus,
+select:focus {
+  outline: none;
+  background: #242820;
+  border-color: #ccff00;
+  box-shadow: 0 0 0 3px #ccff0015;
+}
+
+textarea::placeholder {
+  color: #959a8e;
+}
+
+.evidence-panel {
+  color: #f5f5f0;
+  background:
+    radial-gradient(
+      ellipse at center,
+      #ccff0009,
+      transparent 65%
+    ),
+    #10110e;
+
+  border-color: #ffffff25;
+  border-radius: 3px;
+}
+
+.evidence-panel .panel-label {
+  color: #ccff00;
+}
+
+.empty-evidence h3 {
+  color: #f5f5f0;
+}
+
+.empty-evidence p {
+  color: #a7aaa0;
+}
+
+.empty-evidence > span {
+  color: #ccff00;
+}
+
+.radar {
+  color: #ccff00;
+  border-color: #ccff0065;
+
+  box-shadow:
+    0 0 30px #ccff0010,
+    inset 0 0 20px #ccff0008;
+}
+
+.radar::before {
+  background: conic-gradient(
+    transparent 275deg,
+    #ccff0055
+  );
+}
+
+.radar-inner {
+  border-color: #ccff0035;
+}
+
+.lab-message {
+  background: #ccff0010;
+  color: #ccff00;
+  border-color: #ccff0045;
+}
+
+/* FOOTER — ALL COLORS CONNECTED */
+
+footer {
+  background: #f5f5f0;
+  color: #10110e;
+  position: relative;
+
+  border-top: 6px solid transparent;
+
+  border-image: linear-gradient(
+    90deg,
+    #ccff00 0% 17%,
+    #ff5100 17% 34%,
+    #1924ff 34% 51%,
+    #00ffcc 51% 68%,
+    #7928ff 68% 85%,
+    #ff79da 85%
+  ) 1;
+}
+
+footer .brand {
+  color: #10110e;
+}
+
+footer .brand span {
+  color: #1924ff;
+}
+
+/* CUSTOM CURSOR */
+
+.custom-cursor {
+  left: var(--smooth-x, -100px);
+  top: var(--smooth-y, -100px);
+  color: white;
+  mix-blend-mode: difference;
+}
+
+.custom-cursor svg {
+  animation: cursor-orbit 3.5s ease-in-out infinite;
+}
+
+.custom-cursor::after {
+  content: "";
+  width: 42px;
+  height: 42px;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  opacity: .6;
+
+  animation: cursor-ring 2.5s infinite;
+}
+
+/* CHAPTER REVEALS */
+
+.chapter-reveal h2 {
+  opacity: 0;
+  translate: 0 45px;
+
+  transition:
+    opacity .9s ease,
+    translate 1.2s cubic-bezier(.16,1,.3,1);
+}
+
+.chapter-reveal.chapter-visible h2 {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.chapter-reveal .dissection-grid,
+.chapter-reveal .method-grid,
+.chapter-reveal > p {
+  opacity: 0;
+  translate: 0 30px;
+
+  transition:
+    opacity .9s .15s,
+    translate 1s .15s
+    cubic-bezier(.16,1,.3,1);
+}
+
+.chapter-visible .dissection-grid,
+.chapter-visible .method-grid,
+.chapter-visible > p {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* ANIMATION LIBRARY */
+
+@keyframes chapter-enter {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes headline-in {
+  from {
+    opacity: 0;
+    transform: translateY(50px) skewY(4deg);
+    filter: blur(7px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) skewY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes italic-in {
+  from {
+    opacity: 0;
+    transform: translateX(-35px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes radioactive-orbit {
+  0%, 100% {
+    transform:
+      translate(-50%, -50%)
+      rotateX(var(--tilt-x, 0deg))
+      rotateY(var(--tilt-y, 0deg))
+      rotateZ(-12deg);
+  }
+
+  50% {
+    transform:
+      translate(-50%, -54%)
+      rotateX(var(--tilt-x, 0deg))
+      rotateY(var(--tilt-y, 0deg))
+      rotateZ(12deg);
+  }
+}
+
+@keyframes orbit-energy {
+  from {
+    opacity: .3;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes ambient-shift {
+  from {
+    transform: translate(-40px, -35px);
+    opacity: .5;
+  }
+
+  to {
+    transform: translate(50px, 60px);
+    opacity: 1;
+  }
+}
+
+@keyframes annotation-drift {
+  0%, 100% {
+    translate: 0 0;
+  }
+
+  50% {
+    translate: 0 -12px;
+  }
+}
+
+@keyframes chromatic-pulse {
+  0%, 100% {
+    opacity: .7;
+    scale: .95;
+  }
+
+  50% {
+    opacity: 1;
+    scale: 1.15;
+  }
+}
+
+@keyframes symbol-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes cursor-orbit {
+  0%, 100% {
+    transform: rotate(0deg) scale(.9);
+  }
+
+  50% {
+    transform: rotate(90deg) scale(1.1);
+  }
+}
+
+@keyframes cursor-ring {
+  0%, 100% {
+    opacity: .6;
+    scale: .85;
+  }
+
+  50% {
+    opacity: .25;
+    scale: 1.25;
+  }
+}
+
+/* RESPONSIVE AND ACCESSIBLE */
+
+@media (max-width: 720px) {
+  .hero-visual {
+    border-left: 0;
+  }
+
+  .dissection-grid {
+    box-shadow: 5px 5px 0 #10110e45;
+  }
+
+  .hero::after {
+    width: 300px;
+    height: 300px;
+  }
+
+  .problem::after {
+    font-size: 90vw;
+  }
+}
+
+@media (pointer: coarse) {
+  .custom-cursor {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  .chapter-reveal h2,
+  .chapter-reveal .dissection-grid,
+  .chapter-reveal .method-grid,
+  .chapter-reveal > p {
+    opacity: 1;
+    translate: none;
+  }
+}
+
+/* Remove custom cursor completely */
+
+.custom-cursor,
+.custom-cursor::before,
+.custom-cursor::after {
+  display: none !important;
+  animation: none !important;
+}
+
+html, body {
+  cursor: auto !important;
+}
+
+button, a, select {
+  cursor: pointer !important;
+}
+
+input, textarea {
+  cursor: text !important;
+}
+

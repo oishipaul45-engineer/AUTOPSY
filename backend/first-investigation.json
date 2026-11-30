@@ -1,0 +1,169 @@
+﻿{
+    "case_id":  "0a15c2c6-11c4-449f-aedc-47831eaf5a08",
+    "created_at":  "2026-11-30T12:51:51.688118+00:00",
+    "status":  "completed",
+    "original_prompt":  "Build a simple modern website that is very creative.",
+    "failed_output":  "A generic website.",
+    "expected_result":  "A distinctive editorial website concept with specific typography, layout, colours and meaningful animations.",
+    "model":  "gemini",
+    "repeats":  1,
+    "mutation_count":  3,
+    "experiment_count":  4,
+    "planned_model_calls":  4,
+    "experiments":  [
+                        {
+                            "id":  "BASELINE",
+                            "type":  "baseline",
+                            "prompt":  "Build a simple modern website that is very creative.",
+                            "repeats":  1,
+                            "status":  "completed",
+                            "outputs":  [
+                                            {
+                                                "id":  "BASELINE-1",
+                                                "experiment_id":  "BASELINE",
+                                                "repeat":  1,
+                                                "output":  "Here is a complete, single-file modern website. It features a **\"Bento Grid\" modern aesthetic**, **Neo-brutalism/Glassmorphism accents**, **smooth micro-interactions**, a **dark/light mode feel**, and a **creative interactive cursor follower**.\n\nTo view this, simply copy the code below, save it as an `index.html` file on your computer, and double-click it to open it in any browser.\n\n```html\n\u003c!DOCTYPE html\u003e\n\u003chtml lang=\"en\"\u003e\n\u003chead\u003e\n    \u003cmeta charset=\"UTF-8\"\u003e\n    \u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"\u003e\n    \u003ctitle\u003eKREATIV â Digital Playground\u003c/title\u003e\n    \u003c!-- Google Fonts --\u003e\n    \u003clink href=\"https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;500;800\u0026family=Space+Grotesk:wght@500;700\u0026display=swap\" rel=\"stylesheet\"\u003e\n    \u003c!-- Tailwind CSS for rapid modern styling --\u003e\n    \u003cscript src=\"https://cdn.tailwindcss.com\"\u003e\u003c/script\u003e\n    \u003cscript\u003e\n        tailwind.config = {\n            theme: {\n                extend: {\n                    fontFamily: {\n                        sans: [\u0027\"Plus Jakarta Sans\"\u0027, \u0027sans-serif\u0027],\n                        display: [\u0027\"Space Grotesk\"\u0027, \u0027sans-serif\u0027],\n                    },\n                }\n            }\n        }\n    \u003c/script\u003e\n    \u003cstyle\u003e\n        /* Custom smooth scrolling and selection */\n        html { scroll-behavior: smooth; }\n        ::selection { background: #ff5722; color: white; }\n        \n        /* Custom Glow Animation */\n        @keyframes pulse-glow {\n            0%, 100% { opacity: 0.4; transform: scale(1); }\n            50% { opacity: 0.8; transform: scale(1.05); }\n        .animate-glow { animation: pulse-glow 6s infinite ease-in-out; }\n        }\n\n        /* Hide default cursor for custom follower */\n        body { cursor: default; }\n        @media(min-width: 768px) {\n            body { cursor: none; }\n        }\n    \u003c/style\u003e\n\u003c/head\u003e\n\u003cbody class=\"bg-[#0a0a0c] text-zinc-100 antialiased selection:bg-orange-500 selection:text-white overflow-x-hidden\"\u003e\n\n    \u003c!-- Custom Interactive Cursor --\u003e\n    \u003cdiv id=\"cursor\" class=\"hidden md:block fixed pointer-events-none w-8 h-8 rounded-full border border-orange-500/50 bg-orange-500/10 backdrop-blur-xs transition-transform duration-100 ease-out z-50 -translate-x-1/2 -translate-y-1/2\"\u003e\u003c/div\u003e\n    \u003cdiv id=\"cursor-dot\" class=\"hidden md:block fixed pointer-events-none w-2 h-2 rounded-full bg-orange-500 z-50 -translate-x-1/2 -translate-y-1/2\"\u003e\u003c/div\u003e\n\n    \u003c!-- Background Ambient Glows --\u003e\n    \u003cdiv class=\"fixed top-[-10%] left-[-10%] w-[50vw] h-[50vw] rounded-full bg-purple-900/20 blur-[120px] pointer-events-none animate-glow\"\u003e\u003c/div\u003e\n    \u003cdiv class=\"fixed bottom-[-10%] right-[-10%] w-[50vw] h-[50vw] rounded-full bg-orange-600/15 blur-[120px] pointer-events-none animate-glow\" style=\"animation-delay: 3s;\"\u003e\u003c/div\u003e\n\n    \u003c!-- Main Container --\u003e\n    \u003cmain class=\"max-w-6xl mx-auto px-4 py-8 md:py-16 min-h-screen flex flex-col justify-between\"\u003e\n\n        \u003c!-- Header / Nav --\u003e\n        \u003cheader class=\"flex justify-between items-center mb-12 backdrop-blur-md bg-white/5 border border-white/10 px-6 py-4 rounded-full sticky top-6 z-40\"\u003e\n            \u003ca href=\"#\" class=\"font-display font-bold text-xl tracking-tighter flex items-center gap-2\"\u003e\n                \u003cspan class=\"w-3 h-3 rounded-full bg-orange-500 animate",
+                                                "evaluation":  {
+                                                                   "id":  "BASELINE-1",
+                                                                   "relevance":  85,
+                                                                   "clarity":  80,
+                                                                   "completeness":  75,
+                                                                   "adherence":  80,
+                                                                   "explanation":  "The output provides a creative modern website using Tailwind CSS and custom cursor elements, but the response was cut off at the end due to token limits."
+                                                               },
+                                                "score":  80.0
+                                            }
+                                        ],
+                            "average_score":  80.0,
+                            "score_variation":  0,
+                            "impact":  0.0
+                        },
+                        {
+                            "id":  "EXP-001",
+                            "type":  "phrase_removal",
+                            "fragment":  "very creative",
+                            "prompt":  "Build a simple modern website that is .",
+                            "hypothesis":  "Test whether this potentially subjective instruction affects the output.",
+                            "repeats":  1,
+                            "status":  "completed",
+                            "outputs":  [
+                                            {
+                                                "id":  "EXP-001-1",
+                                                "experiment_id":  "EXP-001",
+                                                "repeat":  1,
+                                                "output":  "It looks like your sentence got cut off! You wrote \"Build a simple modern website that is .\", but you didn\u0027t finish the description.\n\nTo give you the exact code you need, could you please tell me what the website should be **about**? For example, do you want a website that is:\n\n*   ...a **portfolio** for a photographer or designer?\n*   ...a **landing page** for a startup or product?\n*   ...a **personal blog**?\n*   ...a **restaurant** menu and contact page?\n*   ...something else?\n\nJust reply with what you have in mind, and I will instantly generate the complete, modern HTML, CSS, and JavaScript for you!",
+                                                "evaluation":  {
+                                                                   "id":  "EXP-001-1",
+                                                                   "relevance":  40,
+                                                                   "clarity":  90,
+                                                                   "completeness":  40,
+                                                                   "adherence":  40,
+                                                                   "explanation":  "The model unnecessarily asked for clarification instead of fulfilling the prompt, lowering both relevance and completeness scores."
+                                                               },
+                                                "score":  52.5
+                                            }
+                                        ],
+                            "average_score":  52.5,
+                            "score_variation":  0,
+                            "impact":  -27.5
+                        },
+                        {
+                            "id":  "EXP-002",
+                            "type":  "phrase_removal",
+                            "fragment":  "modern",
+                            "prompt":  "Build a simple website that is very creative.",
+                            "hypothesis":  "Test whether this potentially subjective instruction affects the output.",
+                            "repeats":  1,
+                            "status":  "completed",
+                            "outputs":  [
+                                            {
+                                                "id":  "EXP-002-1",
+                                                "experiment_id":  "EXP-002",
+                                                "repeat":  1,
+                                                "output":  "Here is a complete, single-file creative website. It features a **\"Generative Art Canvas\"** where the background reacts to your mouse movements, floating elements, a dark/light mode toggle, and a playful interactive quote generator.\n\nTo view this:\n1. Copy the code below.\n2. Paste it into a text editor (like Notepad or TextEdit).\n3. Save the file as `index.html`.\n4. Double-click the file to open it in any web browser.\n\n```html\n\u003c!DOCTYPE html\u003e\n\u003chtml lang=\"en\"\u003e\n\u003chead\u003e\n    \u003cmeta charset=\"UTF-8\"\u003e\n    \u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"\u003e\n    \u003ctitle\u003eThe Creative Void\u003c/title\u003e\n    \u003cstyle\u003e\n        * {\n            margin: 0;\n            padding: 0;\n            box-sizing: border-box;\n        }\n\n        :root {\n            --bg-color: #0d0d0d;\n            --text-color: #ffffff;\n            --accent-color: #ff0055;\n            --card-bg: rgba(255, 255, 255, 0.05);\n        }\n\n        body.light-mode {\n            --bg-color: #f0f0f0;\n            --text-color: #111111;\n            --accent-color: #0066ff;\n            --card-bg: rgba(0, 0, 0, 0.05);\n        }\n\n        body {\n            font-family: \u0027Courier New\u0027, Courier, monospace;\n            background-color: var(--bg-color);\n            color: var(--text-color);\n            min-height: 100vh;\n            overflow-x: hidden;\n            transition: background 0.5s, color 0.5s;\n        }\n\n        /* Canvas Background */\n        #canvas {\n            position: fixed;\n            top: 0;\n            left: 0;\n            width: 100%;\n            height: 100%;\n            z-index: -1;\n        }\n\n        /* Navigation */\n        nav {\n            display: flex;\n            justify-content: space-between;\n            align-items: center;\n            padding: 2rem;\n            max-width: 1200px;\n            margin: 0 auto;\n        }\n\n        .logo {\n            font-weight: bold;\n            font-size: 1.5rem;\n            letter-spacing: 2px;\n            cursor: pointer;\n        }\n\n        .toggle-btn {\n            background: none;\n            border: 2px solid var(--text-color);\n            color: var(--text-color);\n            padding: 0.5rem 1rem;\n            cursor: pointer;\n            font-family: inherit;\n            transition: 0.3s;\n        }\n\n        .toggle-btn:hover {\n            background: var(--text-color);\n            color: var(--bg-color);\n        }\n\n        /* Main Content */\n        main {\n            display: flex;\n            flex-direction: column;\n            align-items: center;\n            justify-content: center;\n            text-align: center;\n            min-height: 70vh;\n            padding: 0 1rem;\n        }\n\n        h1 {\n            font-size: clamp(3rem, 8vw, 6rem);\n            margin-bottom: 1rem;\n            animation: float 4s ease-in-out infinite;\n        }\n\n        p {\n            font-size: 1.2rem;\n            max-width: 600px;\n            margin-bottom: 2rem;\n            opacity: 0.8;\n        }\n\n        /* Interactive Box */\n        .interactive-box {\n            background: var(--card-bg);\n            backdrop-filter: blur(10px);\n            border: 1px solid var(--text-color);\n            padding: 2rem;\n            border-radius: 20px;\n            max-width: 500px;\n            width: 100%;\n            box-shadow: 0 20px 40px rgba(0,0,0,0.2);\n            transition: transform 0.3s",
+                                                "evaluation":  {
+                                                                   "id":  "EXP-002-1",
+                                                                   "relevance":  85,
+                                                                   "clarity":  85,
+                                                                   "completeness":  75,
+                                                                   "adherence":  80,
+                                                                   "explanation":  "The model created a functional and creative single-file website with generative art concepts, but the output was cut off before finishing the code."
+                                                               },
+                                                "score":  81.25
+                                            }
+                                        ],
+                            "average_score":  81.25,
+                            "score_variation":  0,
+                            "impact":  1.25
+                        },
+                        {
+                            "id":  "EXP-003",
+                            "type":  "phrase_removal",
+                            "fragment":  "simple",
+                            "prompt":  "Build a modern website that is very creative.",
+                            "hypothesis":  "Test whether this potentially subjective instruction affects the output.",
+                            "repeats":  1,
+                            "status":  "completed",
+                            "outputs":  [
+                                            {
+                                                "id":  "EXP-003-1",
+                                                "experiment_id":  "EXP-003",
+                                                "repeat":  1,
+                                                "output":  "Here is a complete, single-file modern website built with HTML5, CSS3, and modern JavaScript. \n\nIt features a **dark-mode aesthetic, a custom cursor, glowing interactive gradients, 3D tilt cards, horizontal scrolling feel, and a dynamic particle background.**\n\nTo experience this, save the code below as an `.html` file (e.g., `index.html`) and open it in any web browser.\n\n```html\n\u003c!DOCTYPE html\u003e\n\u003chtml lang=\"en\"\u003e\n\u003chead\u003e\n    \u003cmeta charset=\"UTF-8\"\u003e\n    \u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"\u003e\n    \u003ctitle\u003eNEXUS // Creative Studio\u003c/title\u003e\n    \u003clink href=\"https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800\u0026family=Space+Grotesk:wght@500;700\u0026display=swap\" rel=\"stylesheet\"\u003e\n    \u003cstyle\u003e\n        :root {\n            --bg: #0a0a0c;\n            --surface: #121216;\n            --primary: #8ab4f8;\n            --accent: #ff70a6;\n            --text: #f1f1f6;\n            --text-muted: #9494a0;\n            --border: rgba(255, 255, 255, 0.08);\n        }\n\n        * {\n            margin: 0;\n            padding: 0;\n            box-sizing: border-box;\n            cursor: none;\n        }\n\n        body {\n            background-color: var(--bg);\n            color: var(--text);\n            font-family: \u0027Plus Jakarta Sans\u0027, sans-serif;\n            overflow-x: hidden;\n            scroll-behavior: smooth;\n        }\n\n        /* Custom Cursor */\n        .cursor {\n            width: 20px;\n            height: 20px;\n            border: 2px solid var(--accent);\n            border-radius: 50%;\n            position: fixed;\n            pointer-events: none;\n            transition: transform 0.1s ease, background-color 0.2s ease;\n            z-index: 9999;\n            transform: translate(-50%, -50%);\n        }\n\n        .cursor-follower {\n            width: 8px;\n            height: 8px;\n            background-color: var(--primary);\n            border-radius: 50%;\n            position: fixed;\n            pointer-events: none;\n            z-index: 9999;\n            transform: translate(-50%, -50%);\n            transition: transform 0.15s ease-out;\n        }\n\n        /* Glowing background orb */\n        .bg-glow {\n            position: fixed;\n            width: 600px;\n            height: 600px;\n            background: radial-gradient(circle, rgba(138, 180, 248, 0.15) 0%, rgba(255, 112, 166, 0.05) 50%, transparent 70%);\n            top: 50%;\n            left: 50%;\n            transform: translate(-50%, -50%);\n            z-index: -1;\n            pointer-events: none;\n            filter: blur(60px);\n            animation: pulse 10s infinite alternate;\n        }\n\n        @keyframes pulse {\n            0% { transform: translate(-50%, -50%) scale(0.8); }\n            100% { transform: translate(-50%, -50%) scale(1.2); }\n        }\n\n        /* Navigation */\n        nav {\n            display: flex;\n            justify-content: space-between;\n            align-items: center;\n            padding: 2rem 5%;\n            position: fixed;\n            width: 100%;\n            top: 0;\n            background: rgba(10, 10, 12, 0.8);\n            backdrop-filter: blur(10px);\n            z-index: 100;\n            border-bottom: 1px solid var(--border);\n        }\n\n        .logo {",
+                                                "evaluation":  {
+                                                                   "id":  "EXP-003-1",
+                                                                   "relevance":  90,
+                                                                   "clarity":  90,
+                                                                   "completeness":  70,
+                                                                   "adherence":  85,
+                                                                   "explanation":  "The model generated a solid modern website structure with good styling and custom components, but stopped midway through the code implementation."
+                                                               },
+                                                "score":  83.75
+                                            }
+                                        ],
+                            "average_score":  83.75,
+                            "score_variation":  0,
+                            "impact":  3.75
+                        }
+                    ],
+    "evidence":  [
+                     {
+                         "experiment_id":  "EXP-001",
+                         "fragment":  "very creative",
+                         "baseline_score":  80.0,
+                         "modified_score":  52.5,
+                         "impact":  -27.5,
+                         "repeats":  1,
+                         "interpretation":  "Degraded in this trial"
+                     },
+                     {
+                         "experiment_id":  "EXP-002",
+                         "fragment":  "modern",
+                         "baseline_score":  80.0,
+                         "modified_score":  81.25,
+                         "impact":  1.25,
+                         "repeats":  1,
+                         "interpretation":  "Improved in this trial"
+                     },
+                     {
+                         "experiment_id":  "EXP-003",
+                         "fragment":  "simple",
+                         "baseline_score":  80.0,
+                         "modified_score":  83.75,
+                         "impact":  3.75,
+                         "repeats":  1,
+                         "interpretation":  "Improved in this trial"
+                     }
+                 ],
+    "reconstructed_prompt":  null,
+    "message":  "Investigation completed using real Gemini responses and model-assisted evaluation.",
+    "actual_model":  "gemini-3.5-flash-lite",
+    "completed_model_calls":  4,
+    "evaluation_calls":  1,
+    "baseline_score":  80.0,
+    "best_score":  83.75,
+    "best_experiment_id":  "EXP-003",
+    "best_tested_prompt":  "Build a modern website that is very creative.",
+    "improvement":  3.75,
+    "limitations":  "Scores are AI-assisted estimates, not objective ground truth. Limited repetitions cannot establish statistical significance."
+}
