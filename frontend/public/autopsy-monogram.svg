@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <circle cx="50" cy="50" r="46" fill="none" stroke="#20201e" stroke-width="1"/>
+  <defs>
+    <mask id="incision">
+      <rect width="100" height="100" fill="white"/>
+      <path d="M8 70L92 30" stroke="black" stroke-width="5"/>
+    </mask>
+  </defs>
+  <path d="M21 77L46 20H53L78 77H62L43 34L27 77ZM34 57H64V61H34Z"
+    fill="#20201e" mask="url(#incision)"/>
+  <rect x="78" y="73" width="7" height="7" fill="#b5d800"/>
+</svg>
