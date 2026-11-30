@@ -41,3 +41,18 @@ class ConstraintTests(unittest.TestCase):
             "Three words here"
         )
         self.assertEqual(result["compliance_score"], 0)
+
+    def test_character_count(self):
+        result = self.validate(
+            "Use exactly 5 characters.",
+            "Hello"
+        )
+        self.assertEqual(result["compliance_score"], 100)
+
+    def test_unicode_character_count(self):
+        result = self.validate(
+            "Use exactly 1 character.",
+            "\u00e9"
+        )
+        self.assertEqual(result["character_count"], 1)
+        self.assertEqual(result["compliance_score"], 100)
