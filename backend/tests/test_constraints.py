@@ -27,3 +27,17 @@ class ConstraintTests(unittest.TestCase):
             "This response fails."
         )
         self.assertEqual(result["compliance_score"], 0)
+
+    def test_upper_word_boundary(self):
+        result = self.validate(
+            "Use under 3 words.",
+            "Two words"
+        )
+        self.assertEqual(result["compliance_score"], 100)
+
+    def test_strict_boundary_failure(self):
+        result = self.validate(
+            "Use under 3 words.",
+            "Three words here"
+        )
+        self.assertEqual(result["compliance_score"], 0)
