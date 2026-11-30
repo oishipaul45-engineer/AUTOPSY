@@ -141,3 +141,22 @@ class ConstraintTests(unittest.TestCase):
             "MAX_TOKENS"
         )
         self.assertTrue(result["truncated"])
+
+    def test_hybrid_scoring(self):
+        evaluation = {
+            "relevance": 100,
+            "clarity": 100,
+            "completeness": 100,
+            "adherence": 100
+        }
+
+        result = hybrid_score(
+            evaluation,
+            {"compliance_score": 0}
+        )
+
+        self.assertEqual(result["hybrid_score"], 75)
+
+
+if __name__ == "__main__":
+    unittest.main()
