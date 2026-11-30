@@ -1,0 +1,27 @@
+import unittest
+
+from afpm.structural import analyze_structure
+
+
+class StructuralTests(unittest.TestCase):
+
+    def flags(self, prompt):
+        return analyze_structure(prompt)["rule_flags"]
+
+    def test_numeric_contradiction(self):
+
+        self.assertIn(
+            "conflicting_instructions",
+            self.flags(
+                "Use exactly 50 words. Use under 20 words."
+            )
+        )
+
+    def test_phrase_contradiction(self):
+
+        self.assertIn(
+            "conflicting_instructions",
+            self.flags(
+                'Must include "trust". Never use "trust".'
+            )
+        )
