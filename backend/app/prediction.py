@@ -1,4 +1,4 @@
-﻿import json
+import json
 from functools import lru_cache
 from pathlib import Path
 
@@ -41,3 +41,18 @@ def scan(request: PredictionRequest):
     except Exception as error:
         print("AFPM inference error:", type(error).__name__)
         raise HTTPException(503, "Local prediction unavailable.")
+
+
+@router.post("/predict-v2")
+def scan_v2(request: PredictionRequest):
+
+    if not request.prompt.strip():
+        raise HTTPException(400, "Prompt cannot be empty.")
+
+    try:
+        from afpm.hybrid_predict import predict_v2
+        return predict_v2(request.prompt, get_model())
+
+    except Exception as error:
+        print("AFPM V2 error:", type(error).__name__)
+        raise HTTPException(503, "Hybrid prediction unavailable.")
