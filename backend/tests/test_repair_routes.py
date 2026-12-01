@@ -85,3 +85,25 @@ class AdvancedRepairRouteTests(unittest.TestCase):
             0
         )
 
+    def test_cloud_not_approved(self):
+
+        with patch(
+            "app.repair_adaptive.get_client"
+        ) as client:
+
+            report = advanced_repair(
+                request(
+                    mode="adaptive",
+                    prompt="Use exactly 5 words.",
+                    expected_result="Use exactly 5 words.",
+                    original_output="AI learns patterns."
+                )
+            )
+
+            client.assert_not_called()
+
+        self.assertEqual(
+            report["status"],
+            "cloud_approval_required"
+        )
+
