@@ -60,3 +60,10 @@ class SemanticGuardTests(unittest.TestCase):
             "review"
         )
 
+    def test_high_risk_overrides_recommendation(self):
+
+        self.assertEqual(
+            self.decision(True, "high", "preserved"),
+            "review"
+        )
+
