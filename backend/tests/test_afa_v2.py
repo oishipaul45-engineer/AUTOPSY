@@ -77,3 +77,14 @@ class AFAV2Tests(unittest.TestCase):
             report["adaptive_strategy"], "lite"
         )
 
+    def test_full_strategy(self):
+
+        report = self.diagnose(
+            'Return exactly 5 words. Must include "data".',
+            "AI learns patterns."
+        )
+
+        self.assertEqual(
+            report["adaptive_strategy"], "full"
+        )
+
