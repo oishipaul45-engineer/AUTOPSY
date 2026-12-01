@@ -88,3 +88,18 @@ class AFAV2Tests(unittest.TestCase):
             report["adaptive_strategy"], "full"
         )
 
+    def test_conflicting_strategy(self):
+
+        report = self.diagnose(
+            "Return exactly 5 words. Use under 3 words.",
+            "AI learns patterns."
+        )
+
+        self.assertEqual(
+            report["adaptive_strategy"], "blocked"
+        )
+
+        self.assertFalse(
+            report["cloud_eligible"]
+        )
+
