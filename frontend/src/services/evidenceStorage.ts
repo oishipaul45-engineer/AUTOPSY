@@ -1,20 +1,29 @@
+import { currentAccountId } from "./accounts";
+import { hasResearchAccess } from "./researchAccess";
 import type { EvidenceRecord } from "./evidenceTypes";
 
-const DATABASE = "autopsy-research";
+// Older, unassigned imports remain in the administrator's local archive.
+function databaseName() {
+  if (hasResearchAccess()) return "autopsy-research";
+  const account = currentAccountId();
+  return account ? `autopsy-research-user-${account}` : "autopsy-research-guest";
+}
 const VERSION = 1;
 const STORE = "evidence";
 
-let connection: Promise<IDBDatabase> | null = null;
+const connections = new Map<string, Promise<IDBDatabase>>();
 
 function openDatabase(): Promise<IDBDatabase> {
 
-  if (connection) return connection;
+  const name = databaseName();
+  const existing = connections.get(name);
+  if (existing) return existing;
 
-  connection = new Promise<IDBDatabase>(
+  const connection = new Promise<IDBDatabase>(
     (resolve, reject) => {
 
       const request = indexedDB.open(
-        DATABASE, VERSION
+        name, VERSION
       );
 
       request.onupgradeneeded = () => {
@@ -50,7 +59,7 @@ function openDatabase(): Promise<IDBDatabase> {
 
         db.onversionchange = () => {
           db.close();
-          connection = null;
+          connections.delete(name);
         };
 
         resolve(db);
@@ -68,10 +77,11 @@ function openDatabase(): Promise<IDBDatabase> {
 
     }
   ).catch(error => {
-    connection = null;
+    connections.delete(name);
     throw error;
   });
 
+  connections.set(name, connection);
   return connection;
 }
 
