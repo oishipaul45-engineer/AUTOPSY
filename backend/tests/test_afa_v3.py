@@ -50,3 +50,12 @@ class AFAV3Tests(unittest.TestCase):
             Approval(approved=True, allow_contextual=True).allow_contextual
         )
 
+    def test_combined_permissions(self):
+        approval = Approval(
+            approved=True,
+            allow_fallback=True,
+            allow_contextual=True
+        )
+        self.assertTrue(approval.allow_fallback)
+        self.assertTrue(approval.allow_contextual)
+
