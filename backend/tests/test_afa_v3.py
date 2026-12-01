@@ -110,3 +110,9 @@ class AFAV3Tests(unittest.TestCase):
         meter.generate_content()
         self.assertEqual(metrics["input_tokens"], 200)
 
+    def test_output_token_accumulation(self):
+        meter, provider, metrics = self.meter(3)
+        meter.generate_content()
+        meter.generate_content()
+        self.assertEqual(metrics["output_tokens"], 40)
+
