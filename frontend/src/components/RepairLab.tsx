@@ -33,7 +33,52 @@ interface Candidate {
   };
 }
 
+interface GuardReport {
+  mechanical_pass: boolean;
+  accepted_repair: boolean;
+  recommendation: {
+    decision: string;
+    reason: string;
+  };
+  recommended_output: string;
+  local_assessment: {
+    risk: string;
+    lexical_preservation_index: number;
+    warnings: {
+      type: string;
+      message: string;
+      severity: string;
+    }[];
+  };
+  contextual_assessment: {
+    status: string;
+    contextual_assessment: {
+      verdict: string;
+      meaning_preservation: number;
+      factual_consistency: number;
+      information_retention: number;
+      task_alignment: number;
+      explanation: string;
+      issues: {
+        category: string;
+        severity: string;
+        explanation: string;
+      }[];
+    } | null;
+  } | null;
+  metrics: {
+    repair_calls: number;
+    semantic_calls: number;
+    observed_total_tokens: number | null;
+    complete_token_accounting: boolean;
+  };
+}
+
 interface Report {
+  engine?: string;
+  selected_strategy?: string;
+  initial_strategy?: string;
+  guard?: GuardReport;
   repair_source?: string;
   id: string;
   status: string;
@@ -73,7 +118,9 @@ const STATUS: Record<string, string> = {
   already_compliant: "ORIGINAL ALREADY COMPLIANT",
   conflicting_constraints: "CONFLICTING REQUIREMENTS",
   no_supported_constraints: "NO SUPPORTED CHECKS",
-  unresolved: "UNRESOLVED CONSTRAINTS"
+  unresolved: "UNRESOLVED CONSTRAINTS",
+  cloud_approval_required: "CLOUD APPROVAL REQUIRED",
+  provider_failure: "PROVIDER UNAVAILABLE"
 };
 
 export default function RepairLab({
@@ -87,7 +134,16 @@ export default function RepairLab({
   const [expected, setExpected] = useState("");
   const [output, setOutput] = useState("");
   const [attempts, setAttempts] = useState(2);
-  const [evaluate, setEvaluate] = useState(true);
+  const [evaluate, setEvaluate] = useState(false);
+
+  const [mode, setMode] = useState<
+    "standard" | "adaptive" | "guarded"
+  >("guarded");
+
+  const [allowCloud, setAllowCloud] = useState(false);
+
+  const [allowSemanticCloud, setAllowSemanticCloud] =
+    useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [report, setReport] = useState<Report | null>(null);
@@ -101,7 +157,9 @@ export default function RepairLab({
     try {
 
       const response = await apiFetch(
-        `${API}/api/repair/run`,
+        `${API}/api/repair/${
+          mode === "standard" ? "run" : "advanced"
+        }`,
         {
           method: "POST",
           headers: {
@@ -112,7 +170,15 @@ export default function RepairLab({
             expected_result: expected,
             original_output: output,
             max_attempts: attempts,
-            evaluate_quality: evaluate
+            evaluate_quality:
+              mode === "standard" && evaluate,
+
+            ...(mode !== "standard" ? {
+              mode,
+              allow_repair_cloud: allowCloud,
+              allow_semantic_cloud:
+                mode === "guarded" && allowSemanticCloud
+            } : {})
           }),
           signal: AbortSignal.timeout(600000)
         }
@@ -168,6 +234,7 @@ export default function RepairLab({
 
   const ready =
     !loading &&
+    (mode !== "standard" || allowCloud) &&
     prompt.trim().length >= 3 &&
     expected.trim().length >= 3 &&
     output.trim().length > 0;
@@ -185,7 +252,7 @@ export default function RepairLab({
       <div className="acre-heading">
 
         <small>
-          MODULE 09 / ACRE V2 LOCAL-FIRST REPAIR
+          MODULE 09 / ACRE REPAIR INTELLIGENCE
         </small>
 
         <ShieldCheck size={30} />
@@ -198,6 +265,41 @@ export default function RepairLab({
         Detect measurable violations, generate targeted
         corrections and verify the resulting response.
       </p>
+
+      <div className="acre-mode-selector">
+
+        {(["standard", "adaptive", "guarded"] as const)
+          .map(option => (
+
+            <button
+              key={option}
+              type="button"
+              disabled={loading}
+              className={mode === option ? "active" : ""}
+              aria-pressed={mode === option}
+              onClick={() => {
+                setMode(option);
+                setReport(null);
+                setAllowCloud(false);
+                setAllowSemanticCloud(false);
+                setEvaluate(false);
+              }}
+            >
+              <strong>{option.toUpperCase()}</strong>
+
+              <small>
+                {option === "standard"
+                  ? "Original ACRE"
+                  : option === "adaptive"
+                    ? "Intelligent routing"
+                    : "Semantic protection"}
+              </small>
+
+            </button>
+
+          ))}
+
+      </div>
 
       <label>ORIGINAL TASK</label>
 
@@ -263,18 +365,64 @@ export default function RepairLab({
 
         <input
           type="checkbox"
-          checked={evaluate}
+          checked={allowCloud}
           disabled={loading}
-          onChange={e => setEvaluate(e.target.checked)}
+          onChange={e => setAllowCloud(e.target.checked)}
         />
 
-        Evaluate semantic quality before and after repair.
+        Allow cloud-assisted repair.
 
       </label>
 
+      {mode === "standard" && (
+
+        <label className="acre-option">
+
+          <input
+            type="checkbox"
+            checked={evaluate}
+            disabled={loading}
+            onChange={e => setEvaluate(e.target.checked)}
+          />
+
+          Evaluate quality before and after repair.
+
+        </label>
+
+      )}
+
+      {mode === "guarded" && (
+
+        <label className="acre-option">
+
+          <input
+            type="checkbox"
+            checked={allowSemanticCloud}
+            disabled={loading}
+            onChange={e =>
+              setAllowSemanticCloud(e.target.checked)
+            }
+          />
+
+          Allow contextual semantic evaluation.
+          Original and repaired responses may be sent
+          to the configured AI provider.
+
+        </label>
+
+      )}
+
       <p>
-        Maximum planned API requests:
-        {" "}{attempts + Number(evaluate)}
+        Maximum planned model requests:
+        {" "}
+        {(allowCloud ? attempts : 0) +
+          Number(mode === "standard" && allowCloud && evaluate) +
+          Number(mode === "guarded" && allowCloud && allowSemanticCloud)}
+      </p>
+
+      <p>
+        Advanced requests currently use the authenticated
+        experiment endpoint, including local-only runs.
       </p>
 
       <button
@@ -287,7 +435,7 @@ export default function RepairLab({
 
         {loading
           ? "REPAIR AND VALIDATION IN PROGRESS..."
-          : "INITIATE ADAPTIVE REPAIR"}
+          : "INITIATE REPAIR INVESTIGATION"}
 
       </button>
 
@@ -365,6 +513,201 @@ export default function RepairLab({
             )}
 
           </div>
+
+          {report.selected_strategy && (
+
+            <div className="acre-source">
+
+              <small>ADAPTIVE STRATEGY</small>
+
+              <strong>
+                {report.selected_strategy.toUpperCase()}
+              </strong>
+
+              <p>
+                Initial routing:
+                {" "}{report.initial_strategy}
+              </p>
+
+            </div>
+
+          )}
+
+          {report.guard && (
+
+            <div className={
+              `acre-guard ${
+                report.guard.accepted_repair
+                  ? "accepted"
+                  : "review"
+              }`
+            }>
+
+              <small>SEMANTIC GUARD / FINAL DECISION</small>
+
+              <h3>
+                {report.guard.recommendation.decision
+                  .replaceAll("_", " ").toUpperCase()}
+              </h3>
+
+              <p>{report.guard.recommendation.reason}</p>
+
+              <div className="acre-guard-grid">
+
+                <div>
+                  <small>MECHANICAL VERIFICATION</small>
+                  <strong>
+                    {report.guard.mechanical_pass
+                      ? "PASS" : "FAIL"}
+                  </strong>
+                </div>
+
+                <div>
+                  <small>LOCAL SEMANTIC RISK</small>
+                  <strong>
+                    {report.guard.local_assessment.risk
+                      .toUpperCase()}
+                  </strong>
+                </div>
+
+                <div>
+                  <small>LEXICAL PRESERVATION</small>
+                  <strong>
+                    {report.guard.local_assessment
+                      .lexical_preservation_index}/100
+                  </strong>
+                </div>
+
+                <div>
+                  <small>TOTAL OBSERVED TOKENS</small>
+                  <strong>
+                    {report.guard.metrics
+                      .observed_total_tokens ?? "N/A"}
+                  </strong>
+                </div>
+
+              </div>
+
+              {!report.guard.metrics.complete_token_accounting && (
+                <p className="acre-error">
+                  Token accounting is incomplete.
+                </p>
+              )}
+
+              {report.guard.contextual_assessment
+                ?.contextual_assessment && (
+
+                <div className="acre-contextual">
+
+                  <small>MODEL-ASSISTED SEMANTIC ASSESSMENT</small>
+
+                  <h3>
+                    {report.guard.contextual_assessment
+                      .contextual_assessment.verdict
+                      .replaceAll("_", " ").toUpperCase()}
+                  </h3>
+
+                  <AnimatedChart
+                    title="Semantic preservation profile"
+                    color="#bd9aff"
+                    max={100}
+                    unit="/100"
+                    vertical
+                    data={[
+                      {
+                        label: "Meaning",
+                        value: report.guard.contextual_assessment
+                          .contextual_assessment.meaning_preservation
+                      },
+                      {
+                        label: "Information",
+                        value: report.guard.contextual_assessment
+                          .contextual_assessment.information_retention
+                      },
+                      {
+                        label: "Factual consistency",
+                        value: report.guard.contextual_assessment
+                          .contextual_assessment.factual_consistency
+                      },
+                      {
+                        label: "Task alignment",
+                        value: report.guard.contextual_assessment
+                          .contextual_assessment.task_alignment
+                      }
+                    ]}
+                  />
+
+                  <p>
+                    {report.guard.contextual_assessment
+                      .contextual_assessment.explanation}
+                  </p>
+
+                  {report.guard.contextual_assessment
+                    .contextual_assessment.issues.map(
+                      (issue, index) => (
+
+                        <p key={index} className="acre-error">
+                          {issue.severity.toUpperCase()}:
+                          {" "}{issue.explanation}
+                        </p>
+
+                      )
+                    )}
+
+                </div>
+
+              )}
+
+              {!report.guard.contextual_assessment
+                ?.contextual_assessment && (
+                  <p>
+                    No contextual semantic verdict available.
+                  </p>
+              )}
+
+              {report.guard.local_assessment.warnings.map(
+                (warning, index) => (
+
+                  <p key={index} className="acre-error">
+                    {warning.message}
+                  </p>
+
+                )
+              )}
+
+              <small>RECOMMENDED OUTPUT</small>
+
+              <pre>{report.guard.recommended_output}</pre>
+
+              {!report.guard.accepted_repair && (
+                <p>
+                  Original retained. It may still violate
+                  the task requirements.
+                </p>
+              )}
+
+              <button
+                type="button"
+                className="acre-run"
+                onClick={() =>
+                  navigator.clipboard.writeText(
+                    report.guard!.recommended_output
+                  ).catch(() =>
+                    setError("Clipboard unavailable. Copy the text manually.")
+                  )
+                }
+              >
+                COPY RECOMMENDED OUTPUT
+              </button>
+
+              <p>
+                Semantic scores are estimates, not independent
+                factual verification.
+              </p>
+
+            </div>
+
+          )}
 
           <div className="acre-comparison">
 
