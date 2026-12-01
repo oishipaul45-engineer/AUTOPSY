@@ -173,3 +173,26 @@ class SemanticPreservationTests(unittest.TestCase):
 
         self.assertEqual(result["risk"], "high")
 
+    def test_zero_cloud_cost(self):
+
+        result = assess_preservation(
+            "AI learns patterns.",
+            "AI learns useful patterns."
+        )
+
+        self.assertEqual(
+            result["metrics"]["external_calls"], 0
+        )
+
+        self.assertEqual(
+            result["metrics"]["total_tokens"], 0
+        )
+
+        self.assertEqual(
+            result["semantic_verdict"],
+            "not_established"
+        )
+
+
+if __name__ == "__main__":
+    unittest.main()
