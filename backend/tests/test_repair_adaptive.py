@@ -247,3 +247,34 @@ class AdaptiveRepairTests(unittest.TestCase):
         self.assertEqual(
             result["metrics"]["observed_repair_tokens"], 300
         )
+
+    def test_provider_failure_preserves_original(self):
+
+        with patch(
+            "app.repair_adaptive.get_client",
+            return_value=MagicMock()
+        ), patch(
+            "app.repair_adaptive.generate_lite",
+            side_effect=RuntimeError("Provider unavailable")
+        ):
+
+            result = run_adaptive(
+                request(
+                    "Use exactly 5 words.",
+                    "AI learns patterns."
+                ),
+                allow_cloud=True
+            )
+
+        self.assertEqual(
+            result["status"], "provider_failure"
+        )
+
+        self.assertEqual(
+            result["selected"]["output"],
+            "AI learns patterns."
+        )
+
+        self.assertFalse(
+            result["metrics"]["complete_token_accounting"]
+        )
