@@ -144,3 +144,20 @@ class AFAV3Tests(unittest.TestCase):
         meter.generate_content()
         self.assertIsNone(metrics["total_tokens"])
 
+    def test_unknown_usage_remains_unknown(self):
+        meter, provider, metrics = self.meter(3)
+
+        response = provider.generate_content.return_value
+
+        provider.generate_content.return_value = (
+            SimpleNamespace(usage_metadata=None)
+        )
+
+        meter.generate_content()
+
+        provider.generate_content.return_value = response
+
+        meter.generate_content()
+
+        self.assertIsNone(metrics["total_tokens"])
+
