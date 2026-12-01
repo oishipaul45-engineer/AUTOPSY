@@ -1,4 +1,5 @@
-﻿import { useState } from "react";
+import { apiFetch } from "../services/researchAccess";
+import { useState } from "react";
 import {
   Network, ScanLine, Download, AlertTriangle
 } from "lucide-react";
@@ -17,7 +18,7 @@ import "@xyflow/react/dist/style.css";
 import "./PromptGenome.css";
 
 const API = import.meta.env.VITE_API_URL ||
-  "http://127.0.0.1:8001";
+  "http://127.0.0.1:8002";
 
 interface Instruction {
   id: string;
@@ -93,7 +94,7 @@ export default function PromptGenome({
 
     try {
 
-      const response = await fetch(
+      const response = await apiFetch(
         `${API}/api/genome/analyze`,
         {
           method: "POST",

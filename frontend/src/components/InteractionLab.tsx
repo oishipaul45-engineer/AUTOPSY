@@ -1,10 +1,11 @@
+import { apiFetch } from "../services/researchAccess";
 import { useState } from "react";
 import { GitBranch, Activity, Download } from "lucide-react";
 import AnimatedChart from "./AnimatedChart";
 import "./InteractionLab.css";
 
 const API = import.meta.env.VITE_API_URL ||
-  "http://127.0.0.1:8001";
+  "http://127.0.0.1:8002";
 
 const LABELS: Record<string, string> = {
   S00: "Core task only",
@@ -118,7 +119,7 @@ export default function InteractionLab() {
 
     try {
 
-      const response = await fetch(
+      const response = await apiFetch(
         `${API}/api/interaction/run`,
         {
           method: "POST",
