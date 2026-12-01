@@ -153,3 +153,41 @@ class AdaptiveRepairTests(unittest.TestCase):
             result["status"],
             "no_supported_constraints"
         )
+
+    def test_lite_success(self):
+
+        prompt = "Use exactly 5 words."
+
+        candidate = {
+            "output": "AI learns patterns from data.",
+            "total_tokens": 100,
+            "validation": validate_output(
+                "AI learns patterns from data.",
+                extract_constraints(prompt, prompt)
+            )
+        }
+
+        with patch(
+            "app.repair_adaptive.get_client",
+            return_value=MagicMock()
+        ), patch(
+            "app.repair_adaptive.generate_lite",
+            return_value=candidate
+        ):
+
+            result = run_adaptive(
+                request(prompt, "AI learns patterns."),
+                allow_cloud=True
+            )
+
+        self.assertEqual(
+            result["status"], "verified_repair"
+        )
+
+        self.assertEqual(
+            result["selected_strategy"], "lite"
+        )
+
+        self.assertEqual(
+            result["metrics"]["repair_calls"], 1
+        )
