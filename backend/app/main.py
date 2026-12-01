@@ -173,3 +173,7 @@ app.include_router(github_router)
 
 from app.afa import router as afa_router
 app.include_router(afa_router)
+
+
+from app.repair_routes import router as advanced_repair_router
+app.include_router(advanced_repair_router)
