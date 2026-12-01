@@ -47,3 +47,12 @@ class SemanticPreservationTests(unittest.TestCase):
             result["lexical_similarity"], 1.0
         )
 
+    def test_number_extraction(self):
+
+        self.assertEqual(
+            extract_numbers(
+                "Population 1,000 with 15% growth."
+            ),
+            ["1000", "15%"]
+        )
+
