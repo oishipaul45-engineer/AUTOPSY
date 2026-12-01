@@ -90,3 +90,13 @@ class SemanticEvaluatorTests(unittest.TestCase):
 
         client.close.assert_called_once()
 
+    def test_invalid_score(self):
+
+        data = assessment()
+
+        data["factual_consistency"] = 150
+
+        with self.assertRaises(ValueError):
+
+            SemanticAssessment.model_validate(data)
+
