@@ -85,3 +85,39 @@ class SemanticGuardTests(unittest.TestCase):
             "recommend_local"
         )
 
+    def test_local_json_zero_cloud_calls(self):
+
+        request = RepairRequest(
+            prompt="Return only valid JSON.",
+            expected_result="Return only valid JSON.",
+            original_output=(
+                '```json\n{"status":"online"}\n```'
+            ),
+            evaluate_quality=False
+        )
+
+        with patch(
+            "app.semantic_guard.evaluate_semantics"
+        ) as evaluator:
+
+            result = run_guarded_repair(
+                request,
+                allow_semantic_cloud=True
+            )
+
+            evaluator.assert_not_called()
+
+        self.assertTrue(
+            result["accepted_repair"]
+        )
+
+        self.assertEqual(
+            result["metrics"]["observed_total_tokens"],
+            0
+        )
+
+        self.assertEqual(
+            result["recommended_output"],
+            '{"status":"online"}'
+        )
+
