@@ -308,3 +308,123 @@
     animation: none;
   }
 }
+
+/* ACRE Adaptive and Semantic Guard */
+
+.acre-mode-selector {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 24px 0;
+}
+
+.acre-mode-selector button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 18px 14px;
+  border: 1px solid rgba(180,180,180,.25);
+  border-radius: 5px;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  text-align: left;
+  transition: border-color .2s, background .2s;
+}
+
+.acre-mode-selector button:hover {
+  border-color: #cbf640;
+}
+
+.acre-mode-selector button.active {
+  border-color: #cbf640;
+  background: rgba(203,246,64,.09);
+}
+
+.acre-mode-selector button small {
+  opacity: .65;
+  font-size: 11px;
+}
+
+.acre-guard {
+  padding: 24px;
+  margin: 24px 0;
+  border: 1px solid rgba(255,194,71,.45);
+  background: rgba(255,194,71,.035);
+  border-radius: 6px;
+  animation: acre-guard-reveal .3s ease-out;
+}
+
+.acre-guard.accepted {
+  border-color: rgba(203,246,64,.45);
+  background: rgba(203,246,64,.035);
+}
+
+.acre-guard.accepted h3 {
+  color: #88b51c;
+}
+
+.acre-guard.review h3 {
+  color: #d88c28;
+}
+
+.acre-guard-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.acre-guard-grid > div {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border: 1px solid rgba(160,160,160,.2);
+}
+
+.acre-guard-grid strong {
+  font-size: clamp(18px, 2vw, 26px);
+}
+
+.acre-guard pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 18px;
+  background: rgba(140,140,140,.08);
+  border: 1px solid rgba(140,140,140,.15);
+}
+
+.acre-contextual {
+  padding: 18px 0;
+  border-top: 1px solid rgba(160,160,160,.2);
+}
+
+@keyframes acre-guard-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 600px) {
+  .acre-mode-selector,
+  .acre-guard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .acre-guard {
+    padding: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .acre-guard {
+    animation: none;
+  }
+}
