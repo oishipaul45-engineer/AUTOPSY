@@ -208,3 +208,7 @@ def main():
     ), 3))
 
     print("REPORT:", folder.resolve())
+
+
+if __name__ == "__main__":
+    main()
