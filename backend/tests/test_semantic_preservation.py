@@ -155,3 +155,12 @@ class SemanticPreservationTests(unittest.TestCase):
 
         self.assertLess(result["retention"], 1.0)
 
+    def test_unrelated_output(self):
+
+        result = assess_preservation(
+            "Solar panels convert sunlight into electricity.",
+            "Cats enjoy sleeping indoors."
+        )
+
+        self.assertEqual(result["risk"], "review")
+
