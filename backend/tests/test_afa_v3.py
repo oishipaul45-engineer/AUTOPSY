@@ -166,3 +166,10 @@ class AFAV3Tests(unittest.TestCase):
         meter.generate_content()
         self.assertGreaterEqual(metrics["latency_ms"], 0)
 
+    def test_budget_rejection_does_not_increment_attempts(self):
+        meter, provider, metrics = self.meter(1)
+        meter.generate_content()
+        with self.assertRaises(RuntimeError):
+            meter.generate_content()
+        self.assertEqual(metrics["calls_attempted"], 1)
+
