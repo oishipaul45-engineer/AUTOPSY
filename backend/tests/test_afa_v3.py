@@ -98,3 +98,9 @@ class AFAV3Tests(unittest.TestCase):
             meter.generate_content()
         self.assertEqual(provider.generate_content.call_count, 3)
 
+    def test_attempt_counter(self):
+        meter, provider, metrics = self.meter(3)
+        meter.generate_content()
+        meter.generate_content()
+        self.assertEqual(metrics["calls_attempted"], 2)
+
