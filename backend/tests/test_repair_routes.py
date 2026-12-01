@@ -1,0 +1,40 @@
+import unittest
+
+from unittest.mock import patch
+
+from app.main import app
+
+from app.access import requires_access
+from app.security import LOCAL_POST_PATHS
+
+from app.repair_routes import (
+    AdvancedRepairRequest,
+    advanced_repair
+)
+
+
+def request(**kwargs):
+
+    payload = {
+        "prompt": "Return only valid JSON.",
+        "expected_result": "Return only valid JSON.",
+        "original_output": (
+            '```json\n{"status":"online"}\n```'
+        ),
+        "evaluate_quality": False
+    }
+
+    payload.update(kwargs)
+
+    return AdvancedRepairRequest(**payload)
+
+
+class AdvancedRepairRouteTests(unittest.TestCase):
+
+    def test_route_registered(self):
+
+        self.assertIn(
+            "/api/repair/advanced",
+            app.openapi()["paths"]
+        )
+
