@@ -1,3 +1,9 @@
+from app.security import SecurityMiddleware
+from app.security_config import (
+    ALLOWED_ORIGINS,
+    PRODUCTION
+)
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from datetime import datetime, timezone
@@ -10,17 +16,19 @@ from app.engine import generate_mutations
 app = FastAPI(
     title="AUTOPSY API",
     description="Evidence-driven prompt investigation engine.",
-    version="0.1.0"
+    version="0.1.0",
+    docs_url=None if PRODUCTION else "/docs",
+    redoc_url=None if PRODUCTION else "/redoc",
+    openapi_url=None if PRODUCTION else "/openapi.json"
 )
 
 
+app.add_middleware(SecurityMiddleware)
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:5173",
-        "http://127.0.0.1:5173"
-    ],
-    allow_credentials=False,
+    allow_origins=ALLOWED_ORIGINS,
+    allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"]
 )
@@ -151,3 +159,14 @@ app.include_router(validation_router)
 
 from app.offline import router as offline_router
 app.include_router(offline_router)
+
+
+from app.access_routes import router as access_router
+app.include_router(access_router)
+
+
+from app.account_routes import router as account_router
+app.include_router(account_router)
+
+from app.github_auth import router as github_router
+app.include_router(github_router)
