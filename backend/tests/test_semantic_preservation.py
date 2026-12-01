@@ -130,3 +130,10 @@ class SemanticPreservationTests(unittest.TestCase):
 
         self.assertTrue(result["changed"])
 
+    def test_contraction_negation(self):
+
+        self.assertIn(
+            "not",
+            tokenize("The device isn't safe.")
+        )
+
