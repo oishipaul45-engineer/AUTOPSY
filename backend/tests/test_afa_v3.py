@@ -90,3 +90,11 @@ class AFAV3Tests(unittest.TestCase):
             meter.generate_content()
         self.assertEqual(provider.generate_content.call_count, 2)
 
+    def test_three_request_budget(self):
+        meter, provider, metrics = self.meter(3)
+        for _ in range(3):
+            meter.generate_content()
+        with self.assertRaises(RuntimeError):
+            meter.generate_content()
+        self.assertEqual(provider.generate_content.call_count, 3)
+
