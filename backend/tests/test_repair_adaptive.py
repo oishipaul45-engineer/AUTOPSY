@@ -54,3 +54,21 @@ class AdaptiveRepairTests(unittest.TestCase):
             choose_strategy(validation),
             "full"
         )
+
+    def test_already_compliant(self):
+
+        result = run_adaptive(
+            request(
+                "Use exactly 3 words.",
+                "AI learns patterns."
+            )
+        )
+
+        self.assertEqual(
+            result["status"],
+            "already_compliant"
+        )
+
+        self.assertEqual(
+            result["metrics"]["repair_calls"], 0
+        )
