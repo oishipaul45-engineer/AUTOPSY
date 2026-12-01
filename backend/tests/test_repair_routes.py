@@ -38,3 +38,17 @@ class AdvancedRepairRouteTests(unittest.TestCase):
             app.openapi()["paths"]
         )
 
+    def test_route_not_public(self):
+
+        self.assertTrue(
+            requires_access(
+                "POST",
+                "/api/repair/advanced"
+            )
+        )
+
+        self.assertNotIn(
+            "/api/repair/advanced",
+            LOCAL_POST_PATHS
+        )
+
