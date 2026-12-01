@@ -64,3 +64,29 @@ class SemanticEvaluatorTests(unittest.TestCase):
             result["metrics"]["external_calls"], 0
         )
 
+    def test_valid_assessment(self):
+
+        client = mock_client(assessment())
+
+        with patch(
+            "app.semantic_evaluator.get_client",
+            return_value=client
+        ):
+
+            result = evaluate_semantics(
+                "Explain AI.",
+                "AI learns patterns.",
+                "AI learns patterns.",
+                allow_cloud=True
+            )
+
+        self.assertEqual(
+            result["status"], "evaluated"
+        )
+
+        self.assertEqual(
+            result["metrics"]["observed_tokens"], 150
+        )
+
+        client.close.assert_called_once()
+
