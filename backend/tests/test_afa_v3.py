@@ -40,3 +40,8 @@ class AFAV3Tests(unittest.TestCase):
     def test_default_contextual_disabled(self):
         self.assertFalse(Approval(approved=True).allow_contextual)
 
+    def test_fallback_permission(self):
+        self.assertTrue(
+            Approval(approved=True, allow_fallback=True).allow_fallback
+        )
+
