@@ -110,3 +110,13 @@ class SemanticEvaluatorTests(unittest.TestCase):
 
             SemanticAssessment.model_validate(data)
 
+    def test_invalid_verdict(self):
+
+        data = assessment()
+
+        data["verdict"] = "perfectly_verified"
+
+        with self.assertRaises(ValueError):
+
+            SemanticAssessment.model_validate(data)
+
