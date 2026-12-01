@@ -325,3 +325,7 @@ class AdaptiveRepairTests(unittest.TestCase):
         self.assertEqual(
             result["selected"]["id"], "ORIGINAL"
         )
+
+
+if __name__ == "__main__":
+    unittest.main()
