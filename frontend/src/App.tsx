@@ -26,6 +26,7 @@ import {
 import "./App.css";
 import ChromaticMotion from "./ChromaticMotion";
 
+const AutonomousAgent = lazy(() => import("./components/AutonomousAgent"));
 const OfflineConsole = lazy(() => import("./components/OfflineConsole"));
 const ValidationLab = lazy(() => import("./components/ValidationLab"));
 const InteractionLab = lazy(() => import("./components/InteractionLab"));
@@ -184,9 +185,33 @@ const fragments = [
 ];
 
 function App() {
-  const [page, setPage] = useState<"home" | "lab" | "repair" | "efficiency" | "interaction" | "validation" | "offline" | "access">("home");
+  const [page, setPage] = useState<"home" | "lab" | "repair" | "efficiency" | "interaction" | "validation" | "offline" | "access" | "agent">("home");
   const [selected, setSelected] = useState(0);
   const [authError, setAuthError] = useState("");
+
+  useEffect(() => {
+
+    const onLoginSuccess = () => {
+      setAuthError("");
+      setPage("home");
+      window.scrollTo({
+        top: 0,
+        behavior: "instant"
+      });
+    };
+
+    window.addEventListener(
+      "autopsy-login-success",
+      onLoginSuccess
+    );
+
+    return () => window.removeEventListener(
+      "autopsy-login-success",
+      onLoginSuccess
+    );
+
+  }, []);
+
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const ticket = new URLSearchParams(window.location.hash.slice(1)).get("github_ticket");
@@ -293,7 +318,7 @@ function App() {
   }, []);
 
 
-  function navigate(target: "home" | "lab" | "repair" | "efficiency" | "interaction" | "validation" | "offline" | "access") {
+  function navigate(target: "home" | "lab" | "repair" | "efficiency" | "interaction" | "validation" | "offline" | "access" | "agent") {
     setPage(target);
     window.scrollTo({ top: 0, behavior: "instant" });
   }
@@ -642,6 +667,10 @@ function App() {
           </div>
 
         </main>
+
+      ) : page === "agent" ? (
+
+        <AutonomousAgent />
 
       ) : page === "offline" ? (
 
