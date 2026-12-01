@@ -92,3 +92,14 @@ class SemanticPreservationTests(unittest.TestCase):
             result["removed_numbers"], ["100"]
         )
 
+    def test_added_number(self):
+
+        result = numerical_consistency(
+            "The system processes requests.",
+            "The system processes 200 requests."
+        )
+
+        self.assertEqual(
+            result["introduced_numbers"], ["200"]
+        )
+
