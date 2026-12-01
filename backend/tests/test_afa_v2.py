@@ -103,3 +103,29 @@ class AFAV2Tests(unittest.TestCase):
             report["cloud_eligible"]
         )
 
+    def test_local_semantic_reflection(self):
+
+        report = self.diagnose(
+            "Return only valid JSON.",
+            '```json\n{"ok":true}\n```'
+        )
+
+        reflection = report["semantic_reflection"]
+
+        self.assertEqual(
+            report["adaptive_strategy"], "local"
+        )
+
+        self.assertTrue(
+            reflection["accepted_repair"]
+        )
+
+        self.assertEqual(
+            reflection["recommended_output"],
+            '{"ok":true}'
+        )
+
+        self.assertEqual(
+            reflection["external_calls"], 0
+        )
+
