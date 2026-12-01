@@ -1,11 +1,17 @@
 const API = import.meta.env.VITE_API_URL ||
   "http://127.0.0.1:8002";
 
+const AUTOPSY_SESSION_STORAGE = "autopsy-account-session-v1";
+
 let sessionToken = "";
 let accountId: string | null = null;
 let expiryTimer: number | undefined;
 
 function clearSession(expired = false) {
+  try {
+    sessionStorage.removeItem(AUTOPSY_SESSION_STORAGE);
+  } catch { /* Storage unavailable. */ }
+
   sessionToken = "";
   accountId = null;
   if (expiryTimer !== undefined) window.clearTimeout(expiryTimer);
@@ -16,6 +22,13 @@ function clearSession(expired = false) {
 
 function setSession(token: string, expiresAt: number) {
   sessionToken = token;
+  try {
+    sessionStorage.setItem(
+      AUTOPSY_SESSION_STORAGE,
+      JSON.stringify({ token, expiresAt })
+    );
+  } catch { /* Storage unavailable. */ }
+
   if (expiryTimer !== undefined) window.clearTimeout(expiryTimer);
   expiryTimer = window.setTimeout(() => clearSession(true), Math.max(0, expiresAt * 1000 - Date.now()));
 }
@@ -104,6 +117,7 @@ export async function authenticate(
   setSession(result.access_token, result.expires_at);
   const profile = await getAccount();
   window.dispatchEvent(new CustomEvent("autopsy-account", {detail: profile}));
+  window.dispatchEvent(new Event("autopsy-login-success"));
   return profile;
 }
 
@@ -149,5 +163,55 @@ export async function exchangeGithubTicket(ticket: string): Promise<AccountProfi
   setSession(result.access_token, result.expires_at);
   const profile = await getAccount();
   window.dispatchEvent(new CustomEvent("autopsy-account", {detail: profile}));
+  window.dispatchEvent(new Event("autopsy-login-success"));
   return profile;
+}
+
+
+async function restoreStoredSession() {
+  try {
+    const raw = sessionStorage.getItem(AUTOPSY_SESSION_STORAGE);
+    if (!raw) return;
+
+    const saved = JSON.parse(raw);
+
+    if (
+      typeof saved.token !== "string" ||
+      !saved.token ||
+      !Number.isFinite(saved.expiresAt) ||
+      saved.expiresAt * 1000 <= Date.now()
+    ) {
+      clearSession(true);
+      return;
+    }
+
+    setSession(saved.token, saved.expiresAt);
+
+    const restoringToken = saved.token;
+
+    try {
+      const profile = await getAccount();
+
+      if (sessionToken !== restoringToken) return;
+
+      window.dispatchEvent(
+        new CustomEvent("autopsy-account", { detail: profile })
+      );
+    } catch (error) {
+      if (
+        sessionToken === restoringToken &&
+        error instanceof AccountError &&
+        error.status === 401
+      ) {
+        clearSession(true);
+      }
+    }
+
+  } catch {
+    sessionStorage.removeItem(AUTOPSY_SESSION_STORAGE);
+  }
+}
+
+if (typeof window !== "undefined") {
+  void restoreStoredSession();
 }
