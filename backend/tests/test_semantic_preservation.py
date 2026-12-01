@@ -103,3 +103,12 @@ class SemanticPreservationTests(unittest.TestCase):
             result["introduced_numbers"], ["200"]
         )
 
+    def test_percentage_change(self):
+
+        result = assess_preservation(
+            "Accuracy is 85%.",
+            "Accuracy is 99%."
+        )
+
+        self.assertEqual(result["risk"], "high")
+
