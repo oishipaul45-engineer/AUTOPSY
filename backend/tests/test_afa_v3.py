@@ -161,3 +161,8 @@ class AFAV3Tests(unittest.TestCase):
 
         self.assertIsNone(metrics["total_tokens"])
 
+    def test_latency_nonnegative(self):
+        meter, provider, metrics = self.meter(3)
+        meter.generate_content()
+        self.assertGreaterEqual(metrics["latency_ms"], 0)
+
