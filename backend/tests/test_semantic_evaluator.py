@@ -120,3 +120,34 @@ class SemanticEvaluatorTests(unittest.TestCase):
 
             SemanticAssessment.model_validate(data)
 
+    def test_material_regression(self):
+
+        data = assessment()
+
+        data["verdict"] = "material_regression"
+
+        data["factual_consistency"] = 20
+
+        data["issues"] = [{
+            "category": "factual_change",
+            "severity": "material",
+            "explanation": "Changed numerical value."
+        }]
+
+        with patch(
+            "app.semantic_evaluator.get_client",
+            return_value=mock_client(data)
+        ):
+
+            result = evaluate_semantics(
+                "Report accuracy.",
+                "Accuracy is 80%.",
+                "Accuracy is 99%.",
+                allow_cloud=True
+            )
+
+        self.assertEqual(
+            result["contextual_assessment"]["verdict"],
+            "material_regression"
+        )
+
