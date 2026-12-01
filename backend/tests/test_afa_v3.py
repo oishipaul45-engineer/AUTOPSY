@@ -71,3 +71,7 @@ class AFAV3Tests(unittest.TestCase):
         with self.assertRaises(ValidationError):
             Approval(approved=True, allow_contextual="true")
 
+    def test_reject_extra_budget(self):
+        with self.assertRaises(ValidationError):
+            Approval(approved=True, budget=100)
+
