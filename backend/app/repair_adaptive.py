@@ -25,3 +25,27 @@ SIMPLE_TYPES = {
     "required_phrase",
     "prohibited_phrase"
 }
+
+
+def choose_strategy(validation):
+
+    checks = validation["checks"]
+
+    if verified(validation):
+        return "original"
+
+    if validation["conflicts"]:
+        return "blocked"
+
+    if not checks:
+        return "unsupported"
+
+    if (
+        len(checks) == 1
+        and checks[0]["applicable"]
+        and checks[0]["type"] in SIMPLE_TYPES
+        and not validation["truncated"]
+    ):
+        return "lite"
+
+    return "full"
