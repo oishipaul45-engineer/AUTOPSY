@@ -347,4 +347,4 @@ def run_adaptive(request, allow_cloud=False):
 
         finally:
 
-            REPAIR_LOCK.release()
+            REPAIR_LOCK.release()
