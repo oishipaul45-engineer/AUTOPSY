@@ -72,3 +72,12 @@ class SemanticPreservationTests(unittest.TestCase):
             ["5"]
         )
 
+    def test_number_change(self):
+
+        result = assess_preservation(
+            "The system processes 100 requests.",
+            "The system processes 500 requests."
+        )
+
+        self.assertEqual(result["risk"], "high")
+
