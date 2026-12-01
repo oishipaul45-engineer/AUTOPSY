@@ -22,6 +22,7 @@ if ACCESS_REQUIRED and len(ACCESS_KEY) < 32:
 
 PUBLIC_POST_PATHS = {
     "/api/offline/diagnose",
+    "/api/offline/afa",
     "/api/afpm/predict",
     "/api/afpm/predict-v2",
     "/api/investigate/prepare"
