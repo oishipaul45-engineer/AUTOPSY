@@ -100,3 +100,13 @@ class SemanticEvaluatorTests(unittest.TestCase):
 
             SemanticAssessment.model_validate(data)
 
+    def test_non_integer_score(self):
+
+        data = assessment()
+
+        data["factual_consistency"] = "100"
+
+        with self.assertRaises(ValueError):
+
+            SemanticAssessment.model_validate(data)
+
