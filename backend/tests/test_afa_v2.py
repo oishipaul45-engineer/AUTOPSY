@@ -176,3 +176,23 @@ class AFAV2Tests(unittest.TestCase):
             result["accepted_repair"]
         )
 
+    def test_original_budget_preserved(self):
+
+        report = self.diagnose(
+            "Return exactly 5 words.",
+            "AI learns patterns."
+        )
+
+        self.assertEqual(MAX_CALLS, 1)
+
+        self.assertEqual(
+            report["budget"]["max_external_calls"], 1
+        )
+
+        self.assertEqual(
+            report["budget"]["calls_attempted"], 0
+        )
+
+
+if __name__ == "__main__":
+    unittest.main()
