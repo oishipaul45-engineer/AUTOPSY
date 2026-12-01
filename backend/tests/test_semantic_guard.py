@@ -74,3 +74,14 @@ class SemanticGuardTests(unittest.TestCase):
             "recommend_with_warning"
         )
 
+    def test_trusted_local_transform(self):
+
+        self.assertEqual(
+            self.decision(
+                True,
+                "low",
+                trusted_local_transform=True
+            ),
+            "recommend_local"
+        )
+
