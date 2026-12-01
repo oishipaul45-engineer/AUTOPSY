@@ -178,3 +178,37 @@ class SemanticEvaluatorTests(unittest.TestCase):
             "evaluation_failed"
         )
 
+    def test_provider_failure(self):
+
+        client = MagicMock()
+
+        client.models.generate_content.side_effect = (
+            RuntimeError("Provider unavailable")
+        )
+
+        with patch(
+            "app.semantic_evaluator.get_client",
+            return_value=client
+        ):
+
+            result = evaluate_semantics(
+                "Explain AI.",
+                "Original statement.",
+                "Revised statement.",
+                allow_cloud=True
+            )
+
+        self.assertEqual(
+            result["status"],
+            "evaluation_failed"
+        )
+
+        self.assertIsNone(
+            result["contextual_assessment"]
+        )
+
+        client.close.assert_called_once()
+
+
+if __name__ == "__main__":
+    unittest.main()
