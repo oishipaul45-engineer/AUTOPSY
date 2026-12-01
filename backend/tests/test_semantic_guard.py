@@ -53,3 +53,10 @@ class SemanticGuardTests(unittest.TestCase):
             "review"
         )
 
+    def test_missing_contextual_evaluation(self):
+
+        self.assertEqual(
+            self.decision(True, "low"),
+            "review"
+        )
+
