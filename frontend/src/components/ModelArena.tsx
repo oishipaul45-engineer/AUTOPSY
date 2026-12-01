@@ -1,3 +1,4 @@
+import { apiFetch } from "../services/researchAccess";
 import AnimatedChart from "./AnimatedChart";
 import { useEffect, useState } from "react";
 import {
@@ -10,7 +11,7 @@ import type { Validation } from "./HybridEvidence";
 import "./ModelArena.css";
 
 const API = import.meta.env.VITE_API_URL ||
-  "http://127.0.0.1:8001";
+  "http://127.0.0.1:8002";
 
 interface ArenaReplay {
   output: string;
@@ -66,7 +67,7 @@ export default function ModelArena({
 
   useEffect(() => {
 
-    fetch(`${API}/api/arena/models`)
+    apiFetch(`${API}/api/arena/models`)
 
       .then(r => {
         if (!r.ok) throw new Error("Models unavailable.");
@@ -107,7 +108,7 @@ export default function ModelArena({
 
     try {
 
-      const response = await fetch(
+      const response = await apiFetch(
         `${API}/api/arena/compare`,
         {
           method: "POST",

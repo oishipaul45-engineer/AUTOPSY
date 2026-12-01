@@ -1,3 +1,4 @@
+import { apiFetch } from "../services/researchAccess";
 import { useState } from "react";
 import AnimatedChart from "./AnimatedChart";
 import EvaluatorAgreement from "./EvaluatorAgreement";
@@ -5,7 +6,7 @@ import type { Agreement } from "./EvaluatorAgreement";
 import "./BenchmarkLab.css";
 
 const API = import.meta.env.VITE_API_URL ||
-  "http://127.0.0.1:8001";
+  "http://127.0.0.1:8002";
 
 const COLORS: Record<string, string> = {
   BASELINE: "#aaaaaa",
@@ -88,7 +89,7 @@ export default function BenchmarkLab({
 
     try {
 
-      const response = await fetch(
+      const response = await apiFetch(
         `${API}/api/benchmark/run`,
         {
           method: "POST",
