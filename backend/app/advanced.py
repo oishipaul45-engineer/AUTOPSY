@@ -10,7 +10,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from uuid import uuid4
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Request
+from contextlib import contextmanager
 from pydantic import BaseModel, Field
 from app.schemas import InvestigationRequest
 from app.replay import get_client, MODEL, EvaluationBatch
@@ -44,15 +45,41 @@ class Rewrite(BaseModel):
     edits: list[Edit]
 
 
+@contextmanager
 def db():
     conn = sqlite3.connect(DB, timeout=10)
-    conn.execute('CREATE TABLE IF NOT EXISTS investigations (id TEXT PRIMARY KEY, created TEXT NOT NULL, payload TEXT NOT NULL)')
-    return conn
+    try:
+        # Serialize migration across processes; existing rows remain unowned.
+        conn.execute('BEGIN IMMEDIATE')
+        conn.execute('CREATE TABLE IF NOT EXISTS investigations (id TEXT PRIMARY KEY, created TEXT NOT NULL, payload TEXT NOT NULL, owner_id TEXT)')
+        columns = {row[1] for row in conn.execute('PRAGMA table_info(investigations)')}
+        if 'owner_id' not in columns:
+            conn.execute('ALTER TABLE investigations ADD COLUMN owner_id TEXT')
+        conn.execute('CREATE INDEX IF NOT EXISTS investigations_owner_created ON investigations(owner_id, created)')
+        conn.commit()
+        yield conn
+        conn.commit()
+    except Exception:
+        conn.rollback()
+        raise
+    finally:
+        conn.close()
 
 
-def save(report):
+def save(report, owner_id):
     with db() as conn:
-        conn.execute('INSERT OR REPLACE INTO investigations VALUES (?, ?, ?)', (report['case_id'], report['created_at'], json.dumps(report, ensure_ascii=False)))
+        conn.execute('INSERT INTO investigations (id, created, payload, owner_id) VALUES (?, ?, ?, ?)', (report['case_id'], report['created_at'], json.dumps(report, ensure_ascii=False), owner_id))
+
+
+def principal(request):
+    identity = getattr(request.state, 'investigation_principal', None)
+    if identity is None:
+        raise HTTPException(401, 'Please sign in or use administrator access.')
+    return identity
+
+
+def permitted(owner_id, identity):
+    return identity['admin'] or (owner_id is not None and owner_id == identity['user_id'])
 
 
 def set_job(job_id, **changes):
@@ -222,7 +249,7 @@ def reconstruct(client, request, experiments, preliminary):
     return prompt.strip(), valid
 
 
-def execute(job_id, request):
+def execute(job_id, request, owner_id):
     client = None
     progress = [0]
     try:
@@ -268,7 +295,7 @@ def execute(job_id, request):
                   'reconstruction_impact':reconstruction['impact'] if reconstruction else None,
                   'message':'Investigation complete.' if candidate else 'Investigation complete; no valid reconstruction was produced.',
                   'limitations':'Hybrid scores combine supported deterministic checks with AI judgments. Unsupported constraints may be missed. Conflicting numerical checks are excluded from compliance scoring and reported separately. Truncation is flagged. Score weights are provisional. AI-assisted scores are estimates. Small samples do not establish causality or statistical significance. The same model generates and judges outputs; final evaluation may differ from preliminary scores. Combined reconstruction was tested as a whole; individual edits are not independently verified. Outputs may be truncated at 1024 tokens.'}
-        save(report)
+        save(report, owner_id)
         set_job(job_id, status='completed', stage='Evidence saved', total_replays=progress[0], result=report)
     except Exception as error:
         code = str(getattr(error,'code',''))
@@ -285,59 +312,74 @@ def execute(job_id, request):
 
 
 @router.post('/jobs', status_code=202)
-def start(request: InvestigationRequest):
+def start(request: InvestigationRequest, http_request: Request):
+    identity = principal(http_request)
     if request.model != 'gemini':
         raise HTTPException(400, 'Only Gemini is configured.')
     if not request.prompt.strip() or not request.expected_result.strip():
         raise HTTPException(400, 'Prompt and expected result are required.')
+    owner_id = identity['user_id']
     with LOCK:
         if any(j['status'] in ('queued','running') for j in JOBS.values()):
             raise HTTPException(409, 'An investigation is already running.')
-        # Completed results are persisted; prune old in-memory jobs.
         if len(JOBS)>30:
             for k in list(JOBS)[:-20]:
                 JOBS.pop(k,None)
         job_id = str(uuid4())
-        JOBS[job_id] = {'job_id':job_id,'status':'queued','stage':'Queued','completed_replays':0,'total_replays':0}
-    POOL.submit(execute, job_id, request)
+        JOBS[job_id] = {'job_id':job_id,'owner_id':owner_id,'status':'queued','stage':'Queued','completed_replays':0,'total_replays':0}
+    POOL.submit(execute, job_id, request, owner_id)
     return {'job_id':job_id}
 
 
 @router.get('/jobs/{job_id}')
-def job(job_id: str):
+def job(job_id: str, request: Request):
+    identity = principal(request)
     with LOCK:
         found = JOBS.get(job_id)
         if found:
-            return dict(found)
+            if not permitted(found['owner_id'], identity):
+                raise HTTPException(404, 'Job not found.')
+            return {key: value for key, value in found.items() if key != 'owner_id'}
     with db() as conn:
-        row = conn.execute('SELECT payload FROM investigations WHERE id=?',(job_id,)).fetchone()
-    if row:
+        row = conn.execute('SELECT payload, owner_id FROM investigations WHERE id=?', (job_id,)).fetchone()
+    if row and permitted(row[1], identity):
         result = json.loads(row[0])
         return {'job_id':job_id,'status':'completed','stage':'Evidence saved','completed_replays':result['completed_model_calls'],'total_replays':result['completed_model_calls'],'result':result}
-    raise HTTPException(404,'Job not found. Server restart may have interrupted it.')
+    raise HTTPException(404, 'Job not found.')
 
 
 @router.get('/history')
-def history():
+def history(request: Request):
+    identity = principal(request)
     with db() as conn:
-        rows = conn.execute('SELECT payload FROM investigations ORDER BY created DESC LIMIT 50').fetchall()
+        if identity['admin']:
+            rows = conn.execute('SELECT payload FROM investigations ORDER BY created DESC LIMIT 50').fetchall()
+        else:
+            rows = conn.execute('SELECT payload FROM investigations WHERE owner_id = ? ORDER BY created DESC LIMIT 50', (identity['user_id'],)).fetchall()
     return [{'case_id':p['case_id'],'created_at':p['created_at'],'original_prompt':p['original_prompt'][:140],
              'baseline_score':p['baseline_score'],'best_score':p['best_score'],'actual_model':p['actual_model']} for (raw,) in rows for p in [json.loads(raw)]]
 
 
 @router.get('/history/{case_id}')
-def get_history(case_id: str):
+def get_history(case_id: str, request: Request):
+    identity = principal(request)
     with db() as conn:
-        row = conn.execute('SELECT payload FROM investigations WHERE id=?',(case_id,)).fetchone()
-    if not row:
-        raise HTTPException(404,'Case not found.')
+        row = conn.execute('SELECT payload, owner_id FROM investigations WHERE id=?', (case_id,)).fetchone()
+    if not row or not permitted(row[1], identity):
+        raise HTTPException(404, 'Case not found.')
     return json.loads(row[0])
 
 
 @router.delete('/history/{case_id}')
-def delete_history(case_id: str):
+def delete_history(case_id: str, request: Request):
+    identity = principal(request)
     with db() as conn:
-        conn.execute('DELETE FROM investigations WHERE id=?',(case_id,))
+        if identity['admin']:
+            deleted = conn.execute('DELETE FROM investigations WHERE id=?', (case_id,)).rowcount
+        else:
+            deleted = conn.execute('DELETE FROM investigations WHERE id=? AND owner_id=?', (case_id, identity['user_id'])).rowcount
+    if not deleted:
+        raise HTTPException(404, 'Case not found.')
     with LOCK:
         if JOBS.get(case_id,{}).get('status') == 'completed':
             JOBS.pop(case_id,None)
