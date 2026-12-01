@@ -121,3 +121,12 @@ class SemanticPreservationTests(unittest.TestCase):
 
         self.assertEqual(result["risk"], "high")
 
+    def test_negation_added(self):
+
+        result = detect_negation_change(
+            "The device works.",
+            "The device does not work."
+        )
+
+        self.assertTrue(result["changed"])
+
