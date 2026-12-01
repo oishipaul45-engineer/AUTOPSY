@@ -1,10 +1,11 @@
+import { apiFetch } from "../services/researchAccess";
 import { useState } from "react";
 import { ShieldCheck, Activity, Download } from "lucide-react";
 import AnimatedChart from "./AnimatedChart";
 import "./RepairLab.css";
 
 const API = import.meta.env.VITE_API_URL ||
-  "http://127.0.0.1:8001";
+  "http://127.0.0.1:8002";
 
 interface Check {
   instruction: string;
@@ -99,7 +100,7 @@ export default function RepairLab({
 
     try {
 
-      const response = await fetch(
+      const response = await apiFetch(
         `${API}/api/repair/run`,
         {
           method: "POST",
