@@ -39,3 +39,10 @@ class SemanticGuardTests(unittest.TestCase):
             "recommend"
         )
 
+    def test_minor_drift(self):
+
+        self.assertEqual(
+            self.decision(True, "low", "minor_drift"),
+            "recommend_with_warning"
+        )
+
