@@ -137,3 +137,12 @@ class SemanticPreservationTests(unittest.TestCase):
             tokenize("The device isn't safe.")
         )
 
+    def test_absolute_claim(self):
+
+        result = detect_absolute_claims(
+            "Solar energy produces electricity.",
+            "Solar energy produces completely clean electricity."
+        )
+
+        self.assertIn("completely", result)
+
