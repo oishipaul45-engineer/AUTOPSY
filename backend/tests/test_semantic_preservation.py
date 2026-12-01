@@ -112,3 +112,12 @@ class SemanticPreservationTests(unittest.TestCase):
 
         self.assertEqual(result["risk"], "high")
 
+    def test_negation_removed(self):
+
+        result = assess_preservation(
+            "The device is not safe.",
+            "The device is safe."
+        )
+
+        self.assertEqual(result["risk"], "high")
+
