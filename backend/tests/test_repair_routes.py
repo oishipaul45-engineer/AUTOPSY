@@ -68,3 +68,20 @@ class AdvancedRepairRouteTests(unittest.TestCase):
             "local"
         )
 
+    def test_guarded_local(self):
+
+        report = advanced_repair(
+            request(mode="guarded")
+        )
+
+        self.assertTrue(
+            report["guard"]["accepted_repair"]
+        )
+
+        self.assertEqual(
+            report["guard"]["metrics"][
+                "observed_total_tokens"
+            ],
+            0
+        )
+
