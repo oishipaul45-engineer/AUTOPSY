@@ -164,3 +164,12 @@ class SemanticPreservationTests(unittest.TestCase):
 
         self.assertEqual(result["risk"], "review")
 
+    def test_empty_repair(self):
+
+        result = assess_preservation(
+            "Preserve this information.",
+            ""
+        )
+
+        self.assertEqual(result["risk"], "high")
+
