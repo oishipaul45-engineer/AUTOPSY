@@ -146,3 +146,12 @@ class SemanticPreservationTests(unittest.TestCase):
 
         self.assertIn("completely", result)
 
+    def test_information_loss(self):
+
+        result = information_retention(
+            "Solar energy provides renewable electricity.",
+            "Solar energy."
+        )
+
+        self.assertLess(result["retention"], 1.0)
+
