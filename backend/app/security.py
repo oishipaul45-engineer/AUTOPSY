@@ -33,6 +33,8 @@ LOCAL_POST_PATHS = {
     "/api/accounts/logout",
 
     "/api/offline/diagnose",
+    "/api/offline/afa",
+    "/api/afa/plans",
     "/api/afpm/predict",
     "/api/afpm/predict-v2",
     "/api/investigate/prepare"
@@ -218,6 +220,7 @@ class SecurityMiddleware:
         private_investigation = (
             path == '/api/v2/history' or path.startswith('/api/v2/history/')
             or path == '/api/v2/jobs' or path.startswith('/api/v2/jobs/')
+            or path == '/api/afa/plans' or path.startswith('/api/afa/plans/')
         )
         user = None
         if not admin and (cloud_experiment or private_investigation):
@@ -332,7 +335,7 @@ class SecurityMiddleware:
                     break
 
             body = b"".join(chunks)
-            if cloud_experiment and user:
+            if cloud_experiment and user and not (path.startswith('/api/afa/plans/') and path.endswith('/execute')):
                 allowed = await run_in_threadpool(consume_experiment, user['id'])
                 if not allowed:
                     await reject(429, 'Daily cloud experiment limit reached. Resets at 00:00 UTC.')
