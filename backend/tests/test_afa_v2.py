@@ -129,3 +129,31 @@ class AFAV2Tests(unittest.TestCase):
             reflection["external_calls"], 0
         )
 
+    def test_cloud_candidate_remains_unverified(self):
+
+        result = semantic_reflection(
+            "AI learns patterns.",
+            candidate(
+                "Return exactly 5 words.",
+                "AI learns patterns from data."
+            )
+        )
+
+        self.assertTrue(
+            result["mechanical_pass"]
+        )
+
+        self.assertFalse(
+            result["accepted_repair"]
+        )
+
+        self.assertEqual(
+            result["recommendation"]["decision"],
+            "review"
+        )
+
+        self.assertEqual(
+            result["recommended_output"],
+            "AI learns patterns."
+        )
+
