@@ -1,0 +1,39 @@
+import unittest
+
+from types import SimpleNamespace
+from unittest.mock import Mock
+from pydantic import ValidationError
+
+from app.afa import Approval, MeteredModels
+
+
+class AFAV3Tests(unittest.TestCase):
+
+    def meter(self, limit):
+
+        provider = Mock()
+
+        provider.generate_content.return_value = (
+            SimpleNamespace(
+                usage_metadata=SimpleNamespace(
+                    prompt_token_count=100,
+                    candidates_token_count=20,
+                    total_token_count=120
+                )
+            )
+        )
+
+        metrics = {
+            "max_external_calls": limit,
+            "calls_attempted": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0
+        }
+
+        return MeteredModels(provider, metrics), provider, metrics
+
+    def test_default_fallback_disabled(self):
+        self.assertFalse(Approval(approved=True).allow_fallback)
+
