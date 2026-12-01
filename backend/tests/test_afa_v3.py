@@ -122,3 +122,10 @@ class AFAV3Tests(unittest.TestCase):
             meter.generate_content()
         self.assertEqual(metrics["total_tokens"], 360)
 
+    def test_failed_request_counted(self):
+        meter, provider, metrics = self.meter(3)
+        provider.generate_content.side_effect = RuntimeError("Failure")
+        with self.assertRaises(RuntimeError):
+            meter.generate_content()
+        self.assertEqual(metrics["calls_attempted"], 1)
+
