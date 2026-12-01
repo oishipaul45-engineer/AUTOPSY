@@ -157,3 +157,22 @@ class AFAV2Tests(unittest.TestCase):
             "AI learns patterns."
         )
 
+    def test_numerical_regression_flagged(self):
+
+        result = semantic_reflection(
+            "Accuracy is 80 percent.",
+            candidate(
+                "Return exactly 4 words.",
+                "Accuracy is 99 percent."
+            )
+        )
+
+        self.assertEqual(
+            result["assessment"]["risk"],
+            "high"
+        )
+
+        self.assertFalse(
+            result["accepted_repair"]
+        )
+
