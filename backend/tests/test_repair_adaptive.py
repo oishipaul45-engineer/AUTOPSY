@@ -119,3 +119,23 @@ class AdaptiveRepairTests(unittest.TestCase):
         self.assertEqual(
             result["metrics"]["repair_calls"], 0
         )
+
+    def test_cloud_requires_approval(self):
+
+        with patch(
+            "app.repair_adaptive.get_client"
+        ) as client:
+
+            result = run_adaptive(
+                request(
+                    "Use exactly 5 words.",
+                    "AI learns patterns."
+                )
+            )
+
+            client.assert_not_called()
+
+        self.assertEqual(
+            result["status"],
+            "cloud_approval_required"
+        )
