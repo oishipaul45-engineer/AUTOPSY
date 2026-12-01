@@ -1,0 +1,164 @@
+.account-portal {
+  display: grid;
+  grid-template-columns: .9fr 1.1fr;
+  max-width: 1000px;
+  margin: 25px 0;
+  border: 1px solid #ffffff20;
+}
+
+.account-identity {
+  padding: 30px;
+  background: #f6f3eb;
+  color: #20201e;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 15px;
+}
+
+.account-identity img {
+  width: 65px;
+  height: 65px;
+}
+
+.account-identity h2,
+.account-form-panel h2 {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: clamp(30px,3vw,44px);
+  font-weight: 400;
+  line-height: 1.05;
+  margin: 8px 0;
+}
+
+.account-identity h2 span {
+  color: #849b16;
+}
+
+.account-identity p {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #66665c;
+}
+
+.account-identity small {
+  font: 9px monospace;
+  color: #66665c;
+}
+
+.account-identity > svg {
+  margin: 18px 0;
+  color: #858578;
+}
+
+.account-form-panel {
+  padding: 30px;
+  background: #151712;
+  color: #f6f3eb;
+  min-width: 0;
+}
+
+.account-form-panel small {
+  font: 9px/1.6 monospace;
+  color: #a5a99b;
+}
+
+.account-form-panel p {
+  font-size: 12px;
+  color: #b5b9ad;
+  overflow-wrap: anywhere;
+  line-height: 1.7;
+}
+
+.account-tabs {
+  display: flex;
+  gap: 6px;
+  margin: 20px 0;
+}
+
+.account-tabs button {
+  flex: 1;
+  border: 1px solid #ffffff20;
+  background: transparent;
+  color: #a7aa9d;
+  padding: 11px;
+  font-size: 12px;
+}
+
+.account-tabs button.active {
+  background: #cbf640;
+  border-color: #cbf640;
+  color: #20201e;
+}
+
+.account-form-panel label {
+  display: block;
+  margin: 14px 0 7px;
+  font: 9px monospace;
+  letter-spacing: 1px;
+  color: #a7aa9d;
+}
+
+.account-form-panel input {
+  width: 100%;
+  box-sizing: border-box;
+  background: #ffffff04;
+  border: 1px solid #ffffff25;
+  padding: 12px;
+  color: #f6f3eb;
+  font-size: 13px;
+}
+
+.account-submit {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 13px 15px;
+  background: #cbf640;
+  color: #151712;
+  border: none;
+  margin: 20px 0;
+  font: 10px monospace;
+}
+
+.account-submit:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.account-profile-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.account-profile-grid > div {
+  border: 1px solid #ffffff18;
+  padding: 15px;
+}
+
+.account-profile-grid strong {
+  display: block;
+  margin-top: 8px;
+  font-size: 24px;
+  color: #cbf640;
+}
+
+.account-form-panel .account-error {
+  color: #ff927d;
+}
+
+@media(max-width:750px) {
+  .account-portal {
+    grid-template-columns: 1fr;
+  }
+
+  .account-identity,
+  .account-form-panel {
+    padding: 20px;
+  }
+}
+.account-submit.github-signin { margin: 20px 0; justify-content: center; gap: 10px; border: 1px solid #f6f3eb; background: transparent; color: #f6f3eb; font-family: inherit; font-weight: 600; font-size: 13px; cursor: pointer; }
+.account-submit.github-signin:hover { background: #ffffff14; }
+.account-submit.github-signin:focus-visible { outline: 2px solid #cbf640; outline-offset: 3px; }
