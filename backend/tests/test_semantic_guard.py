@@ -1,0 +1,27 @@
+import unittest
+
+from unittest.mock import patch
+
+from app.repair import RepairRequest
+
+from app.semantic_guard import (
+    decide_recommendation,
+    run_guarded_repair
+)
+
+
+class SemanticGuardTests(unittest.TestCase):
+
+    def decision(self, *args, **kwargs):
+
+        return decide_recommendation(
+            *args, **kwargs
+        )["decision"]
+
+    def test_mechanical_failure(self):
+
+        self.assertEqual(
+            self.decision(False, "low", "preserved"),
+            "reject"
+        )
+
