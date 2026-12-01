@@ -1,3 +1,4 @@
+import { apiFetch } from "../services/researchAccess";
 import OfflinePrediction from "./OfflinePrediction";
 import type { LocalPrediction } from "./OfflinePrediction";
 import EvidenceViewer from "./EvidenceViewer";
@@ -10,7 +11,7 @@ import {
 import "./OfflineConsole.css";
 
 const API = import.meta.env.VITE_API_URL ||
-  "http://127.0.0.1:8001";
+  "http://127.0.0.1:8002";
 
 const scenarios = [
   {
@@ -111,7 +112,7 @@ export default function OfflineConsole() {
     setError("");
 
     try {
-      const response = await fetch(
+      const response = await apiFetch(
         `${API}/api/offline/diagnose`,
         {
           method: "POST",

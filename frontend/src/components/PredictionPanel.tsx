@@ -1,3 +1,4 @@
+import { apiFetch } from "../services/researchAccess";
 import UncertaintyPanel from "./UncertaintyPanel";
 import type { Uncertainty } from "./UncertaintyPanel";
 import AnimatedChart from "./AnimatedChart";
@@ -6,7 +7,7 @@ import { BrainCircuit, Cpu, ScanLine } from "lucide-react";
 import "./PredictionPanel.css";
 
 const API = import.meta.env.VITE_API_URL ||
-  "http://127.0.0.1:8001";
+  "http://127.0.0.1:8002";
 
 interface Risk {
   label: string;
@@ -53,7 +54,7 @@ export default function PredictionPanel({
   const [error, setError] = useState("");
 
   useEffect(() => {
-    fetch(`${API}/api/afpm/metrics`)
+    apiFetch(`${API}/api/afpm/metrics`)
       .then(r => {
         if (!r.ok) throw new Error("Metrics unavailable");
         return r.json();
@@ -72,7 +73,7 @@ export default function PredictionPanel({
     const specimen = prompt;
 
     try {
-      const response = await fetch(`${API}/api/afpm/predict-v2`, {
+      const response = await apiFetch(`${API}/api/afpm/predict-v2`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ prompt: specimen }),
