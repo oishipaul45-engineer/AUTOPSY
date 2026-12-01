@@ -20,3 +20,20 @@ def request(prompt, output, attempts=2):
         max_attempts=attempts,
         evaluate_quality=False
     )
+
+
+class AdaptiveRepairTests(unittest.TestCase):
+
+    def test_single_word_constraint_uses_lite(self):
+
+        prompt = "Explain AI in exactly 5 words."
+
+        validation = validate_output(
+            "AI learns patterns.",
+            extract_constraints(prompt, prompt)
+        )
+
+        self.assertEqual(
+            choose_strategy(validation),
+            "lite"
+        )
