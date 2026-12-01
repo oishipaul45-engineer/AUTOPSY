@@ -150,7 +150,8 @@ def evaluate_semantics(
     prompt,
     before,
     after,
-    allow_cloud=False
+    allow_cloud=False,
+    supplied_client=None
 ):
 
     started = perf_counter()
@@ -189,7 +190,7 @@ def evaluate_semantics(
 
     try:
 
-        client = get_client()
+        client = supplied_client if supplied_client is not None else get_client()
 
         result["model"] = MODEL
 
@@ -284,7 +285,7 @@ def evaluate_semantics(
 
     finally:
 
-        if client is not None:
+        if client is not None and supplied_client is None:
             client.close()
 
         result["metrics"]["elapsed_seconds"] = round(
