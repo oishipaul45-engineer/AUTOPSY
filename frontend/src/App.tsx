@@ -1,3 +1,6 @@
+import AccountPortal from "./components/AccountPortal";
+import { exchangeGithubTicket, startGithubLogin } from "./services/accounts";
+import ResearchAccess from "./components/ResearchAccess";
 
 import WorkspaceNavigation from "./components/WorkspaceNavigation";
 
@@ -181,8 +184,26 @@ const fragments = [
 ];
 
 function App() {
-  const [page, setPage] = useState<"home" | "lab" | "repair" | "efficiency" | "interaction" | "validation" | "offline">("home");
+  const [page, setPage] = useState<"home" | "lab" | "repair" | "efficiency" | "interaction" | "validation" | "offline" | "access">("home");
   const [selected, setSelected] = useState(0);
+  const [authError, setAuthError] = useState("");
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const ticket = new URLSearchParams(window.location.hash.slice(1)).get("github_ticket");
+    const error = params.get("github_error");
+    const start = params.get("github_start") === "1";
+    if (ticket || error || start) {
+      window.history.replaceState({}, "", window.location.pathname);
+      setPage("access");
+      if (start) void startGithubLogin().catch(() => {
+        setAuthError("Unable to start GitHub sign-in. Please check your connection and try again.");
+      });
+      if (ticket) void exchangeGithubTicket(ticket).catch((reason: unknown) => {
+        setAuthError(reason instanceof Error ? reason.message : "GitHub sign-in failed. Please try again.");
+      });
+      if (error) setAuthError("GitHub sign-in was not completed. If an account already exists, sign in with its original method.");
+    }
+  }, []);
 
   const [sectionTarget, setSectionTarget] =
     useState<{id: string; stamp: number} | null>(null);
@@ -235,6 +256,23 @@ function App() {
     useState<Investigation | null>(null);
   const [loading, setLoading] = useState(false);
   const [engineOnline, setEngineOnline] = useState(false);
+  const activeAccount = useRef<string | null>(null);
+  useEffect(() => {
+    const onAccount = (event: Event) => {
+      const next = (event as CustomEvent<{user: {id: string}} | null>).detail?.user.id || null;
+      if (next !== activeAccount.current) {
+        activeAccount.current = next;
+        setInvestigation(null);
+        setMessage("");
+        setPrompt("");
+        setOutput("");
+        setExpected("");
+        if (!next) setPage("access");
+      }
+    };
+    window.addEventListener("autopsy-account", onAccount);
+    return () => window.removeEventListener("autopsy-account", onAccount);
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -254,21 +292,8 @@ function App() {
     };
   }, []);
 
-  useEffect(() => {
-    const move = (e: PointerEvent) => {
-      document.documentElement.style.setProperty(
-        "--cursor-x", `${e.clientX}px`
-      );
-      document.documentElement.style.setProperty(
-        "--cursor-y", `${e.clientY}px`
-      );
-    };
 
-    window.addEventListener("pointermove", move);
-    return () => window.removeEventListener("pointermove", move);
-  }, []);
-
-  function navigate(target: "home" | "lab" | "repair" | "efficiency" | "interaction" | "validation" | "offline") {
+  function navigate(target: "home" | "lab" | "repair" | "efficiency" | "interaction" | "validation" | "offline" | "access") {
     setPage(target);
     window.scrollTo({ top: 0, behavior: "instant" });
   }
@@ -281,6 +306,7 @@ function App() {
       return;
     }
 
+    const startedFor = activeAccount.current;
     setLoading(true);
     setMessage("");
     setInvestigation(null);
@@ -294,10 +320,12 @@ function App() {
         repeats: Number(runs)
       });
 
+      if (startedFor !== activeAccount.current) return;
       setInvestigation(result);
       setEngineOnline(true);
       setMessage("Live investigation completed successfully.");
     } catch (error) {
+      if (startedFor !== activeAccount.current) return;
       setMessage(
         error instanceof Error
           ? error.message
@@ -310,9 +338,7 @@ function App() {
 
   return (
     <>
-      <ChromaticMotion /><div className="custom-cursor" aria-hidden="true">
-        <Crosshair size={25} strokeWidth={1} />
-      </div>
+      <ChromaticMotion />
 
       
       <WorkspaceNavigation
@@ -564,6 +590,59 @@ function App() {
             </button>
           </section>
         </main>
+      ) : page === "access" ? (
+
+        <main className="access-workspace">
+
+          <div className="access-workspace-top">
+
+            <small>WORKSPACE / 008</small>
+
+            <button onClick={() => navigate("home")}>
+              Back to Index
+            </button>
+
+          </div>
+
+          <div className="access-workspace-hero">
+
+            <small>SECURITY / AUTHENTICATION</small>
+
+            <h1>
+              Authorized<span>.</span><br />
+              Access<span>.</span>
+            </h1>
+
+            <p>
+              Secure access to live research engines,
+              protected experiments and private
+              investigation history.
+            </p>
+
+          </div>
+
+          <AccountPortal authError={authError} />
+
+          <details className="administrator-access">
+            <summary>Administrator access</summary>
+            <ResearchAccess />
+          </details>
+
+          <div className="access-privacy-note">
+
+            <small>PRIVACY PROTOCOL</small>
+
+            <p>
+              Public offline diagnostics remain accessible
+              without researcher authentication.
+              Access keys are never permanently stored
+              in the browser.
+            </p>
+
+          </div>
+
+        </main>
+
       ) : page === "offline" ? (
 
         <OfflineConsole />
@@ -1021,6 +1100,7 @@ function App() {
           </aside>
 
           <div className="lab-main">
+
             <div className="lab-breadcrumb">
               Laboratory <ChevronRight size={14} /> New Investigation
             </div>

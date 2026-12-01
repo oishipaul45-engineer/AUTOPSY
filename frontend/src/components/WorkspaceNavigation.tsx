@@ -1,3 +1,6 @@
+import { accountToken, getAccount, logoutAccount } from "../services/accounts";
+import type { AccountProfile } from "../services/accounts";
+import { LockKeyhole } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import {
   Menu, X, House, FlaskConical,
@@ -13,7 +16,7 @@ type Page =
   | "efficiency"
   | "interaction"
   | "validation"
-  | "offline";
+  | "offline" | "access";
 
 interface Props {
   page: Page;
@@ -143,6 +146,15 @@ const items = [
     icon: WifiOff,
     color: "#cbf640"
   }
+,
+  {
+    id: "access",
+    number: "08",
+    label: "Researcher Access",
+    description: "Secure research authentication",
+    icon: LockKeyhole,
+    color: "#cbf640"
+  }
 ] as const;
 
 export default function WorkspaceNavigation({
@@ -153,6 +165,14 @@ export default function WorkspaceNavigation({
 }: Props) {
 
   const [open, setOpen] = useState(false);
+  const [profile, setProfile] = useState<AccountProfile | null>(null);
+  const [profileOpen, setProfileOpen] = useState(false);
+  useEffect(() => {
+    const update = (event: Event) => setProfile((event as CustomEvent<AccountProfile | null>).detail);
+    window.addEventListener("autopsy-account", update);
+    if (accountToken()) void getAccount().then(setProfile).catch(() => setProfile(null));
+    return () => window.removeEventListener("autopsy-account", update);
+  }, []);
   const [labExpanded, setLabExpanded] = useState(true);
   const trigger = useRef<HTMLButtonElement>(null);
   const drawer = useRef<HTMLDivElement>(null);
@@ -265,6 +285,40 @@ export default function WorkspaceNavigation({
 
           LANGUAGE FORENSICS / V.01
 
+        </div>
+
+        <div className="landing-auth-actions">
+          {profile ? (
+            <div className="account-nav-menu">
+              <button className="landing-signup" aria-expanded={profileOpen} onClick={() => setProfileOpen(!profileOpen)}>{profile.user.name} ?</button>
+              {profileOpen && <div className="account-nav-dropdown">
+                <button onClick={() => { setProfileOpen(false); selectPage("access"); }}>Account dashboard</button>
+                <button onClick={() => { setProfileOpen(false); void logoutAccount().catch(() => window.alert("Signed out locally, but server logout could not be confirmed.")); }}>Sign out</button>
+              </div>}
+            </div>
+          ) : <>
+
+          <button
+            className="landing-signin"
+            onClick={() => {
+              sessionStorage.setItem("autopsy-auth-mode", "login");
+              selectPage("access");
+            }}
+          >
+            Sign in
+          </button>
+
+          <button
+            className="landing-signup"
+            onClick={() => {
+              sessionStorage.setItem("autopsy-auth-mode", "signup");
+              selectPage("access");
+            }}
+          >
+            Sign up
+          </button>
+
+          </>}
         </div>
 
         <button
