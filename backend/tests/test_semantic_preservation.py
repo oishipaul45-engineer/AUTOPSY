@@ -81,3 +81,14 @@ class SemanticPreservationTests(unittest.TestCase):
 
         self.assertEqual(result["risk"], "high")
 
+    def test_removed_number(self):
+
+        result = numerical_consistency(
+            "The system processes 100 requests.",
+            "The system processes requests."
+        )
+
+        self.assertEqual(
+            result["removed_numbers"], ["100"]
+        )
+
