@@ -59,3 +59,7 @@ class AFAV3Tests(unittest.TestCase):
         self.assertTrue(approval.allow_fallback)
         self.assertTrue(approval.allow_contextual)
 
+    def test_reject_string_approval(self):
+        with self.assertRaises(ValidationError):
+            Approval(approved="true")
+
