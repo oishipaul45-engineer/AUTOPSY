@@ -75,3 +75,10 @@ class AFAV3Tests(unittest.TestCase):
         with self.assertRaises(ValidationError):
             Approval(approved=True, budget=100)
 
+    def test_single_request_budget(self):
+        meter, provider, metrics = self.meter(1)
+        meter.generate_content()
+        with self.assertRaises(RuntimeError):
+            meter.generate_content()
+        self.assertEqual(provider.generate_content.call_count, 1)
+
