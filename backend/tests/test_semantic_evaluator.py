@@ -151,3 +151,30 @@ class SemanticEvaluatorTests(unittest.TestCase):
             "material_regression"
         )
 
+    def test_contradictory_verdict(self):
+
+        data = assessment()
+
+        data["issues"] = [{
+            "category": "factual_change",
+            "severity": "material",
+            "explanation": "Changed a fact."
+        }]
+
+        with patch(
+            "app.semantic_evaluator.get_client",
+            return_value=mock_client(data)
+        ):
+
+            result = evaluate_semantics(
+                "Explain AI.",
+                "Original statement.",
+                "Changed statement.",
+                allow_cloud=True
+            )
+
+        self.assertEqual(
+            result["status"],
+            "evaluation_failed"
+        )
+
