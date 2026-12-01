@@ -100,3 +100,22 @@ class AdaptiveRepairTests(unittest.TestCase):
         self.assertEqual(
             result["metrics"]["observed_repair_tokens"], 0
         )
+
+    def test_conflict_stops_execution(self):
+
+        result = run_adaptive(
+            request(
+                "Use exactly 50 words. Use under 20 words.",
+                "Example response."
+            ),
+            allow_cloud=True
+        )
+
+        self.assertEqual(
+            result["status"],
+            "conflicting_constraints"
+        )
+
+        self.assertEqual(
+            result["metrics"]["repair_calls"], 0
+        )
