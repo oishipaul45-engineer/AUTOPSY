@@ -145,3 +145,26 @@ class SemanticGuardTests(unittest.TestCase):
             result["metrics"]["repair_calls"], 0
         )
 
+    def test_already_compliant(self):
+
+        request = RepairRequest(
+            prompt="Use exactly 3 words.",
+            expected_result="Use exactly 3 words.",
+            original_output="AI learns patterns.",
+            evaluate_quality=False
+        )
+
+        result = run_guarded_repair(request)
+
+        self.assertEqual(
+            result["recommendation"]["decision"],
+            "keep_original"
+        )
+
+        self.assertEqual(
+            result["metrics"]["semantic_calls"], 0
+        )
+
+
+if __name__ == "__main__":
+    unittest.main()
