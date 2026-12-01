@@ -36,3 +36,14 @@ class SemanticPreservationTests(unittest.TestCase):
 
         self.assertEqual(result["risk"], "low")
 
+    def test_punctuation_change(self):
+
+        result = assess_preservation(
+            "AI learns patterns.",
+            "AI learns patterns!"
+        )
+
+        self.assertEqual(
+            result["lexical_similarity"], 1.0
+        )
+
