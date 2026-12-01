@@ -136,3 +136,11 @@ class AFAV3Tests(unittest.TestCase):
             meter.generate_content()
         self.assertIsNone(metrics["total_tokens"])
 
+    def test_missing_usage_metadata(self):
+        meter, provider, metrics = self.meter(3)
+        provider.generate_content.return_value = (
+            SimpleNamespace(usage_metadata=None)
+        )
+        meter.generate_content()
+        self.assertIsNone(metrics["total_tokens"])
+
