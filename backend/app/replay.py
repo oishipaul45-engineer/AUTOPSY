@@ -31,7 +31,7 @@ class EvaluationBatch(BaseModel):
     evaluations: list[Evaluation]
 
 
-def get_client():
+def get_client(*, single_attempt=False):
     api_key = os.getenv("GEMINI_API_KEY")
 
     if not api_key:
@@ -40,6 +40,8 @@ def get_client():
             detail="Gemini API key is not configured."
         )
 
+    if single_attempt:
+        return genai.Client(api_key=api_key, http_options={"retry_options": {"attempts": 1}})
     return genai.Client(api_key=api_key)
 
 
