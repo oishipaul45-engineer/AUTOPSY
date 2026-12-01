@@ -65,3 +65,10 @@ class SemanticPreservationTests(unittest.TestCase):
 
         self.assertFalse(result["changed"])
 
+    def test_decimal_normalization(self):
+
+        self.assertEqual(
+            extract_numbers("Value 5.00"),
+            ["5"]
+        )
+
