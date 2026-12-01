@@ -173,3 +173,12 @@ class AFAV3Tests(unittest.TestCase):
             meter.generate_content()
         self.assertEqual(metrics["calls_attempted"], 1)
 
+    def test_zero_budget_blocks_provider(self):
+        meter, provider, metrics = self.meter(0)
+        with self.assertRaises(RuntimeError):
+            meter.generate_content()
+        provider.generate_content.assert_not_called()
+
+
+if __name__ == "__main__":
+    unittest.main()
