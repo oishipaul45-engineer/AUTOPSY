@@ -10,3 +10,345 @@
 @media(prefers-reduced-motion:reduce){.afa-ring,.afa-step{animation:none}}
 
 .afa-download{display:flex;gap:10px;align-items:center;background:transparent;border:1px solid #ffffff42;color:#f4f2e9;padding:12px;margin-top:20px;font:10px monospace;cursor:pointer}.afa-download:hover{border-color:#cbf640;color:#cbf640}
+
+/* AFA V2 adaptive intelligence */
+
+.afa-adaptive-strategy,
+.afa-semantic-panel {
+  margin: 22px 0;
+  padding: 20px;
+  border: 1px solid rgba(160,160,160,.25);
+  border-radius: 5px;
+  background: rgba(140,140,140,.035);
+}
+
+.afa-strategy-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.afa-strategy-heading strong {
+  font-size: 20px;
+  color: #cbf640;
+}
+
+.afa-strategy-options {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.afa-strategy-option {
+  padding: 13px 8px;
+  border: 1px solid rgba(160,160,160,.2);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  opacity: .55;
+}
+
+.afa-strategy-option span {
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.afa-strategy-option small {
+  font-size: 10px;
+  overflow-wrap: anywhere;
+}
+
+.afa-strategy-option.selected {
+  opacity: 1;
+  border-color: #cbf640;
+  background: rgba(203,246,64,.09);
+}
+
+.afa-strategy-option.blocked.selected {
+  border-color: #ff9166;
+  background: rgba(255,145,102,.08);
+}
+
+.afa-semantic-panel {
+  border-color: rgba(189,154,255,.4);
+}
+
+.afa-semantic-panel h3 {
+  margin: 18px 0 10px;
+  font-size: 22px;
+  letter-spacing: -.025em;
+}
+
+.afa-semantic-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 18px 0;
+}
+
+.afa-semantic-metrics > div {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 16px;
+  border: 1px solid rgba(160,160,160,.2);
+}
+
+.afa-semantic-metrics strong {
+  font-size: 21px;
+}
+
+.afa-recommended-output {
+  margin: 20px 0;
+  padding: 16px;
+  background: rgba(203,246,64,.04);
+  border: 1px solid rgba(203,246,64,.25);
+}
+
+.afa-recommended-output pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 15px 0;
+}
+
+@media (max-width: 700px) {
+  .afa-strategy-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .afa-semantic-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .afa-semantic-panel {
+    padding: 14px;
+  }
+}
+
+/* AFA HERO CONTRAST FIX */
+
+.afa-workspace .afa-top {
+  color: #d8e0d2;
+  border-bottom-color: rgba(216,224,210,.15);
+}
+
+.afa-workspace .afa-pulse {
+  background: #cbf640;
+  box-shadow: 0 0 12px rgba(203,246,64,.45);
+}
+
+.afa-workspace .afa-hero h1 {
+  color: #f4f2e9;
+  opacity: 1;
+}
+
+.afa-workspace .afa-hero h1 em {
+  color: #cbf640;
+  opacity: 1;
+}
+
+.afa-workspace .afa-eyebrow {
+  color: #b9e839;
+  opacity: 1;
+}
+
+.afa-workspace .afa-hero p {
+  color: #b8c2b2;
+  opacity: 1;
+}
+
+.afa-workspace .afa-ring {
+  border-color: rgba(203,246,64,.4);
+}
+
+.afa-workspace .afa-ring-inner {
+  border-color: rgba(203,246,64,.15);
+  border-top-color: #cbf640;
+}
+
+.afa-workspace .afa-emblem img {
+  filter: brightness(0) invert(1);
+  opacity: .95;
+}
+
+.afa-workspace .afa-intake {
+  color: #20251e;
+}
+
+.afa-workspace .afa-results {
+  color: #f4f2e9;
+}
+
+/* AFA V3 BOUNDED AUTONOMY */
+
+.afa-v3-approval,
+.afa-contextual-result {
+  margin: 26px 0;
+  padding: 24px;
+  border: 1px solid rgba(203,246,64,.35);
+  background: rgba(203,246,64,.025);
+  color: #f4f2e9;
+}
+
+.afa-v3-approval h3,
+.afa-contextual-result h3 {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: 36px;
+  font-weight: 400;
+  margin: 22px 0 12px;
+  color: #f4f2e9;
+}
+
+.afa-v3-approval p,
+.afa-contextual-result p {
+  font-size: 13px;
+  line-height: 1.75;
+  color: #b8c2b2;
+}
+
+.afa-permission {
+  display: grid;
+  grid-template-columns: 19px minmax(0,1fr) auto;
+  align-items: start;
+  gap: 14px;
+  padding: 18px 0;
+  border-bottom: 1px solid rgba(255,255,255,.1);
+  cursor: pointer;
+}
+
+.afa-permission input {
+  width: 16px;
+  height: 16px;
+  accent-color: #cbf640;
+}
+
+.afa-permission strong {
+  display: block;
+  font-size: 13px;
+  color: #f4f2e9;
+}
+
+.afa-permission small {
+  display: block;
+  color: #aab5a4;
+  margin-top: 7px;
+  line-height: 1.6;
+  font-size: 11px;
+}
+
+.afa-permission > span {
+  color: #cbf640;
+  font: 11px monospace;
+}
+
+.afa-budget-preview {
+  margin: 22px 0;
+  padding: 20px;
+  background: #11150e;
+  border: 1px solid rgba(203,246,64,.25);
+}
+
+.afa-budget-preview small {
+  color: #b8c2b2;
+  font: 10px monospace;
+  letter-spacing: .08em;
+}
+
+.afa-budget-preview strong {
+  display: block;
+  font: 400 66px/1.3 "Instrument Serif", Georgia, serif;
+  color: #cbf640;
+}
+
+.afa-budget-segments {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 5px;
+}
+
+.afa-budget-segments i {
+  height: 5px;
+  background: #353e2f;
+  transition: background .3s ease;
+}
+
+.afa-budget-segments i.active {
+  background: #cbf640;
+  box-shadow: 0 0 12px rgba(203,246,64,.2);
+}
+
+.afa-v3-run {
+  width: 100%;
+  padding: 16px;
+  background: #cbf640;
+  color: #161a10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border: 0;
+  font: 11px monospace;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+.afa-v3-run:hover {
+  background: #e2ff88;
+}
+
+.afa-v3-run:disabled {
+  opacity: .5;
+  cursor: wait;
+}
+
+.afa-attempt-record {
+  border: 1px solid rgba(255,255,255,.12);
+  padding: 15px;
+  margin-top: 10px;
+}
+
+.afa-attempt-record summary {
+  cursor: pointer;
+  font: 11px monospace;
+  color: #cbf640;
+}
+
+.afa-contextual-result {
+  border-color: rgba(189,154,255,.35);
+}
+
+.afa-contextual-metric {
+  margin: 22px 0;
+}
+
+.afa-contextual-metric > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+  color: #f4f2e9;
+  margin-bottom: 9px;
+}
+
+.afa-score-track {
+  height: 5px;
+  background: #353a32;
+  overflow: hidden;
+}
+
+.afa-score-track i {
+  display: block;
+  height: 100%;
+  background: #bd9aff;
+  transition: width .5s ease;
+}
+
+@media(max-width:600px) {
+  .afa-v3-approval,
+  .afa-contextual-result {
+    padding: 15px;
+  }
+}
+
