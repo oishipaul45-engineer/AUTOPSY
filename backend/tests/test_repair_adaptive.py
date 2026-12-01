@@ -191,3 +191,59 @@ class AdaptiveRepairTests(unittest.TestCase):
         self.assertEqual(
             result["metrics"]["repair_calls"], 1
         )
+
+    def test_lite_fallback_to_full(self):
+
+        prompt = "Use exactly 5 words."
+
+        constraints = extract_constraints(prompt, prompt)
+
+        failed = {
+            "output": "AI learns patterns.",
+            "total_tokens": 100,
+            "validation": validate_output(
+                "AI learns patterns.",
+                constraints
+            )
+        }
+
+        success = {
+            "output": "AI learns patterns from data.",
+            "total_tokens": 200,
+            "validation": validate_output(
+                "AI learns patterns from data.",
+                constraints
+            )
+        }
+
+        with patch(
+            "app.repair_adaptive.get_client",
+            return_value=MagicMock()
+        ), patch(
+            "app.repair_adaptive.generate_lite",
+            return_value=failed
+        ), patch(
+            "app.repair_adaptive.generate_repair",
+            return_value=success
+        ):
+
+            result = run_adaptive(
+                request(prompt, "AI learns patterns."),
+                allow_cloud=True
+            )
+
+        self.assertEqual(
+            result["status"], "verified_repair"
+        )
+
+        self.assertEqual(
+            result["selected_strategy"], "full"
+        )
+
+        self.assertEqual(
+            result["metrics"]["repair_calls"], 2
+        )
+
+        self.assertEqual(
+            result["metrics"]["observed_repair_tokens"], 300
+        )
