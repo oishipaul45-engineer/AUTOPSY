@@ -37,3 +37,20 @@ class AdaptiveRepairTests(unittest.TestCase):
             choose_strategy(validation),
             "lite"
         )
+
+    def test_multiple_constraints_use_full(self):
+
+        prompt = (
+            'Explain AI in exactly 5 words. '
+            'Must include "learning".'
+        )
+
+        validation = validate_output(
+            "AI learns patterns.",
+            extract_constraints(prompt, prompt)
+        )
+
+        self.assertEqual(
+            choose_strategy(validation),
+            "full"
+        )
