@@ -25,3 +25,10 @@ class SemanticGuardTests(unittest.TestCase):
             "reject"
         )
 
+    def test_material_regression(self):
+
+        self.assertEqual(
+            self.decision(True, "low", "material_regression"),
+            "reject"
+        )
+
