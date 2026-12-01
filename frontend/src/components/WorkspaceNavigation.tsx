@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import {
   Menu, X, House, FlaskConical,
   ShieldCheck, Activity, GitBranch,
-  ScanLine, ArrowUpRight, ChevronRight, WifiOff
+  ScanLine, ArrowUpRight, ChevronRight, WifiOff, Bot
 } from "lucide-react";
 import "./WorkspaceNavigation.css";
 
@@ -16,7 +16,7 @@ type Page =
   | "efficiency"
   | "interaction"
   | "validation"
-  | "offline" | "access";
+  | "offline" | "access" | "agent";
 
 interface Props {
   page: Page;
@@ -153,6 +153,15 @@ const items = [
     label: "Researcher Access",
     description: "Secure research authentication",
     icon: LockKeyhole,
+    color: "#cbf640"
+  }
+,
+  {
+    id: "agent",
+    number: "09",
+    label: "Autonomous Agent",
+    description: "Investigate evidence, locally first",
+    icon: Bot,
     color: "#cbf640"
   }
 ] as const;
