@@ -107,3 +107,23 @@ class AdvancedRepairRouteTests(unittest.TestCase):
             "cloud_approval_required"
         )
 
+    def test_legacy_report_fields(self):
+
+        report = advanced_repair(
+            request(mode="adaptive")
+        )
+
+        for key in [
+            "id", "status", "model",
+            "original", "selected",
+            "attempts", "conflicts",
+            "quality", "quality_error",
+            "metrics", "failures",
+            "limitations"
+        ]:
+
+            self.assertIn(key, report)
+
+
+if __name__ == "__main__":
+    unittest.main()
