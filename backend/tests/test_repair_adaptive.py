@@ -278,3 +278,50 @@ class AdaptiveRepairTests(unittest.TestCase):
         self.assertFalse(
             result["metrics"]["complete_token_accounting"]
         )
+
+    def test_attempt_budget(self):
+
+        prompt = "Use exactly 5 words."
+
+        failed = {
+            "output": "AI learns patterns.",
+            "total_tokens": 100,
+            "validation": validate_output(
+                "AI learns patterns.",
+                extract_constraints(prompt, prompt)
+            )
+        }
+
+        with patch(
+            "app.repair_adaptive.get_client",
+            return_value=MagicMock()
+        ), patch(
+            "app.repair_adaptive.generate_lite",
+            return_value=failed
+        ), patch(
+            "app.repair_adaptive.generate_repair",
+            return_value=failed
+        ) as full:
+
+            result = run_adaptive(
+                request(
+                    prompt,
+                    "AI learns patterns.",
+                    attempts=1
+                ),
+                allow_cloud=True
+            )
+
+            full.assert_not_called()
+
+        self.assertEqual(
+            result["metrics"]["repair_calls"], 1
+        )
+
+        self.assertEqual(
+            result["status"], "unresolved"
+        )
+
+        self.assertEqual(
+            result["selected"]["id"], "ORIGINAL"
+        )
