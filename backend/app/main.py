@@ -170,3 +170,6 @@ app.include_router(account_router)
 
 from app.github_auth import router as github_router
 app.include_router(github_router)
+
+from app.afa import router as afa_router
+app.include_router(afa_router)
