@@ -56,3 +56,12 @@ class SemanticPreservationTests(unittest.TestCase):
             ["1000", "15%"]
         )
 
+    def test_number_format_normalization(self):
+
+        result = numerical_consistency(
+            "The value is 1,000.",
+            "The value is 1000."
+        )
+
+        self.assertFalse(result["changed"])
+
