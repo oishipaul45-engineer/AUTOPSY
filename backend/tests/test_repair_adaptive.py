@@ -139,3 +139,17 @@ class AdaptiveRepairTests(unittest.TestCase):
             result["status"],
             "cloud_approval_required"
         )
+
+    def test_unsupported_constraints(self):
+
+        result = run_adaptive(
+            request(
+                "Explain intelligence clearly.",
+                "Example response."
+            )
+        )
+
+        self.assertEqual(
+            result["status"],
+            "no_supported_constraints"
+        )
