@@ -52,3 +52,19 @@ class AdvancedRepairRouteTests(unittest.TestCase):
             LOCAL_POST_PATHS
         )
 
+    def test_adaptive_local(self):
+
+        report = advanced_repair(
+            request(mode="adaptive")
+        )
+
+        self.assertEqual(
+            report["status"],
+            "verified_repair"
+        )
+
+        self.assertEqual(
+            report["repair_source"],
+            "local"
+        )
+
