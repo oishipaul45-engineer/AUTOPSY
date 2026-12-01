@@ -1,0 +1,172 @@
+.research-access {
+  padding: 20px;
+  border: 1px solid #cbf64030;
+  background: #11130f;
+  color: #f6f3eb;
+  margin: 20px 0;
+}
+
+.research-access-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  color: #cbf640;
+}
+
+.research-access-header span {
+  margin-left: auto;
+  font: 9px monospace;
+}
+
+.research-access h2 {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: 30px;
+  font-weight: 400;
+  margin: 12px 0;
+}
+
+.research-access p {
+  color: #b8b9b1;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.research-access small {
+  font: 9px/1.6 monospace;
+  color: #a8ac9f;
+}
+
+.research-access input {
+  display: block;
+  width: 100%;
+  max-width: 500px;
+  padding: 12px;
+  margin: 12px 0;
+  color: #f6f3eb;
+  background: #ffffff05;
+  border: 1px solid #ffffff25;
+  font-size: 12px;
+}
+
+.research-access button {
+  padding: 11px 15px;
+  margin: 8px 0 14px;
+  background: #cbf640;
+  color: #14160f;
+  border: 0;
+  font: 10px monospace;
+  cursor: pointer;
+}
+
+.research-access button:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+.research-access .research-access-error {
+  color: #ff947e;
+}
+
+
+/* DEDICATED RESEARCH ACCESS WORKSPACE */
+
+.access-workspace {
+  min-height: 85vh;
+  padding: 35px 6vw 80px;
+  background: #11130f;
+  color: #f6f3eb;
+}
+
+.access-workspace-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #ffffff20;
+}
+
+.access-workspace-top small,
+.access-workspace-hero small,
+.access-privacy-note small {
+  font: 10px monospace;
+  letter-spacing: 1.5px;
+  color: #cbf640;
+}
+
+.access-workspace-top button {
+  background: transparent;
+  border: 1px solid #ffffff25;
+  color: #f6f3eb;
+  padding: 9px 15px;
+  font-size: 11px;
+}
+
+.access-workspace-hero {
+  padding: 40px 0 25px;
+}
+
+.access-workspace-hero h1 {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: clamp(48px,6vw,85px);
+  font-weight: 400;
+  letter-spacing: -.035em;
+  line-height: .95;
+  margin: 20px 0;
+  color: #f6f3eb;
+}
+
+.access-workspace-hero h1 span {
+  color: #cbf640;
+}
+
+.access-workspace-hero p {
+  max-width: 520px;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #a9ada0;
+}
+
+.access-workspace .research-access {
+  max-width: 800px;
+  padding: 25px;
+}
+
+.access-privacy-note {
+  max-width: 800px;
+  border-left: 1px solid #cbf64070;
+  padding: 14px 20px;
+  margin-top: 25px;
+}
+
+.access-privacy-note p {
+  font-size: 12px;
+  color: #a9ada0;
+  line-height: 1.8;
+}
+
+@media(max-width:600px) {
+  .access-workspace {
+    padding: 25px 5vw 60px;
+  }
+}
+
+
+/* ACCESS WORKSPACE - HEADER CLEARANCE */
+
+.access-workspace {
+  padding-top: 100px !important;
+}
+
+.access-workspace-hero {
+  padding: 25px 0 15px;
+}
+
+.access-workspace-hero h1 {
+  font-size: clamp(42px,5vw,66px);
+}
+
+.access-workspace .research-access {
+  max-width: 760px;
+}
+
