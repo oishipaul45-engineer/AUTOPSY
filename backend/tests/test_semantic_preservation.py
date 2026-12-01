@@ -27,3 +27,12 @@ class SemanticPreservationTests(unittest.TestCase):
             100.0
         )
 
+    def test_case_change(self):
+
+        result = assess_preservation(
+            "Artificial Intelligence",
+            "artificial intelligence"
+        )
+
+        self.assertEqual(result["risk"], "low")
+
