@@ -32,3 +32,10 @@ class SemanticGuardTests(unittest.TestCase):
             "reject"
         )
 
+    def test_preserved_response(self):
+
+        self.assertEqual(
+            self.decision(True, "low", "preserved"),
+            "recommend"
+        )
+
