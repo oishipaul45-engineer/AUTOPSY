@@ -46,3 +46,10 @@ class SemanticGuardTests(unittest.TestCase):
             "recommend_with_warning"
         )
 
+    def test_uncertain_verdict(self):
+
+        self.assertEqual(
+            self.decision(True, "low", "uncertain"),
+            "review"
+        )
+
