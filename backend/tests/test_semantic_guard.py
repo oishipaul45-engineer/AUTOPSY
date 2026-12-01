@@ -67,3 +67,10 @@ class SemanticGuardTests(unittest.TestCase):
             "review"
         )
 
+    def test_review_warning_preserved(self):
+
+        self.assertEqual(
+            self.decision(True, "review", "preserved"),
+            "recommend_with_warning"
+        )
+
