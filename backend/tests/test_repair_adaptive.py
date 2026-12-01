@@ -72,3 +72,31 @@ class AdaptiveRepairTests(unittest.TestCase):
         self.assertEqual(
             result["metrics"]["repair_calls"], 0
         )
+
+    def test_local_json_repair(self):
+
+        with patch(
+            "app.repair_adaptive.get_client"
+        ) as client:
+
+            result = run_adaptive(
+                request(
+                    "Return only valid JSON.",
+                    '```json\n{"status":"online"}\n```'
+                )
+            )
+
+            client.assert_not_called()
+
+        self.assertEqual(
+            result["status"],
+            "verified_repair"
+        )
+
+        self.assertEqual(
+            result["selected_strategy"], "local"
+        )
+
+        self.assertEqual(
+            result["metrics"]["observed_repair_tokens"], 0
+        )
