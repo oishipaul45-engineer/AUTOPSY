@@ -121,3 +121,27 @@ class SemanticGuardTests(unittest.TestCase):
             '{"status":"online"}'
         )
 
+    def test_original_preserved_without_approval(self):
+
+        request = RepairRequest(
+            prompt="Use exactly 5 words.",
+            expected_result="Use exactly 5 words.",
+            original_output="AI learns patterns.",
+            evaluate_quality=False
+        )
+
+        result = run_guarded_repair(request)
+
+        self.assertFalse(
+            result["accepted_repair"]
+        )
+
+        self.assertEqual(
+            result["recommended_output"],
+            "AI learns patterns."
+        )
+
+        self.assertEqual(
+            result["metrics"]["repair_calls"], 0
+        )
+
