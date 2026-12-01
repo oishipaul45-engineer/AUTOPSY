@@ -1,3 +1,4 @@
+import { apiFetch } from "./researchAccess";
 import type { Investigation, InvestigationRequest } from './autopsy';
 
 export interface EditRecord {
@@ -30,9 +31,9 @@ export interface HistoryItem {
   best_score: number;
   actual_model: string;
 }
-const API = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8001';
+const API = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8002';
 async function call<T>(path: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(`${API}/api/v2${path}`, { ...init, signal: AbortSignal.timeout(30000) });
+  const res = await apiFetch(`${API}/api/v2${path}`, { ...init, signal: AbortSignal.timeout(30000) });
   if (!res.ok) {
     const e = await res.json().catch(() => null);
     throw new Error(typeof e?.detail === 'string' ? e.detail : `Request failed (${res.status})`);

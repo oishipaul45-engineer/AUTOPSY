@@ -5,6 +5,7 @@ import '@xyflow/react/dist/style.css';
 import { ArrowUpRight, Maximize2, Minimize2, GitBranch, Fingerprint, Copy, Check, Archive, Trash2, RefreshCw, Activity } from 'lucide-react';
 import InvestigationResults from './InvestigationResults';
 import type { Investigation } from '../services/autopsy';
+import { accountToken } from '../services/accounts';
 import { listHistory, loadHistory, removeHistory } from '../services/advanced';
 import type { AdvancedInvestigation, HistoryItem, Progress } from '../services/advanced';
 import './AdvancedResults.css';
@@ -39,7 +40,8 @@ export function HistoryArchive({onOpen, busy, revision}: {onOpen:(r:Investigatio
   useEffect(()=>{if(open) void refresh();},[open,revision]);
   async function openCase(id:string) {
     setWorking(true);setError('');
-    try {onOpen(await loadHistory(id));setOpen(false);}catch(e){setError(e instanceof Error?e.message:'Could not open case.');}finally{setWorking(false);}
+    const token = accountToken();
+    try {const report = await loadHistory(id); if (accountToken() !== token) return; onOpen(report);setOpen(false);}catch(e){setError(e instanceof Error?e.message:'Could not open case.');}finally{setWorking(false);}
   }
   async function erase(id:string) {
     if(!window.confirm('Delete this stored investigation?')) return;

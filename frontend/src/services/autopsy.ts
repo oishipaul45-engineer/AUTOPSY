@@ -1,4 +1,5 @@
-﻿import type { Validation } from "../components/HybridEvidence";
+import { apiFetch } from "./researchAccess";
+import type { Validation } from "../components/HybridEvidence";
 import { runAdvanced } from "./advanced";
 export interface InvestigationRequest {
   prompt: string;
@@ -82,11 +83,11 @@ export interface Investigation {
 
 const API =
   import.meta.env.VITE_API_URL ||
-  "http://127.0.0.1:8001";
+  "http://127.0.0.1:8002";
 
 export async function checkHealth(): Promise<boolean> {
   try {
-    const response = await fetch(`${API}/health`);
+    const response = await apiFetch(`${API}/health`);
     return response.ok;
   } catch {
     return false;
