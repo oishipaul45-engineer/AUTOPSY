@@ -1,3 +1,4 @@
+import { apiFetch } from "../services/researchAccess";
 import EvaluatorAgreement from "./EvaluatorAgreement";
 import type { Agreement } from "./EvaluatorAgreement";
 import ResearchTrialChart from "./ResearchTrialChart";
@@ -10,7 +11,7 @@ import {
 import "./ResearchLab.css";
 
 const API = import.meta.env.VITE_API_URL ||
-  "http://127.0.0.1:8001";
+  "http://127.0.0.1:8002";
 
 interface Trial {
   id: string;
@@ -86,7 +87,7 @@ export default function ResearchLab({
     setReport(null);
 
     try {
-      const res = await fetch(
+      const res = await apiFetch(
         `${API}/api/research/run`,
         {
           method: "POST",

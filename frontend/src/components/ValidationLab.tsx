@@ -1,10 +1,11 @@
+import { apiFetch } from "../services/researchAccess";
 import { useState } from "react";
 import { FlaskConical, Activity, Download } from "lucide-react";
 import AnimatedChart from "./AnimatedChart";
 import "./ValidationLab.css";
 
 const API = import.meta.env.VITE_API_URL ||
-  "http://127.0.0.1:8001";
+  "http://127.0.0.1:8002";
 
 interface Summary {
   planned: number;
@@ -176,7 +177,7 @@ export default function ValidationLab() {
 
     try {
 
-      const response = await fetch(
+      const response = await apiFetch(
         `${API}/api/validation/run`,
         {
           method: "POST",
