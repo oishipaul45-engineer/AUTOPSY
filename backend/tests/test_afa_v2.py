@@ -1,0 +1,68 @@
+import unittest
+
+from unittest.mock import patch
+
+from app.afa import (
+    AFAInput,
+    local_report,
+    semantic_reflection,
+    MAX_CALLS
+)
+
+from app.hybrid import (
+    extract_constraints,
+    validate_output
+)
+
+
+def make_input(prompt, output):
+
+    return AFAInput(
+        prompt=prompt,
+        expected_result=prompt,
+        failed_output=output
+    )
+
+
+def candidate(prompt, output):
+
+    constraints = extract_constraints(
+        prompt,
+        prompt
+    )
+
+    return {
+        "output": output,
+        "validation": validate_output(
+            output,
+            constraints
+        )
+    }
+
+
+class AFAV2Tests(unittest.TestCase):
+
+    def diagnose(self, prompt, output):
+
+        with patch(
+            "app.afa.run_local_prediction",
+            return_value={
+                "status": "unavailable"
+            }
+        ):
+
+            return local_report(
+                make_input(prompt, output)
+            )
+
+    def test_agent_version(self):
+
+        report = self.diagnose(
+            "Return exactly 5 words.",
+            "AI learns patterns."
+        )
+
+        self.assertEqual(
+            report["version"], "AFA-V3"
+        )
+
