@@ -55,3 +55,16 @@ class AFAResourceAccountingTests(unittest.TestCase):
 
         self.assertEqual(metrics["total_tokens"], 600)
 
+    def test_unused_recovery_budget(self):
+
+        meter, _, metrics = self.meter()
+
+        meter.generate_content()
+        meter.generate_content()
+
+        self.assertEqual(
+            metrics["max_external_calls"]
+            - metrics["calls_attempted"],
+            3
+        )
+
