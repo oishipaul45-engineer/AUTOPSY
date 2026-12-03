@@ -68,3 +68,20 @@ class AFAResourceAccountingTests(unittest.TestCase):
             3
         )
 
+    def test_provider_failure_preserves_attempt_count(self):
+
+        meter, provider, metrics = self.meter()
+
+        meter.generate_content()
+        meter.generate_content()
+
+        provider.generate_content.side_effect = (
+            RuntimeError("Recovery provider failure")
+        )
+
+        with self.assertRaises(RuntimeError):
+            meter.generate_content()
+
+        self.assertEqual(metrics["calls_attempted"], 3)
+        self.assertIsNone(metrics["total_tokens"])
+
