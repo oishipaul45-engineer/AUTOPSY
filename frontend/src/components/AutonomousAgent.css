@@ -352,3 +352,125 @@
   }
 }
 
+
+/* AFA V4 SEMANTIC RECOVERY */
+
+.afa-budget-segments {
+  grid-template-columns: repeat(5, minmax(0,1fr));
+}
+
+.afa-strategy-options {
+  grid-template-columns: repeat(5, minmax(0,1fr));
+}
+
+.afa-recovery-permission {
+  border-left: 2px solid #bd9aff;
+  padding-left: 12px;
+}
+
+.afa-recovery-permission.unavailable {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.afa-recovery-permission > span {
+  color: #bd9aff;
+}
+
+.afa-sar-panel {
+  margin: 28px 0;
+  padding: 24px;
+  border: 1px solid rgba(189,154,255,.45);
+  background: rgba(189,154,255,.035);
+  color: #f4f2e9;
+}
+
+.afa-sar-panel .afa-section-title {
+  color: #bd9aff;
+}
+
+.afa-sar-heading {
+  margin: 24px 0;
+}
+
+.afa-sar-heading small,
+.afa-sar-comparison small,
+.afa-sar-decision small {
+  font: 10px monospace;
+  letter-spacing: .09em;
+  color: #bd9aff;
+}
+
+.afa-sar-heading h3 {
+  font: 400 43px/1.05 "Instrument Serif", Georgia, serif;
+  margin: 15px 0;
+  color: #f4f2e9;
+}
+
+.afa-sar-panel p {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #b8c2b2;
+}
+
+.afa-sar-comparison {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 12px;
+}
+
+.afa-sar-comparison > div {
+  border: 1px solid rgba(255,255,255,.15);
+  padding: 15px;
+  min-width: 0;
+}
+
+.afa-sar-comparison > div:first-child {
+  border-top: 2px solid #ff9166;
+}
+
+.afa-sar-comparison > div:last-child {
+  border-top: 2px solid #bd9aff;
+}
+
+.afa-sar-panel pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 12px/1.8 monospace;
+  color: #f4f2e9;
+  background: #10130f;
+  padding: 14px;
+}
+
+.afa-sar-decision {
+  border: 1px solid rgba(189,154,255,.3);
+  padding: 18px;
+  margin-top: 20px;
+}
+
+.afa-sar-decision h3 {
+  font-size: 22px;
+  margin: 14px 0;
+  color: #bd9aff;
+}
+
+@media(max-width:850px) {
+  .afa-strategy-options {
+    grid-template-columns: repeat(3, minmax(0,1fr));
+  }
+}
+
+@media(max-width:600px) {
+  .afa-sar-panel {
+    padding: 15px;
+  }
+
+  .afa-sar-comparison {
+    grid-template-columns: 1fr;
+  }
+
+  .afa-strategy-options {
+    grid-template-columns: repeat(2, minmax(0,1fr));
+  }
+}
+
