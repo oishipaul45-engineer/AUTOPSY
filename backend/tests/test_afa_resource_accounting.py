@@ -85,3 +85,23 @@ class AFAResourceAccountingTests(unittest.TestCase):
         self.assertEqual(metrics["calls_attempted"], 3)
         self.assertIsNone(metrics["total_tokens"])
 
+    def test_partial_usage_metadata_accounting(self):
+
+        meter, provider, metrics = self.meter()
+
+        provider.generate_content.return_value = (
+            SimpleNamespace(
+                usage_metadata=SimpleNamespace(
+                    prompt_token_count=100,
+                    candidates_token_count=20,
+                    total_token_count=None
+                )
+            )
+        )
+
+        meter.generate_content()
+
+        self.assertEqual(metrics["input_tokens"], 100)
+        self.assertEqual(metrics["output_tokens"], 20)
+        self.assertIsNone(metrics["total_tokens"])
+
