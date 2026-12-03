@@ -156,3 +156,25 @@ class AFAExecutionSecurityTests(unittest.TestCase):
         self.assertEqual(response.status_code, 429)
         provider.assert_not_called()
 
+    def test_rejected_approval_preserves_pending_plan(self):
+
+        plan = self.make_plan()
+
+        self.execute(
+            plan,
+            {
+                "approved": True,
+                "allow_recovery": True
+            }
+        )
+
+        response = self.client.get(
+            "/api/afa/plans/" + plan,
+            headers=self.headers(self.alice)
+        )
+
+        self.assertEqual(
+            response.json()["plan_status"],
+            "awaiting_approval"
+        )
+
