@@ -22,3 +22,12 @@ class AFAV4Tests(unittest.TestCase):
 
         self.assertTrue(approval.allow_recovery)
 
+    def test_recovery_requires_strict_boolean(self):
+
+        with self.assertRaises(ValidationError):
+
+            Approval(
+                approved=True,
+                allow_recovery="true"
+            )
+
