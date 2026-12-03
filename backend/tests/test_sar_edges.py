@@ -1,0 +1,42 @@
+import unittest
+from unittest.mock import patch
+
+from test_semantic_recovery import SARTests
+from app.semantic_recovery import run_semantic_recovery
+
+
+class SAREdgeTests(unittest.TestCase):
+
+    setUp = SARTests.setUp
+    record = SARTests.record
+    assessment = SARTests.assessment
+
+    def recover(self, candidate=None, contextual=None, approved=True):
+
+        return run_semantic_recovery(
+            self.client,
+            self.request,
+            candidate if candidate is not None else self.candidate,
+            contextual if contextual is not None else self.contextual,
+            approved=approved
+        )
+
+    def good_candidate(self):
+
+        return self.record(
+            "Solar energy helps reduce our overall dependence on fossil fuels."
+        )
+
+    def test_uncertain_initial_verdict_skips_recovery(self):
+
+        with patch(
+            "app.semantic_recovery.generate_recovery"
+        ) as generation:
+
+            result = self.recover(
+                contextual=self.assessment("uncertain")
+            )
+
+        self.assertEqual(result["status"], "not_eligible")
+        generation.assert_not_called()
+
