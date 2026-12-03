@@ -105,3 +105,19 @@ class AFAResourceAccountingTests(unittest.TestCase):
         self.assertEqual(metrics["output_tokens"], 20)
         self.assertIsNone(metrics["total_tokens"])
 
+    def test_budget_rejection_preserves_known_token_usage(self):
+
+        meter, _, metrics = self.meter(2)
+
+        meter.generate_content()
+        meter.generate_content()
+
+        with self.assertRaises(RuntimeError):
+            meter.generate_content()
+
+        self.assertEqual(metrics["total_tokens"], 240)
+        self.assertEqual(metrics["calls_attempted"], 2)
+
+
+if __name__ == "__main__":
+    unittest.main()
