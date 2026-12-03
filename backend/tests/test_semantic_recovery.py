@@ -110,3 +110,10 @@ class SARTests(unittest.TestCase):
             )
         )
 
+
+    def test_missing_assessment_not_eligible(self):
+
+        self.assertFalse(
+            recovery_eligible(self.candidate, None)
+        )
+
