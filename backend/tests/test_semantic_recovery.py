@@ -127,3 +127,24 @@ class SARTests(unittest.TestCase):
             )
         )
 
+
+    def test_no_approval_no_generation(self):
+
+        with patch(
+            "app.semantic_recovery.generate_recovery"
+        ) as generation:
+
+            result = run_semantic_recovery(
+                self.client,
+                self.request,
+                self.candidate,
+                self.contextual
+            )
+
+        self.assertEqual(
+            result["status"],
+            "approval_required"
+        )
+
+        generation.assert_not_called()
+
