@@ -40,3 +40,16 @@ class SAREdgeTests(unittest.TestCase):
         self.assertEqual(result["status"], "not_eligible")
         generation.assert_not_called()
 
+    def test_minor_drift_does_not_trigger_recovery(self):
+
+        with patch(
+            "app.semantic_recovery.generate_recovery"
+        ) as generation:
+
+            result = self.recover(
+                contextual=self.assessment("minor_drift")
+            )
+
+        self.assertFalse(result["eligible"])
+        generation.assert_not_called()
+
