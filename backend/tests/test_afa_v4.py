@@ -31,3 +31,14 @@ class AFAV4Tests(unittest.TestCase):
                 allow_recovery="true"
             )
 
+    def test_legacy_approval_unchanged(self):
+
+        approval = Approval(approved=True)
+
+        self.assertFalse(approval.allow_fallback)
+        self.assertFalse(approval.allow_contextual)
+        self.assertFalse(approval.allow_recovery)
+
+
+if __name__ == "__main__":
+    unittest.main()
