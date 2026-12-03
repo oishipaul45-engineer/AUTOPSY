@@ -150,3 +150,24 @@ class SAREdgeTests(unittest.TestCase):
         )
         self.assertFalse(result["accepted"])
 
+    def test_high_local_risk_prevents_acceptance(self):
+
+        with patch(
+            "app.semantic_recovery.generate_recovery",
+            return_value=self.good_candidate()
+        ), patch(
+            "app.semantic_recovery.evaluate_semantics",
+            return_value=self.assessment("preserved")
+        ), patch(
+            "app.semantic_recovery.assess_preservation",
+            return_value={"risk": "high"}
+        ):
+
+            result = self.recover()
+
+        self.assertFalse(result["accepted"])
+        self.assertEqual(
+            result["recommendation"]["decision"],
+            "review"
+        )
+
