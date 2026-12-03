@@ -117,3 +117,13 @@ class SARTests(unittest.TestCase):
             recovery_eligible(self.candidate, None)
         )
 
+
+    def test_invalid_candidate_not_eligible(self):
+
+        self.assertFalse(
+            recovery_eligible(
+                self.record("Solar energy."),
+                self.contextual
+            )
+        )
+
