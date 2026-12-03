@@ -46,3 +46,12 @@ class AFAResourceAccountingTests(unittest.TestCase):
         self.assertEqual(provider.generate_content.call_count, 5)
         self.assertEqual(metrics["calls_attempted"], 5)
 
+    def test_five_stage_token_accumulation(self):
+
+        meter, _, metrics = self.meter()
+
+        for _ in range(5):
+            meter.generate_content()
+
+        self.assertEqual(metrics["total_tokens"], 600)
+
