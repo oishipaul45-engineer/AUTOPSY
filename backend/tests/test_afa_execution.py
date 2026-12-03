@@ -168,3 +168,25 @@ class AFAExecutionTests(unittest.TestCase):
             report["plan_status"], "completed"
         )
 
+
+    def test_early_stop_preserves_unused_budget(self):
+
+        report = self.execute([
+
+            "Solar energy helps reduce our overall dependence on fossil fuels.",
+
+            self.assessment("preserved")
+        ])
+
+        self.assertEqual(
+            report["budget"]["calls_attempted"], 2
+        )
+
+        self.assertEqual(
+            report["budget"]["unused_calls"], 3
+        )
+
+        self.assertIsNone(
+            report["semantic_recovery"]
+        )
+
