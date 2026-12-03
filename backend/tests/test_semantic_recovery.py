@@ -185,3 +185,34 @@ class SARTests(unittest.TestCase):
             300
         )
 
+
+    def test_failed_mechanical_recovery_skips_judge(self):
+
+        recovered = self.record("Solar energy.")
+
+        with patch(
+            "app.semantic_recovery.generate_recovery",
+            return_value=recovered
+        ):
+
+            with patch(
+                "app.semantic_recovery.evaluate_semantics"
+            ) as judge:
+
+                result = run_semantic_recovery(
+                    self.client,
+                    self.request,
+                    self.candidate,
+                    self.contextual,
+                    approved=True
+                )
+
+        self.assertEqual(
+            result["status"],
+            "mechanical_failure"
+        )
+
+        self.assertFalse(result["accepted"])
+
+        judge.assert_not_called()
+
