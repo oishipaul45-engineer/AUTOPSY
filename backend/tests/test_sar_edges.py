@@ -66,3 +66,17 @@ class SAREdgeTests(unittest.TestCase):
         self.assertEqual(result["status"], "not_eligible")
         generation.assert_not_called()
 
+    def test_truncated_initial_candidate_is_rejected(self):
+
+        candidate = dict(self.candidate)
+        candidate["finish_reason"] = "MAX_TOKENS"
+
+        with patch(
+            "app.semantic_recovery.generate_recovery"
+        ) as generation:
+
+            result = self.recover(candidate=candidate)
+
+        self.assertFalse(result["eligible"])
+        generation.assert_not_called()
+
