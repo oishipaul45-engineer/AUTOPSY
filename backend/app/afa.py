@@ -27,6 +27,11 @@ from app.semantic_preservation import (
 
 from app.semantic_evaluator import evaluate_semantics
 
+from app.semantic_recovery import (
+    recovery_eligible,
+    run_semantic_recovery
+)
+
 from app.semantic_guard import (
     decide_recommendation
 )
@@ -47,6 +52,7 @@ class Approval(BaseModel):
     approved: StrictBool
     allow_fallback: StrictBool = False
     allow_contextual: StrictBool = False
+    allow_recovery: StrictBool = False
 
 
 def semantic_reflection(
@@ -140,13 +146,13 @@ def local_report(data: AFAInput):
             recommendation = 'Review the local repair for meaning and factual correctness.'
         else:
             status = 'cloud_recommended'
-            recommendation = 'An adaptive repair may address the measured violations within one approved model request.'
+            recommendation = 'An adaptive repair may address the measured violations. Additional fallback, semantic evaluation and recovery require explicit approval.'
     hypotheses = [item['explanation'] for item in structural.get('evidence', []) if item.get('explanation')]
     unresolved = []
     if status in ('cloud_recommended', 'conflicting_constraints'):
         unresolved = [check for check in before['checks'] if check.get('passed') is not True]
     return {
-        'version': 'AFA-V3', 'mode': 'local', 'status': status,
+        'version': 'AFA-V4', 'mode': 'local', 'status': status,
         'inputs': data.model_dump(), 'constraints': constraints, 'conflicts': conflicts,
         'validation_before': before, 'validation_after': after, 'structural_analysis': structural,
         'afpm': afpm, 'uncertainty': uncertainty, 'local_repair': repair,
@@ -311,10 +317,18 @@ def execute_plan(plan_id: str, approval: Approval, request: Request):
     if not approval.approved:
         raise HTTPException(400, 'Explicit approval is required.')
 
+    if approval.allow_recovery and not approval.allow_contextual:
+
+        raise HTTPException(
+            400,
+            'Semantic recovery requires contextual evaluation approval.'
+        )
+
     approved_budget = (
         1
         + int(approval.allow_fallback)
         + int(approval.allow_contextual)
+        + 2 * int(approval.allow_recovery)
     )
     with account_db() as conn:
         init(conn)
@@ -330,6 +344,7 @@ def execute_plan(plan_id: str, approval: Approval, request: Request):
         report['approved_permissions'] = {
             'allow_fallback': approval.allow_fallback,
             'allow_contextual': approval.allow_contextual,
+            'allow_recovery': approval.allow_recovery,
             'max_external_calls': approved_budget
         }
         report['budget'] = {'max_external_calls': approved_budget, 'calls_attempted': None, 'input_tokens': None, 'output_tokens': None, 'total_tokens': None, 'latency_ms': None}
@@ -349,7 +364,9 @@ def execute_plan(plan_id: str, approval: Approval, request: Request):
         'total_tokens': 0,
         'latency_ms': 0,
         'repair_calls': 0,
-        'semantic_calls': 0
+        'semantic_calls': 0,
+        'recovery_calls': 0,
+        'reassessment_calls': 0
     }
     client = None
     started = perf_counter()
@@ -450,7 +467,58 @@ def execute_plan(plan_id: str, approval: Approval, request: Request):
                 metrics['calls_attempted'] - before_calls
             )
 
-        report['version'] = 'AFA-V3'
+        recovery = None
+
+        initial_candidate = candidate
+
+        initial_contextual = contextual
+
+        if (
+            approval.allow_recovery
+            and recovery_eligible(candidate, contextual)
+            and approved_budget - metrics['calls_attempted'] >= 2
+        ):
+
+            before_recovery = metrics['calls_attempted']
+
+            recovery = run_semantic_recovery(
+                Proxy(),
+                repair_request,
+                candidate,
+                contextual,
+                approved=True
+            )
+
+            used = (
+                metrics['calls_attempted']
+                - before_recovery
+            )
+
+            metrics['recovery_calls'] = min(used, 1)
+
+            metrics['reassessment_calls'] = max(
+                0, used - 1
+            )
+
+            if recovery['accepted']:
+
+                candidate = recovery['recovered_candidate']
+
+                contextual = recovery['contextual_assessment']
+
+                strategy = 'semantic_recovery'
+
+        report['semantic_recovery'] = recovery
+
+        report['pre_recovery_evidence'] = (
+            {
+                'candidate': initial_candidate,
+                'contextual_assessment': initial_contextual
+            }
+            if recovery is not None else None
+        )
+
+        report['version'] = 'AFA-V4'
         report['adaptive_strategy'] = strategy
 
         report['semantic_reflection'] = (
@@ -486,6 +554,17 @@ def execute_plan(plan_id: str, approval: Approval, request: Request):
             ]['reason']
         })
 
+        if recovery is not None:
+
+            report['plan'].append({
+                'stage': 'Semantic-aware recovery',
+                'status': (
+                    'completed' if recovery['accepted']
+                    else 'unresolved'
+                ),
+                'detail': recovery['status']
+            })
+
         report['recommendation'] = (
             report['semantic_reflection'][
                 'recommendation'
@@ -514,6 +593,25 @@ def execute_plan(plan_id: str, approval: Approval, request: Request):
     metrics['complete_token_accounting'] = (
         metrics['total_tokens'] is not None
     )
+    # Final execution metadata
+    report['mode'] = (
+        'cloud' if metrics['calls_attempted'] > 0
+        else 'local'
+    )
+
+    report['execution_summary'] = {
+        'approved_requests': approved_budget,
+        'attempted_requests': metrics['calls_attempted'],
+        'unused_requests': metrics['unused_calls'],
+        'repair_calls': metrics['repair_calls'],
+        'semantic_calls': metrics['semantic_calls'],
+        'recovery_calls': metrics['recovery_calls'],
+        'reassessment_calls': metrics['reassessment_calls'],
+        'semantic_recovery_triggered': (
+            report.get('semantic_recovery') is not None
+        )
+    }
+
     report['budget'] = metrics
     report['plan_status'] = status
     with account_db() as conn:
