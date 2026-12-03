@@ -244,3 +244,33 @@ class SARTests(unittest.TestCase):
             self.request.original_output
         )
 
+
+    def test_provider_failure_is_reported(self):
+
+        with patch(
+            "app.semantic_recovery.generate_recovery",
+            side_effect=RuntimeError("Provider failure")
+        ):
+
+            result = run_semantic_recovery(
+                self.client,
+                self.request,
+                self.candidate,
+                self.contextual,
+                approved=True
+            )
+
+        self.assertEqual(
+            result["status"],
+            "recovery_failed"
+        )
+
+        self.assertIsNone(
+            result["metrics"]["observed_tokens"]
+        )
+
+        self.assertFalse(result["accepted"])
+
+
+if __name__ == "__main__":
+    unittest.main()
