@@ -65,3 +65,18 @@ class AFAExecutionSecurityTests(unittest.TestCase):
         self.assertEqual(response.status_code, 400)
         provider.assert_not_called()
 
+    def test_cross_account_recovery_execution_blocked(self):
+
+        plan = self.make_plan()
+
+        with patch("app.afa.get_client") as provider:
+
+            response = self.execute(
+                plan,
+                self.permissions(),
+                token=self.bob
+            )
+
+        self.assertEqual(response.status_code, 404)
+        provider.assert_not_called()
+
