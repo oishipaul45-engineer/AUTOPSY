@@ -17,8 +17,7 @@ import type { Investigation } from "../services/autopsy";
 import "@xyflow/react/dist/style.css";
 import "./PromptGenome.css";
 
-const API = import.meta.env.VITE_API_URL ||
-  "http://127.0.0.1:8002";
+const API = (import.meta.env.VITE_API_URL ?? (import.meta.env.DEV ? "http://127.0.0.1:8002" : ""));
 
 interface Instruction {
   id: string;

@@ -31,7 +31,7 @@ export interface HistoryItem {
   best_score: number;
   actual_model: string;
 }
-const API = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8002';
+const API = (import.meta.env.VITE_API_URL ?? (import.meta.env.DEV ? "http://127.0.0.1:8002" : ""));
 async function call<T>(path: string, init?: RequestInit): Promise<T> {
   const res = await apiFetch(`${API}/api/v2${path}`, { ...init, signal: AbortSignal.timeout(30000) });
   if (!res.ok) {

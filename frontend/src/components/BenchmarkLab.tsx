@@ -5,8 +5,7 @@ import EvaluatorAgreement from "./EvaluatorAgreement";
 import type { Agreement } from "./EvaluatorAgreement";
 import "./BenchmarkLab.css";
 
-const API = import.meta.env.VITE_API_URL ||
-  "http://127.0.0.1:8002";
+const API = (import.meta.env.VITE_API_URL ?? (import.meta.env.DEV ? "http://127.0.0.1:8002" : ""));
 
 const COLORS: Record<string, string> = {
   BASELINE: "#aaaaaa",

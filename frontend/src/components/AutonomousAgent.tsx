@@ -3,7 +3,7 @@ import { Activity, ArrowRight, Check, CircleAlert, LockKeyhole, ScanLine, Shield
 import { apiFetch } from "../services/researchAccess";
 import "./AutonomousAgent.css";
 
-const API = import.meta.env.VITE_API_URL || "http://127.0.0.1:8002";
+const API = (import.meta.env.VITE_API_URL ?? (import.meta.env.DEV ? "http://127.0.0.1:8002" : ""));
 type Input = { prompt: string; failed_output: string; expected_result: string };
 type Check = {instruction: string; actual: string | number | null; passed: boolean | null; applicable: boolean};
 type Stage = {stage: string; status: string; detail: string};
