@@ -216,3 +216,31 @@ class SARTests(unittest.TestCase):
 
         judge.assert_not_called()
 
+
+    def test_repeated_regression_rejected(self):
+
+        with patch(
+            "app.semantic_recovery.generate_recovery",
+            return_value=self.candidate
+        ):
+
+            with patch(
+                "app.semantic_recovery.evaluate_semantics",
+                return_value=self.contextual
+            ):
+
+                result = run_semantic_recovery(
+                    self.client,
+                    self.request,
+                    self.candidate,
+                    self.contextual,
+                    approved=True
+                )
+
+        self.assertFalse(result["accepted"])
+
+        self.assertEqual(
+            result["recommended_output"],
+            self.request.original_output
+        )
+
