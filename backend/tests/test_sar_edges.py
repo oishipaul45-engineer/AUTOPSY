@@ -171,3 +171,27 @@ class SAREdgeTests(unittest.TestCase):
             "review"
         )
 
+    def test_conflicting_requirements_prevent_generation(self):
+
+        self.request = self.request.model_copy(
+            update={
+                "prompt": "Return exactly 10 words.",
+                "expected_result": "Return exactly 5 words."
+            }
+        )
+
+        with patch(
+            "app.semantic_recovery.generate_recovery"
+        ) as generation:
+
+            result = self.recover()
+
+        self.assertEqual(
+            result["status"],
+            "conflicting_constraints"
+        )
+        generation.assert_not_called()
+
+
+if __name__ == "__main__":
+    unittest.main()
