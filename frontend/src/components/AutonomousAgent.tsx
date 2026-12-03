@@ -54,6 +54,47 @@ type Report = {
 
   version?: string;
 
+  semantic_recovery?: {
+
+    engine: string;
+
+    status: string;
+
+    eligible: boolean;
+
+    accepted: boolean;
+
+    previous_candidate: string;
+
+    recommended_output: string;
+
+    recovered_candidate?: {
+
+      output: string;
+
+      validation: {
+        compliance_score: number | null;
+        passed_checks: number;
+        total_checks: number;
+      };
+
+    } | null;
+
+    recommendation: {
+      decision: string;
+      reason: string;
+    };
+
+    metrics: {
+      recovery_calls: number;
+      semantic_calls: number;
+      observed_tokens: number | null;
+      complete_token_accounting: boolean;
+      elapsed_seconds: number;
+    };
+
+  } | null;
+
   adaptive_attempts?: {
     attempt: number;
     strategy: string;
@@ -100,8 +141,13 @@ export default function AutonomousAgent() {
 
   const [allowContextual, setAllowContextual] = useState(false);
 
+  const [allowRecovery, setAllowRecovery] = useState(false);
+
   const approvedBudget =
-    1 + Number(allowFallback) + Number(allowContextual);
+    1
+    + Number(allowFallback)
+    + Number(allowContextual)
+    + 2 * Number(allowContextual && allowRecovery);
   useEffect(() => {
     const clear = (event: Event) => {
       if (!(event as CustomEvent).detail) { setReport(null); setInput(initial); }
@@ -114,6 +160,7 @@ export default function AutonomousAgent() {
     setReport(null); setError("");
     setAllowFallback(false);
     setAllowContextual(false);
+    setAllowRecovery(false);
   }
   async function investigate(event: React.FormEvent) {
     event.preventDefault(); setBusy("local"); setError(""); setReport(null);
@@ -133,7 +180,8 @@ export default function AutonomousAgent() {
     try { setReport(await call<Report>(`/api/afa/plans/${encodeURIComponent(report.plan_id)}/execute`, {
       approved: true,
       allow_fallback: allowFallback,
-      allow_contextual: allowContextual
+      allow_contextual: allowContextual,
+      allow_recovery: allowContextual && allowRecovery
     })); }
     catch (reason) { setError(reason instanceof Error ? reason.message : "Cloud experiment failed."); }
     finally { setBusy(null); }
@@ -147,7 +195,7 @@ export default function AutonomousAgent() {
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
   return <main className="afa-workspace">
-    <div className="afa-top"><span><span className="afa-pulse" /> AUTOPSY / AUTONOMOUS FORENSIC AGENT</span><span>V3.0 / BOUNDED AUTONOMY</span></div>
+    <div className="afa-top"><span><span className="afa-pulse" /> AUTOPSY / AUTONOMOUS FORENSIC AGENT</span><span>V4.0 / SEMANTIC RECOVERY</span></div>
     <header className="afa-hero"><div><div className="afa-eyebrow"><ScanLine size={14} /> A MORE DELIBERATE INVESTIGATION</div><h1>Follow the<br /><em>evidence.</em></h1><p>One investigation, from deterministic diagnosis to adaptive repair and semantic reflection. Every external experiment waits for your approval.</p></div><div className="afa-emblem" aria-hidden="true"><div className="afa-ring" /><div className="afa-ring afa-ring-inner" /><img src="/autopsy-monogram.svg" alt="" /></div></header>
     <div className="afa-layout"><section className="afa-intake"><div className="afa-section-title"><span>01 / THE SPECIMEN</span><ScanLine size={16} /></div><h2>Begin locally.</h2><p>Your first investigation runs on this server without external model calls.</p>
       <form onSubmit={event => void investigate(event)}>
@@ -178,7 +226,7 @@ export default function AutonomousAgent() {
 
             <div className="afa-strategy-options">
 
-              {["local", "lite", "full", "blocked"].map(
+              {["local", "lite", "full", "blocked", "semantic_recovery"].map(
                 strategy => (
 
                   <div
@@ -195,7 +243,7 @@ export default function AutonomousAgent() {
                   >
 
                     <span>
-                      {strategy.toUpperCase()}
+                      {strategy === "semantic_recovery" ? "SAR" : strategy.toUpperCase()}
                     </span>
 
                     <small>
@@ -205,7 +253,7 @@ export default function AutonomousAgent() {
                           ? "Targeted"
                           : strategy === "full"
                             ? "Comprehensive"
-                            : "Contradiction"}
+                            : strategy === "semantic_recovery" ? "Meaning recovery" : "Contradiction"}
                     </small>
 
                   </div>
@@ -217,7 +265,7 @@ export default function AutonomousAgent() {
 
             <p>
               Strategy selection is rule-based.
-              This agent permits up to three explicitly approved
+              This agent permits up to five explicitly approved
               external model requests per plan.
             </p>
 
@@ -437,7 +485,12 @@ export default function AutonomousAgent() {
                 checked={allowContextual}
                 disabled={!!busy}
                 onChange={e =>
-                  setAllowContextual(e.target.checked)
+                  {
+                    setAllowContextual(e.target.checked);
+                    if (!e.target.checked) {
+                      setAllowRecovery(false);
+                    }
+                  }
                 }
               />
 
@@ -456,6 +509,43 @@ export default function AutonomousAgent() {
 
             </label>
 
+            <label className={
+              `afa-permission afa-recovery-permission ${
+                !allowContextual ? "unavailable" : ""
+              }`
+            }>
+
+              <input
+                type="checkbox"
+                checked={allowContextual && allowRecovery}
+                disabled={!!busy || !allowContextual}
+                onChange={e =>
+                  setAllowRecovery(e.target.checked)
+                }
+              />
+
+              <div>
+
+                <strong>Semantic-aware recovery</strong>
+
+                <small>
+                  If material semantic regression is reported,
+                  permit one targeted recovery and one
+                  subsequent semantic reassessment.
+                </small>
+
+                {!allowContextual && (
+                  <small>
+                    Requires contextual evaluation approval.
+                  </small>
+                )}
+
+              </div>
+
+              <span>+02</span>
+
+            </label>
+
             <div className="afa-budget-preview">
 
               <small>MAXIMUM APPROVED MODEL REQUESTS</small>
@@ -464,7 +554,7 @@ export default function AutonomousAgent() {
 
               <div className="afa-budget-segments">
 
-                {[0, 1, 2].map(index => (
+                {[0, 1, 2, 3, 4].map(index => (
 
                   <i
                     key={index}
@@ -656,6 +746,145 @@ export default function AutonomousAgent() {
             </p>
 
           </div>
+
+        )}
+
+        {report.semantic_recovery && (
+
+          <section className="afa-sar-panel">
+
+            <div className="afa-section-title">
+
+              <span>SEMANTIC-AWARE RECOVERY / SAR</span>
+
+              <ShieldCheck size={19} />
+
+            </div>
+
+            <div className="afa-sar-heading">
+
+              <small>CONDITIONAL RECOVERY OUTCOME</small>
+
+              <h3>
+                {report.semantic_recovery.accepted
+                  ? "Meaning recovered."
+                  : "Recovery unresolved."}
+              </h3>
+
+              <p>
+                {readable(report.semantic_recovery.status)}
+              </p>
+
+            </div>
+
+            <div className="afa-sar-comparison">
+
+              <div>
+
+                <small>PREVIOUS CANDIDATE</small>
+
+                <pre>
+                  {report.semantic_recovery.previous_candidate}
+                </pre>
+
+              </div>
+
+              <div>
+
+                <small>RECOVERED CANDIDATE</small>
+
+                <pre>
+                  {report.semantic_recovery.recovered_candidate
+                    ?.output ?? "No recovered candidate available."}
+                </pre>
+
+              </div>
+
+            </div>
+
+            <div className="afa-semantic-metrics">
+
+              <div>
+
+                <small>RECOVERY STAGE CALLS</small>
+
+                <strong>
+                  {report.semantic_recovery.metrics.recovery_calls}
+                </strong>
+
+              </div>
+
+              <div>
+
+                <small>REASSESSMENT STAGE CALLS</small>
+
+                <strong>
+                  {report.semantic_recovery.metrics.semantic_calls}
+                </strong>
+
+              </div>
+
+              <div>
+
+                <small>OBSERVED TOKENS</small>
+
+                <strong>
+                  {report.semantic_recovery.metrics.observed_tokens
+                    ?? "Unavailable"}
+                </strong>
+
+              </div>
+
+              <div>
+
+                <small>MECHANICAL COMPLIANCE</small>
+
+                <strong>
+                  {report.semantic_recovery.recovered_candidate
+                    ?.validation.compliance_score ?? "Unavailable"}
+                </strong>
+
+              </div>
+
+            </div>
+
+            <div className="afa-sar-decision">
+
+              <small>FINAL GUARD DECISION</small>
+
+              <h3>
+                {readable(
+                  report.semantic_recovery.recommendation.decision
+                ).toUpperCase()}
+              </h3>
+
+              <p>
+                {report.semantic_recovery.recommendation.reason}
+              </p>
+
+              <small>RECOMMENDED OUTPUT</small>
+
+              <pre>
+                {report.semantic_recovery.recommended_output}
+              </pre>
+
+              {!report.semantic_recovery.accepted && (
+
+                <p>
+                  Original response retained.
+                  It may still violate the original constraints.
+                </p>
+
+              )}
+
+            </div>
+
+            <p>
+              Semantic reassessment is model-assisted,
+              not independent factual verification.
+            </p>
+
+          </section>
 
         )}
 
