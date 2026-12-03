@@ -190,3 +190,29 @@ class AFAExecutionTests(unittest.TestCase):
             report["semantic_recovery"]
         )
 
+
+    def test_recovery_requires_permission(self):
+
+        report = self.execute(
+
+            [
+                "Solar energy completely eliminates all dependence on fossil fuels worldwide.",
+
+                self.assessment("material_regression")
+            ],
+
+            recovery=False
+        )
+
+        self.assertEqual(
+            report["budget"]["calls_attempted"], 2
+        )
+
+        self.assertIsNone(
+            report["semantic_recovery"]
+        )
+
+        self.assertFalse(
+            report["semantic_reflection"]["accepted_repair"]
+        )
+
