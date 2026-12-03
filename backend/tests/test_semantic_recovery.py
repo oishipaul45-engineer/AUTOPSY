@@ -100,3 +100,13 @@ class SARTests(unittest.TestCase):
             )
         )
 
+
+    def test_preserved_candidate_not_eligible(self):
+
+        self.assertFalse(
+            recovery_eligible(
+                self.candidate,
+                self.assessment("preserved")
+            )
+        )
+
