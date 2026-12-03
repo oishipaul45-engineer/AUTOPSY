@@ -124,3 +124,29 @@ class SAREdgeTests(unittest.TestCase):
             self.request.original_output
         )
 
+    def test_failed_reassessment_retains_original(self):
+
+        failed = {
+            "status": "evaluation_failed",
+            "metrics": {
+                "external_calls": 1,
+                "observed_tokens": None
+            }
+        }
+
+        with patch(
+            "app.semantic_recovery.generate_recovery",
+            return_value=self.good_candidate()
+        ), patch(
+            "app.semantic_recovery.evaluate_semantics",
+            return_value=failed
+        ):
+
+            result = self.recover()
+
+        self.assertEqual(
+            result["status"],
+            "semantic_evaluation_failed"
+        )
+        self.assertFalse(result["accepted"])
+
