@@ -139,3 +139,20 @@ class AFAExecutionSecurityTests(unittest.TestCase):
             0
         )
 
+    def test_extended_plan_respects_exhausted_quota(self):
+
+        plan = self.make_plan()
+
+        with patch(
+            "app.afa.consume_experiment",
+            return_value=False
+        ), patch("app.afa.get_client") as provider:
+
+            response = self.execute(
+                plan,
+                self.permissions()
+            )
+
+        self.assertEqual(response.status_code, 429)
+        provider.assert_not_called()
+
