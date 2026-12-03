@@ -1,0 +1,268 @@
+{
+  "dataset_source": "synthetic construction labels, not human-verified or empirical LLM outcomes",
+  "model_selected": "xgboost",
+  "split_sizes": {
+    "train": 4000,
+    "validation": 1000,
+    "test": 1000
+  },
+  "split_families": {
+    "train": [
+      "analysis",
+      "creative",
+      "editorial",
+      "lesson",
+      "planning",
+      "research",
+      "software",
+      "support"
+    ],
+    "validation": [
+      "operations",
+      "product"
+    ],
+    "test": [
+      "communication_holdout",
+      "explanation_holdout"
+    ]
+  },
+  "model_comparison": {
+    "logistic_regression": {
+      "validation": {
+        "macro_f1": 0.8382123149677919,
+        "micro_f1": 0.8512428298279159,
+        "macro_precision": 0.9131610922286258,
+        "macro_recall": 0.7969839831962453,
+        "exact_match_accuracy": 0.743,
+        "hamming_loss": 0.06483333333333334,
+        "per_label": {
+          "conflicting_instructions": {
+            "precision": 0.7512437810945274,
+            "recall": 0.6508620689655172,
+            "f1-score": 0.6974595842956121,
+            "support": 232.0
+          },
+          "ambiguous_requirements": {
+            "precision": 0.7277227722772277,
+            "recall": 0.6621621621621622,
+            "f1-score": 0.6933962264150944,
+            "support": 222.0
+          },
+          "missing_context": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 250.0
+          },
+          "unspecified_output_format": {
+            "precision": 1.0,
+            "recall": 0.46887966804979253,
+            "f1-score": 0.6384180790960452,
+            "support": 241.0
+          },
+          "redundant_instructions": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 220.0
+          },
+          "constraint_overload": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 232.0
+          },
+          "micro avg": {
+            "precision": 0.9137931034482759,
+            "recall": 0.7967072297780959,
+            "f1-score": 0.8512428298279159,
+            "support": 1397.0
+          },
+          "macro avg": {
+            "precision": 0.9131610922286258,
+            "recall": 0.7969839831962453,
+            "f1-score": 0.8382123149677919,
+            "support": 1397.0
+          },
+          "weighted avg": {
+            "precision": 0.9154209109946134,
+            "recall": 0.7967072297780959,
+            "f1-score": 0.8386566520278309,
+            "support": 1397.0
+          },
+          "samples avg": {
+            "precision": 0.61325,
+            "recall": 0.57425,
+            "f1-score": 0.5881071428571429,
+            "support": 1397.0
+          }
+        }
+      },
+      "train_seconds": 1.52,
+      "thresholds": [
+        0.7999999999999998,
+        0.3,
+        0.7999999999999998,
+        0.49999999999999994,
+        0.49999999999999994,
+        0.49999999999999994
+      ]
+    },
+    "xgboost": {
+      "validation": {
+        "macro_f1": 0.848263405142157,
+        "micro_f1": 0.8701981399110392,
+        "macro_precision": 1.0,
+        "macro_recall": 0.7692062054184676,
+        "exact_match_accuracy": 0.737,
+        "hamming_loss": 0.0535,
+        "per_label": {
+          "conflicting_instructions": {
+            "precision": 1.0,
+            "recall": 0.6508620689655172,
+            "f1-score": 0.7885117493472585,
+            "support": 232.0
+          },
+          "ambiguous_requirements": {
+            "precision": 1.0,
+            "recall": 0.4954954954954955,
+            "f1-score": 0.6626506024096386,
+            "support": 222.0
+          },
+          "missing_context": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 250.0
+          },
+          "unspecified_output_format": {
+            "precision": 1.0,
+            "recall": 0.46887966804979253,
+            "f1-score": 0.6384180790960452,
+            "support": 241.0
+          },
+          "redundant_instructions": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 220.0
+          },
+          "constraint_overload": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 232.0
+          },
+          "micro avg": {
+            "precision": 1.0,
+            "recall": 0.7702219040801718,
+            "f1-score": 0.8701981399110392,
+            "support": 1397.0
+          },
+          "macro avg": {
+            "precision": 1.0,
+            "recall": 0.7692062054184676,
+            "f1-score": 0.848263405142157,
+            "support": 1397.0
+          },
+          "weighted avg": {
+            "precision": 1.0,
+            "recall": 0.7702219040801718,
+            "f1-score": 0.8488918515716897,
+            "support": 1397.0
+          },
+          "samples avg": {
+            "precision": 0.637,
+            "recall": 0.561,
+            "f1-score": 0.5859904761904762,
+            "support": 1397.0
+          }
+        }
+      },
+      "train_seconds": 31.53,
+      "thresholds": [
+        0.49999999999999994,
+        0.49999999999999994,
+        0.49999999999999994,
+        0.49999999999999994,
+        0.49999999999999994,
+        0.44999999999999996
+      ]
+    }
+  },
+  "heldout_synthetic_test": {
+    "macro_f1": 0.8838017488023628,
+    "micro_f1": 0.9042954031650339,
+    "macro_precision": 0.9993055555555556,
+    "macro_recall": 0.8282341296321011,
+    "exact_match_accuracy": 0.747,
+    "hamming_loss": 0.042333333333333334,
+    "per_label": {
+      "conflicting_instructions": {
+        "precision": 1.0,
+        "recall": 0.5127118644067796,
+        "f1-score": 0.6778711484593838,
+        "support": 236.0
+      },
+      "ambiguous_requirements": {
+        "precision": 1.0,
+        "recall": 0.4566929133858268,
+        "f1-score": 0.6270270270270271,
+        "support": 254.0
+      },
+      "missing_context": {
+        "precision": 0.9958333333333333,
+        "recall": 1.0,
+        "f1-score": 0.9979123173277662,
+        "support": 239.0
+      },
+      "unspecified_output_format": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 259.0
+      },
+      "redundant_instructions": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 223.0
+      },
+      "constraint_overload": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 242.0
+      },
+      "micro avg": {
+        "precision": 0.9991673605328892,
+        "recall": 0.8258774948382657,
+        "f1-score": 0.9042954031650339,
+        "support": 1453.0
+      },
+      "macro avg": {
+        "precision": 0.9993055555555556,
+        "recall": 0.8282341296321011,
+        "f1-score": 0.8838017488023628,
+        "support": 1453.0
+      },
+      "weighted avg": {
+        "precision": 0.9993146363844918,
+        "recall": 0.8258774948382657,
+        "f1-score": 0.8821359254938854,
+        "support": 1453.0
+      },
+      "samples avg": {
+        "precision": 0.69475,
+        "recall": 0.6153333333333333,
+        "f1-score": 0.6444833333333333,
+        "support": 1453.0
+      }
+    }
+  },
+  "limitations": [
+    "Disjoint template families still share synthetic label definitions.",
+    "Scores are not calibrated probabilities of LLM failure.",
+    "Human-labelled and outcome-linked evaluation is required before real-world accuracy claims."
+  ]
+}
