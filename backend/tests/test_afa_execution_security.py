@@ -94,3 +94,17 @@ class AFAExecutionSecurityTests(unittest.TestCase):
         self.assertEqual(response.status_code, 401)
         provider.assert_not_called()
 
+    def test_arbitrary_budget_rejected(self):
+
+        plan = self.make_plan()
+
+        payload = self.permissions()
+        payload["max_external_calls"] = 1000
+
+        with patch("app.afa.get_client") as provider:
+
+            response = self.execute(plan, payload)
+
+        self.assertEqual(response.status_code, 422)
+        provider.assert_not_called()
+
