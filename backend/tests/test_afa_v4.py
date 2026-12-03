@@ -12,3 +12,13 @@ class AFAV4Tests(unittest.TestCase):
 
         self.assertFalse(approval.allow_recovery)
 
+    def test_explicit_recovery_permission(self):
+
+        approval = Approval(
+            approved=True,
+            allow_contextual=True,
+            allow_recovery=True
+        )
+
+        self.assertTrue(approval.allow_recovery)
+
