@@ -89,3 +89,20 @@ class SAREdgeTests(unittest.TestCase):
             self.request.original_output
         )
 
+    def test_missing_client_never_generates(self):
+
+        with patch(
+            "app.semantic_recovery.generate_recovery"
+        ) as generation:
+
+            result = run_semantic_recovery(
+                None,
+                self.request,
+                self.candidate,
+                self.contextual,
+                approved=True
+            )
+
+        self.assertEqual(result["status"], "provider_unavailable")
+        generation.assert_not_called()
+
