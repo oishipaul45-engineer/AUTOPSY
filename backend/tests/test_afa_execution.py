@@ -238,3 +238,36 @@ class AFAExecutionTests(unittest.TestCase):
             report["semantic_recovery"]
         )
 
+
+    def test_single_request_legacy_mode(self):
+
+        report = self.execute(
+
+            [
+                "Solar energy helps reduce our overall dependence on fossil fuels."
+            ],
+
+            fallback=False,
+
+            contextual=False,
+
+            recovery=False
+        )
+
+        self.assertEqual(
+            report["budget"]["calls_attempted"], 1
+        )
+
+        self.assertEqual(
+            report["budget"]["max_external_calls"], 1
+        )
+
+        self.assertFalse(
+            report["semantic_reflection"]["accepted_repair"]
+        )
+
+
+if __name__ == "__main__":
+
+    unittest.main()
+
