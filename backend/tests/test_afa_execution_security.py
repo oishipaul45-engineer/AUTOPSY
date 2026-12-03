@@ -1,0 +1,53 @@
+import unittest
+
+from unittest.mock import patch
+
+import test_afa as fixtures
+
+from app.account_quota import usage_status
+
+
+class AFAExecutionSecurityTests(unittest.TestCase):
+
+    setUp = fixtures.AFATests.setUp
+    tearDown = fixtures.AFATests.tearDown
+    headers = fixtures.AFATests.headers
+    make_plan = fixtures.AFATests.make_plan
+
+    def execute(self, plan, payload, token=None):
+
+        return self.client.post(
+            "/api/afa/plans/" + plan + "/execute",
+            json=payload,
+            headers=self.headers(
+                token if token is not None else self.alice
+            )
+        )
+
+    def permissions(self):
+
+        return {
+            "approved": True,
+            "allow_fallback": True,
+            "allow_contextual": True,
+            "allow_recovery": True
+        }
+
+    def test_recovery_without_contextual_approval_rejected(self):
+
+        plan = self.make_plan()
+
+        with patch("app.afa.get_client") as provider:
+
+            response = self.execute(
+                plan,
+                {
+                    "approved": True,
+                    "allow_contextual": False,
+                    "allow_recovery": True
+                }
+            )
+
+        self.assertEqual(response.status_code, 400)
+        provider.assert_not_called()
+
