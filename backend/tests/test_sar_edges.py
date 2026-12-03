@@ -80,3 +80,12 @@ class SAREdgeTests(unittest.TestCase):
         self.assertFalse(result["eligible"])
         generation.assert_not_called()
 
+    def test_original_is_retained_without_approval(self):
+
+        result = self.recover(approved=False)
+
+        self.assertEqual(
+            result["recommended_output"],
+            self.request.original_output
+        )
+
