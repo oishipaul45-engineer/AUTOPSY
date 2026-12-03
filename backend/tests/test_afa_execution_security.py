@@ -51,3 +51,17 @@ class AFAExecutionSecurityTests(unittest.TestCase):
         self.assertEqual(response.status_code, 400)
         provider.assert_not_called()
 
+    def test_extended_permissions_require_approval(self):
+
+        plan = self.make_plan()
+
+        payload = self.permissions()
+        payload["approved"] = False
+
+        with patch("app.afa.get_client") as provider:
+
+            response = self.execute(plan, payload)
+
+        self.assertEqual(response.status_code, 400)
+        provider.assert_not_called()
+
