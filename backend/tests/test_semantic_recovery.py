@@ -148,3 +148,40 @@ class SARTests(unittest.TestCase):
 
         generation.assert_not_called()
 
+
+    def test_successful_recovery(self):
+
+        recovered = self.record(
+            "Solar energy helps reduce dependence on traditional fossil fuel sources."
+        )
+
+        with patch(
+            "app.semantic_recovery.generate_recovery",
+            return_value=recovered
+        ):
+
+            with patch(
+                "app.semantic_recovery.evaluate_semantics",
+                return_value=self.assessment("preserved")
+            ):
+
+                result = run_semantic_recovery(
+                    self.client,
+                    self.request,
+                    self.candidate,
+                    self.contextual,
+                    approved=True
+                )
+
+        self.assertTrue(result["accepted"])
+
+        self.assertEqual(
+            result["recommended_output"],
+            recovered["output"]
+        )
+
+        self.assertEqual(
+            result["metrics"]["observed_tokens"],
+            300
+        )
+
