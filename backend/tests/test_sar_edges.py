@@ -53,3 +53,16 @@ class SAREdgeTests(unittest.TestCase):
         self.assertFalse(result["eligible"])
         generation.assert_not_called()
 
+    def test_failed_initial_assessment_skips_recovery(self):
+
+        with patch(
+            "app.semantic_recovery.generate_recovery"
+        ) as generation:
+
+            result = self.recover(
+                contextual={"status": "evaluation_failed"}
+            )
+
+        self.assertEqual(result["status"], "not_eligible")
+        generation.assert_not_called()
+
