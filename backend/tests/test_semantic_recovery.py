@@ -1,0 +1,102 @@
+import unittest
+
+from unittest.mock import patch, Mock
+
+from app.repair import RepairRequest
+from app.hybrid import extract_constraints, validate_output
+
+from app.semantic_recovery import (
+    recovery_eligible,
+    run_semantic_recovery
+)
+
+
+class SARTests(unittest.TestCase):
+
+    def setUp(self):
+
+        self.request = RepairRequest(
+
+            prompt="Explain solar energy in exactly 10 words.",
+
+            expected_result="Return exactly 10 words.",
+
+            original_output=(
+                "Solar energy reduces dependence on fossil fuels."
+            ),
+
+            max_attempts=1,
+
+            evaluate_quality=False
+        )
+
+        self.constraints = extract_constraints(
+            self.request.prompt,
+            self.request.expected_result
+        )
+
+        self.candidate = self.record(
+            "Solar energy completely eliminates all dependence on fossil fuels worldwide."
+        )
+
+        self.contextual = self.assessment(
+            "material_regression"
+        )
+
+        self.client = Mock()
+
+
+    def record(self, output):
+
+        return {
+
+            "output": output,
+
+            "finish_reason": "STOP",
+
+            "total_tokens": 100,
+
+            "validation": validate_output(
+                output,
+                self.constraints
+            )
+        }
+
+
+    def assessment(self, verdict):
+
+        return {
+
+            "status": "evaluated",
+
+            "contextual_assessment": {
+
+                "verdict": verdict,
+
+                "issues": [
+                    {
+                        "category": "unsupported_addition",
+                        "severity": "material",
+                        "explanation": "Unsupported absolute claim."
+                    }
+                ] if verdict == "material_regression" else [],
+
+                "explanation": "Simulated assessment."
+            },
+
+            "metrics": {
+                "external_calls": 1,
+                "observed_tokens": 200
+            }
+        }
+
+
+    def test_material_regression_eligible(self):
+
+        self.assertTrue(
+            recovery_eligible(
+                self.candidate,
+                self.contextual
+            )
+        )
+
