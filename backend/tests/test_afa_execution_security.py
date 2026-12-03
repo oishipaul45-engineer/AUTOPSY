@@ -178,3 +178,18 @@ class AFAExecutionSecurityTests(unittest.TestCase):
             "awaiting_approval"
         )
 
+    def test_unknown_plan_never_calls_provider(self):
+
+        with patch("app.afa.get_client") as provider:
+
+            response = self.execute(
+                "nonexistent-plan",
+                self.permissions()
+            )
+
+        self.assertEqual(response.status_code, 404)
+        provider.assert_not_called()
+
+
+if __name__ == "__main__":
+    unittest.main()
