@@ -63,7 +63,7 @@ class AFAV2Tests(unittest.TestCase):
         )
 
         self.assertEqual(
-            report["version"], "AFA-V3"
+            report["version"], "AFA-V4"
         )
 
     def test_lite_strategy(self):
