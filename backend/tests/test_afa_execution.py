@@ -216,3 +216,25 @@ class AFAExecutionTests(unittest.TestCase):
             report["semantic_reflection"]["accepted_repair"]
         )
 
+
+    def test_failed_repairs_skip_semantic_calls(self):
+
+        report = self.execute([
+
+            "Solar energy.",
+
+            "Solar energy reduces emissions."
+        ])
+
+        self.assertEqual(
+            report["budget"]["calls_attempted"], 2
+        )
+
+        self.assertEqual(
+            report["budget"]["semantic_calls"], 0
+        )
+
+        self.assertIsNone(
+            report["semantic_recovery"]
+        )
+
