@@ -1,0 +1,48 @@
+import unittest
+
+from types import SimpleNamespace
+from unittest.mock import Mock
+
+from app.afa import MeteredModels
+
+
+class AFAResourceAccountingTests(unittest.TestCase):
+
+    def meter(self, limit=5):
+
+        provider = Mock()
+
+        provider.generate_content.return_value = (
+            SimpleNamespace(
+                usage_metadata=SimpleNamespace(
+                    prompt_token_count=100,
+                    candidates_token_count=20,
+                    total_token_count=120
+                )
+            )
+        )
+
+        metrics = {
+            "max_external_calls": limit,
+            "calls_attempted": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "latency_ms": 0
+        }
+
+        return MeteredModels(provider, metrics), provider, metrics
+
+    def test_five_request_hard_limit(self):
+
+        meter, provider, metrics = self.meter()
+
+        for _ in range(5):
+            meter.generate_content()
+
+        with self.assertRaises(RuntimeError):
+            meter.generate_content()
+
+        self.assertEqual(provider.generate_content.call_count, 5)
+        self.assertEqual(metrics["calls_attempted"], 5)
+
