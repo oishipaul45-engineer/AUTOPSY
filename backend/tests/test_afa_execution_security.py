@@ -122,3 +122,20 @@ class AFAExecutionSecurityTests(unittest.TestCase):
         self.assertEqual(response.status_code, 422)
         provider.assert_not_called()
 
+    def test_invalid_permission_does_not_consume_quota(self):
+
+        plan = self.make_plan()
+
+        self.execute(
+            plan,
+            {
+                "approved": True,
+                "allow_recovery": True
+            }
+        )
+
+        self.assertEqual(
+            usage_status("alice")["used"],
+            0
+        )
+
