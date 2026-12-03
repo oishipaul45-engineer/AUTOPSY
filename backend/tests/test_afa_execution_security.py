@@ -108,3 +108,17 @@ class AFAExecutionSecurityTests(unittest.TestCase):
         self.assertEqual(response.status_code, 422)
         provider.assert_not_called()
 
+    def test_integer_recovery_permission_rejected(self):
+
+        plan = self.make_plan()
+
+        payload = self.permissions()
+        payload["allow_recovery"] = 1
+
+        with patch("app.afa.get_client") as provider:
+
+            response = self.execute(plan, payload)
+
+        self.assertEqual(response.status_code, 422)
+        provider.assert_not_called()
+
