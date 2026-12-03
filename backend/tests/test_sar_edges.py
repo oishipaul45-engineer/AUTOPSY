@@ -106,3 +106,21 @@ class SAREdgeTests(unittest.TestCase):
         self.assertEqual(result["status"], "provider_unavailable")
         generation.assert_not_called()
 
+    def test_uncertain_reassessment_retains_original(self):
+
+        with patch(
+            "app.semantic_recovery.generate_recovery",
+            return_value=self.good_candidate()
+        ), patch(
+            "app.semantic_recovery.evaluate_semantics",
+            return_value=self.assessment("uncertain")
+        ):
+
+            result = self.recover()
+
+        self.assertFalse(result["accepted"])
+        self.assertEqual(
+            result["recommended_output"],
+            self.request.original_output
+        )
+
