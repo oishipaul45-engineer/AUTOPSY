@@ -80,3 +80,17 @@ class AFAExecutionSecurityTests(unittest.TestCase):
         self.assertEqual(response.status_code, 404)
         provider.assert_not_called()
 
+    def test_anonymous_extended_execution_blocked(self):
+
+        plan = self.make_plan()
+
+        with patch("app.afa.get_client") as provider:
+
+            response = self.client.post(
+                "/api/afa/plans/" + plan + "/execute",
+                json=self.permissions()
+            )
+
+        self.assertEqual(response.status_code, 401)
+        provider.assert_not_called()
+
